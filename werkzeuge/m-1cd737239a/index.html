@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.2</title>
+<title>DT-ProfiTools Monitor 2.2.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.2</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.2.1</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -488,7 +488,8 @@ function importTable(src, site, rows, name){
   if (c.impr < 0 || c.clicks < 0) importWarn.push(`${name}: Spalte „${c.impr < 0 ? 'Impressionen' : 'Klicks'}“ nicht erkannt – Spalten: ${c.head.join(' | ')}`);
   if (kind === 'dates') {
     const data = rows.slice(1).filter(r => r[0] && String(r[0]).trim());
-    if (data.some(r => hasTime(r[0]))) { importWarn.push(`${name}: enthält Stundenwerte (Zeitraum „24 Stunden“). Für den Verlauf in der Search Console bitte „Letzte 28 Tage“ oder „3 Monate“ wählen.`); return 0; }
+    const ds = data.map(r => toDate(r[0])).filter(Boolean);
+    if (data.some(r => hasTime(r[0])) && new Set(ds).size < ds.length) { importWarn.push(`${name}: enthält Stundenwerte (Zeitraum „24 Stunden“). Für den Verlauf in der Search Console bitte „Letzte 28 Tage“ oder „3 Monate“ wählen.`); return 0; }
     search.rows[k] = search.rows[k] || {}; let bad = 0;
     data.forEach(r => { const d = toDate(r[0]); if (!d) { bad++; return; } search.rows[k][d] = {c: num(r[c.clicks]) || 0, i: num(r[c.impr]) || 0, p: c.pos >= 0 ? num(r[c.pos]) : null}; n++; });
     if (!n && data.length) importWarn.push(`${name}: Datum nicht erkannt (z. B. „${String(data[0][0]).slice(0, 30)}“) – Spalten: ${c.head.join(' | ')}`); }
@@ -696,7 +697,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.2 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.2.1 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
