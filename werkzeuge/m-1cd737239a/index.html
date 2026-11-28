@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.1</title>
+<title>DT-ProfiTools Monitor 2.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.1</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.2</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -131,7 +131,7 @@ a{color:var(--accent)}
     <div class="row"><label class="btn pri">📂 CSV- oder ZIP-Datei wählen<input type="file" id="fileSearch" accept=".csv,.zip,text/csv,application/zip" multiple hidden></label></div>
     <details data-id="howGoogle"><summary>So exportierst du aus der Google Search Console</summary><div class="s">
       <ol><li>search.google.com/search-console öffnen, oben links die richtige <b>Property</b> wählen.</li>
-      <li>Links <b>Leistung → Suchergebnisse</b>. Oben den Zeitraum wählen (z. B. „3 Monate“).</li>
+      <li>Links <b>Leistung → Suchergebnisse</b>. Oben den Zeitraum wählen: „Letzte 28 Tage“ oder „3 Monate“. Bei „24 Stunden“ gibt es nur Stundenwerte, die der Verlauf nicht übernimmt. Kein „Vergleichen“ einstellen.</li>
       <li>Oben rechts <b>Exportieren → CSV herunterladen</b>. Es entsteht eine ZIP-Datei im Download-Ordner.</li>
       <li>Hier „Quelle: Google“ und dieselbe Webseite wählen, dann die ZIP-Datei auswählen. Fertig.</li></ol>
       <p class="muted">Tipp: Am besten einmal pro Woche oder Monat. Neue Exporte werden mit den alten zusammengeführt – so entsteht eine lange Historie (Google selbst zeigt nur 16 Monate).</p></div></details>
@@ -454,8 +454,13 @@ function parseCSV(txt){
 function num(s){ if (s == null) return null; s = String(s).trim().replace('%','').replace(/\s/g,''); if (!s || s === '-') return null;
   if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g,'').replace(',','.'); else if (/^\d+,\d+$/.test(s)) s = s.replace(',','.'); else s = s.replace(/,(?=\d{3}\b)/g,'');
   const n = parseFloat(s); return isNaN(n) ? null : n; }
+const MON = {jan:1,ene:1,feb:2,fev:2,'mär':3,mar:3,'mär.':3,apr:4,abr:4,mai:5,may:5,jun:6,jul:7,aug:8,ago:8,sep:9,set:9,okt:10,oct:10,out:10,nov:11,dez:12,dec:12};
+function monNum(w){ w = String(w).toLowerCase().replace(/[^a-zäöü]/g, '').slice(0, 3); return MON[w] || (w === 'mae' ? 3 : 0); }
+function hasTime(s){ return /\d{1,2}:\d{2}/.test(String(s)); }
 function toDate(s){ s = String(s).trim(); let m;
   if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;
+  if ((m = s.match(/^(\d{1,2})\.?\s*(?:de\s+)?([A-Za-zÄÖÜäöüçã]{3,})\.?\s*(?:de\s+)?(\d{4})/)) && monNum(m[2])) return `${m[3]}-${String(monNum(m[2])).padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  if ((m = s.match(/^([A-Za-z]{3,})\.?\s+(\d{1,2}),?\s+(\d{4})/)) && monNum(m[1])) return `${m[3]}-${String(monNum(m[1])).padStart(2,'0')}-${m[2].padStart(2,'0')}`;
   if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/))) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
   if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
   return null; }
@@ -464,9 +469,10 @@ function colIdx(head){
   const f = (re, not) => h.findIndex(x => re.test(x) && !(not && not.test(x)));
   return {clicks: f(/klick|click|clique/, /rate|ctr|%|position|posição/), impr: f(/impr|aufruf|eindr|anzeigen|exibi|view/, /position|posição|share|anteil/), ctr: f(/ctr|klickrate|taxa/), pos: f(/position|posi|posição/), head: h};
 }
-function kindOf(head, name){
-  const a = (head[0] || '').toLowerCase() + ' ' + (name || '').toLowerCase();
-  if (/datum|date|tag\b|dates/.test(a)) return 'dates';
+function kindOf(head, name, first){
+  const a = (head[0] || '').toLowerCase().replace(/^\ufeff/, '') + ' ' + (name || '').toLowerCase();
+  if (/datum|date|data\b|tag\b|dates|diagramm|chart|gr[aá]fico|stunde|hour|hora|uhrzeit|zeit/.test(a)) return 'dates';
+  if (first && toDate(first[0])) return 'dates';
   if (/anfrage|query|queries|suchbegriff|keyword|schlüsselwort/.test(a)) return 'queries';
   if (/seite|page|url/.test(a)) return 'pages';
   if (/land|countr/.test(a)) return 'countries';
@@ -476,12 +482,16 @@ function kindOf(head, name){
 let importWarn = [];
 function importTable(src, site, rows, name){
   if (rows.length < 2) return 0;
-  const head = rows[0], c = colIdx(head), kind = kindOf(head, name);
-  if (c.clicks < 0 && c.impr < 0) return 0;
+  const head = rows[0], c = colIdx(head), kind = kindOf(head, name, rows[1]);
+  if (c.clicks < 0 && c.impr < 0) { if (kind === 'dates') importWarn.push(`${name}: keine Spalten „Klicks“/„Impressionen“ gefunden – Spalten: ${c.head.join(' | ')}`); return 0; }
   const k = src + '|' + site; let n = 0;
   if (c.impr < 0 || c.clicks < 0) importWarn.push(`${name}: Spalte „${c.impr < 0 ? 'Impressionen' : 'Klicks'}“ nicht erkannt – Spalten: ${c.head.join(' | ')}`);
-  if (kind === 'dates') { search.rows[k] = search.rows[k] || {};
-    rows.slice(1).forEach(r => { const d = toDate(r[0]); if (!d) return; search.rows[k][d] = {c: num(r[c.clicks]) || 0, i: num(r[c.impr]) || 0, p: c.pos >= 0 ? num(r[c.pos]) : null}; n++; }); }
+  if (kind === 'dates') {
+    const data = rows.slice(1).filter(r => r[0] && String(r[0]).trim());
+    if (data.some(r => hasTime(r[0]))) { importWarn.push(`${name}: enthält Stundenwerte (Zeitraum „24 Stunden“). Für den Verlauf in der Search Console bitte „Letzte 28 Tage“ oder „3 Monate“ wählen.`); return 0; }
+    search.rows[k] = search.rows[k] || {}; let bad = 0;
+    data.forEach(r => { const d = toDate(r[0]); if (!d) { bad++; return; } search.rows[k][d] = {c: num(r[c.clicks]) || 0, i: num(r[c.impr]) || 0, p: c.pos >= 0 ? num(r[c.pos]) : null}; n++; });
+    if (!n && data.length) importWarn.push(`${name}: Datum nicht erkannt (z. B. „${String(data[0][0]).slice(0, 30)}“) – Spalten: ${c.head.join(' | ')}`); }
   else if (kind === 'queries' || kind === 'pages') { const store = search[kind]; store[k] = {at: today(), rows: rows.slice(1).map(r => ({t: r[0], c: num(r[c.clicks]) || 0, i: num(r[c.impr]) || 0, p: c.pos >= 0 ? num(r[c.pos]) : null})).filter(x => x.t)}; n = store[k].rows.length; }
   else return 0;
   return n;
@@ -511,8 +521,8 @@ $('fileSearch').onchange = async e => {
   const src = $('impSrc').value, site = $('impSite').value; const msgs = [];
   const skipped = []; importWarn = [];
   try { for (const f of await readFiles(e.target.files)) { if (!/\.csv$/i.test(f.name) && !/csv/i.test(f.name)) continue;
-      const n = importTable(src, site, parseCSV(f.text()), f.name); if (n) msgs.push(`${f.name}: ${n} Zeilen`); else skipped.push(f.name.replace(/\.csv$/i, '')); }
-    if (!msgs.length) throw new Error('Keine passende Tabelle gefunden (Datum, Suchanfragen oder Seiten mit Klicks/Impressionen).');
+      const n = importTable(src, site, parseCSV(f.text()), f.name); if (n) msgs.push(`${f.name}: ${n} Zeilen`); else if (!importWarn.some(w => w.startsWith(f.name + ':'))) skipped.push(f.name.replace(/\.csv$/i, '')); }
+    if (!msgs.length) throw new Error('Keine passende Tabelle gefunden (Datum, Suchanfragen oder Seiten mit Klicks/Impressionen).' + (importWarn.length ? ' ' + importWarn.join(' ') : ''));
     if (skipped.length) msgs.push('nicht benötigt: ' + skipped.join(', '));
     importWarn.forEach(w => msgs.push('⚠️ ' + w));
     search.imports.push({at: new Date().toISOString(), src, site}); save(K_SEARCH, search);
@@ -686,7 +696,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.1 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.2 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
