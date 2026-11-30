@@ -159,7 +159,7 @@ window.DT_CONFIG = {
   }
 
   /* ----------------------------------------------------------------------
-     HINWEIS: Favicons und die Social-Vorschaukarte (og-card.jpg) liegen
+     HINWEIS: Favicons und die Social-Vorschaukarte (og-card-profitools.jpg) liegen
      BEWUSST NICHT hier, sondern fest im <head> der index.html – WhatsApp,
      LinkedIn & Co. lesen nur das rohe HTML und führen kein JavaScript aus.
      Die Dateien liegen im Ordner Landigpage_Daten/.
