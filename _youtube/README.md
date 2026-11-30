@@ -57,13 +57,24 @@ noch in Suchmaschinen auf.
 
 | Nr. | Video | Ersetzt | Status |
 |---|---|---|---|
-| Y01 | Dreieck: Fläche, Winkel, Höhe aus 3 Seiten | V1 (KI, `videos/dreieck-berechnen-demo.html`) | **Freigegeben 25.11.** · Webseite: `Dreieck_Daten/videos/dreieck-aus-3-seiten.mp4` (5,7 MB) auf `videos/dreieck-berechnen-demo.html` + Hauptseite · YouTube: offen |
-| Y02 | Dreieck: Knotenblech a = 400, b = 250, γ = 70° → Zeichnung → DXF für CNC (Vollversion) | V2 (KI, `videos/dreieck-dxf-werkstatt.html`) | **Freigegeben 27.11.** · Webseite: `Dreieck_Daten/videos/dreieck-knotenblech-dxf.mp4` (4,7 MB, 1:22) auf `videos/dreieck-dxf-werkstatt.html` + Hauptseite · YouTube: offen |
-| Y03 | Schraube: VDI 2230, Beispiel „Kombiniert M16 10.9 (axial + Querkraft)“ | `schraube-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schraube_Daten/videos/schraube-m16-vdi-2230.mp4` (8,9 MB, 1:33) auf `videos/schraube-vdi-2230.html` + Hauptseite · YouTube: offen |
-| Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) auf `videos/passung-iso-286.html` + Hauptseite · YouTube: offen · Hinweis: im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im Quellcode; danach Video neu) |
-| Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) auf `videos/schweissnaht-en-1993-1-8.html` + Hauptseite · YouTube: offen |
+| Y01 | Dreieck: Fläche, Winkel, Höhe aus 3 Seiten | V1 (KI, `videos/dreieck-berechnen-demo.html`) | **Freigegeben 25.11.** · Webseite: `Dreieck_Daten/videos/dreieck-aus-3-seiten.mp4` (5,7 MB) auf `videos/dreieck-berechnen-demo.html` + Hauptseite · YouTube: https://youtu.be/-lu2qksggNk (privat, öffentlich ab 1.12. 17 Uhr) |
+| Y02 | Dreieck: Knotenblech a = 400, b = 250, γ = 70° → Zeichnung → DXF für CNC (Vollversion) | V2 (KI, `videos/dreieck-dxf-werkstatt.html`) | **Freigegeben 27.11.** · Webseite: `Dreieck_Daten/videos/dreieck-knotenblech-dxf.mp4` (4,7 MB, 1:22) auf `videos/dreieck-dxf-werkstatt.html` + Hauptseite · YouTube: https://youtu.be/oaaQ4LodDWI (privat, öffentlich ab 3.12. 17 Uhr) |
+| Y03 | Schraube: VDI 2230, Beispiel „Kombiniert M16 10.9 (axial + Querkraft)“ | `schraube-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schraube_Daten/videos/schraube-m16-vdi-2230.mp4` (8,9 MB, 1:33) auf `videos/schraube-vdi-2230.html` + Hauptseite · YouTube: https://youtu.be/c_hOLzBPb5M (privat, öffentlich ab 5.12. 17 Uhr) |
+| Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) auf `videos/passung-iso-286.html` + Hauptseite · YouTube: https://youtu.be/S7Y-1CLh-X4 (privat, öffentlich ab 7.12. 17 Uhr) · Hinweis: im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im Quellcode; danach Video neu) |
+| Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) auf `videos/schweissnaht-en-1993-1-8.html` + Hauptseite · YouTube: https://youtu.be/m0NBcqhuKdc (privat, öffentlich ab 9.12. 17 Uhr) |
 
 Einzelheiten: [videoliste.md](videoliste.md)
+
+## YouTube-Kanal (seit 29.11.2026)
+
+- Kanal: https://www.youtube.com/@DT-ProfiTools – Brand-Konto unter Dieter.Tepe@live.de (privater Kanal „Dieter Tepe“ bleibt unbenutzt).
+- Windsor-Konto **135204** = DT-ProfiTools (121983 = privat, nicht benutzen).
+- **Upload:** Windsor `upload_video` ist für diesen Kanal „rate-limited“ (29./30.11.). Ablauf deshalb: Dieter lädt die MP4 von dt-profidreieck.de in der Studio-App als „Privat“ hoch → kopiert die Links → Claude setzt per `update_video_details` Titel, Beschreibung, Tags, Kategorie 28, Sichtbarkeit → Dieter prüft, ob Titel und Vorschaubild zusammenpassen.
+- Beschreibungs-Schema: Aufgabe · Ergebnis · Kapitel (0:00, jedes ≥ 10 s) · Testversion-Link · Preis Vollversion · „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ · Impressum/Datenschutz.
+- Kanal-Links: 1. Impressum, 2. Datenschutz (`datenschutz.html#youtube`-Abschnitt existiert).
+- Bilder: Kanalbild = Webseiten-Logo (800 × 800), Banner 2560 × 1440 (Schrift im sicheren Bereich 1546 × 423).
+- Veröffentlichung: 1./3./5./7./9.12.2026 je 17 Uhr (Y01 → Y05), Claude schaltet per geplanter Aufgabe um.
+
 
 ## Vorhandene Videos (Stand 27.11.2026)
 
