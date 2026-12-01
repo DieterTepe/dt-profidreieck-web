@@ -82,7 +82,7 @@ Einzelheiten: [videoliste.md](videoliste.md)
 |---|---|---|---|
 | ~~`Dreieck_Daten/videos/V1.mp4`~~ | – | – | gelöscht 25.11., ersetzt durch Y01 |
 | ~~`Dreieck_Daten/videos/V2.mp4`~~ | – | – | gelöscht 27.11., ersetzt durch Y02 |
-| `Dreieck_Daten/videos/V3.mp4` … `V8.mp4` | je 2,4–3,0 MB | nirgends verlinkt | ungenutzt – ansehen, ob brauchbar, sonst später löschen |
+| ~~`Dreieck_Daten/videos/V3.mp4` … `V8.mp4`~~ | – | – | von Dieter am 1.12. gelöscht (ungenutzt) |
 | ~~`Schraube_Daten/videos/schraube-teaser.mp4`~~ | – | – | gelöscht 26.11., ersetzt durch Y03 |
 | ~~`Passung_Daten/videos/passung-teaser.mp4`~~ | – | – | gelöscht 26.11., ersetzt durch Y04 |
 | ~~`Schweissnaht_Daten/videos/schweissnaht-teaser.mp4`~~ | – | – | gelöscht 26.11., ersetzt durch Y05 |
