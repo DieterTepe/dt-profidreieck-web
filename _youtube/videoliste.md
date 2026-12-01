@@ -83,6 +83,6 @@ dem wichtigsten Moment.
 
 - Reihenfolge: Vorschlag Y01 ✓ → Y05 ✓ → Y03 ✓ → Y04 ✓ → Y02 ✓.
 - ~~Aufnahme auf dem Tablet oder am PC?~~ → **Claude filmt selbst im Browser** (Entscheidung 25.11.), Dieter gibt nur frei.
-- V3–V8 ansehen: brauchbar oder löschen?
+- ~~V3–V8 ansehen: brauchbar oder löschen?~~ → am 1.12. gelöscht.
 - YouTube-Kanal: Name „DT-ProfiTools“? Kanalbild und Banner nötig.
 - Playlists: je Programm eine, oder eine gemeinsame?
