@@ -38,6 +38,8 @@ jobs:
             --exclude "localhost"
             --exclude "linkedin\.com"
             --exclude "reddit\.com"
+            --exclude "youtube\.com"
+            --exclude "youtu\.be"
             --exclude-path "google[0-9a-f]+\.html"
             --exclude-path "werkzeuge/p-"
             './**/*.html' config.js
