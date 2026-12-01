@@ -13,6 +13,7 @@ Der Ordner beginnt mit "_" -> GitHub Pages veroeffentlicht ihn nicht.
 import json, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Comment
+from sprachhinweis import einsetzen, entfernen
 
 REPO = Path(__file__).resolve().parent.parent
 DOM = "https://dt-profidreieck.de/"
@@ -246,13 +247,14 @@ def uebersetzen(de_html, l, tr):
 def main():
     check_laengen()
     tr = json.loads((REPO / "_sprachen/uebersetzungen.json").read_text(encoding="utf-8"))
-    de = deutsch_vorbereiten((REPO / "index.html").read_text(encoding="utf-8"))
-    (REPO / "index.html").write_text(de, encoding="utf-8")
+    de = entfernen(deutsch_vorbereiten((REPO / "index.html").read_text(encoding="utf-8")))
+    (REPO / "index.html").write_text(einsetzen(de), encoding="utf-8")
     alle_fehlend = set()
     for l in ("en", "pt"):
         out, fehlend = uebersetzen(de, l, tr)
         alle_fehlend |= fehlend
         (REPO / LANGS[l]).mkdir(exist_ok=True)
+        out = einsetzen(out)
         (REPO / LANGS[l] / "index.html").write_text(out, encoding="utf-8")
         print(f"{l}/index.html geschrieben ({len(out)//1024} KB)")
     if alle_fehlend:
