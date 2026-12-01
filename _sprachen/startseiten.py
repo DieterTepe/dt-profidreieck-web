@@ -12,6 +12,7 @@ import json, re, sys, html as H
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from startseiten_en_pt import UI, KOPF, T
+from sprachhinweis import einsetzen
 
 HERE = Path(__file__).resolve().parent
 DOM = "https://dt-profidreieck.de/"
@@ -309,7 +310,7 @@ def main():
         repo = root / DE[k]["repo"]
         for l, sub in DIRS.items():
             (repo / sub).mkdir(exist_ok=True)
-            (repo / sub / "index.html").write_text(seite(k, l), encoding="utf-8")
+            (repo / sub / "index.html").write_text(einsetzen(seite(k, l)), encoding="utf-8")
         (repo / SITEMAP[DE[k]["repo"]]).write_text(sitemap(k), encoding="utf-8")
         print("ok", DE[k]["repo"], [len(KOPF[k][l][0]) for l in DIRS], [len(KOPF[k][l][1]) for l in DIRS])
 
