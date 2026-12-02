@@ -1,6 +1,6 @@
 # YouTube – Arbeitsordner
 
-Stand: 25.11.2026 · Besitzer: Dieter Tepe
+Stand: 02.12.2026 · Besitzer: Dieter Tepe
 
 Hier liegt alles, was für die YouTube-Videos gebraucht wird: Planung, Drehbücher,
 Titel und Beschreibungen in DE/EN/PT, Status.
@@ -74,6 +74,16 @@ Einzelheiten: [videoliste.md](videoliste.md)
 - Kanal-Links: 1. Impressum, 2. Datenschutz (`datenschutz.html#youtube`-Abschnitt existiert).
 - Bilder: Kanalbild = Webseiten-Logo (800 × 800), Banner 2560 × 1440 (Schrift im sicheren Bereich 1546 × 423).
 - Veröffentlichung: 1./3./5./7./9.12.2026 je 17 Uhr (Y01 → Y05), Claude schaltet per geplanter Aufgabe um.
+
+### Neue Konnektoren (seit 2.12.2026, alle gratis)
+
+- **vidIQ** – verbunden mit dem Kanal **DT-ProfiTools** (@dt-profitools, Kanal-ID `UC2j7sAgiFZ6Grwemm2v0EGQ`), nicht mit dem privaten Kanal. Für YouTube-Zahlen (Aufrufe, Abonnenten), YouTube-Suchbegriffe, Themenideen, Titel/Vorschaubild bewerten.
+  - Gratis 150 Credits/Monat (neu am 2. jedes Monats), Recherche meist 5 Credits → sparsam. Kanal-Zahlen und Kontostand kosten nichts.
+  - Stand 2.12.: 1 öffentliches Video, 22 Aufrufe, 2 Abonnenten. Erste richtige Auswertung ab 9.12. (alle fünf öffentlich).
+  - Änderungen am Kanal (Titel, Beschreibung, Sichtbarkeit) weiter über **Windsor 135204**; über vidIQ nur nach ausdrücklicher Freigabe.
+- **Canva** (Gratis-Konto) – Bilder für Vorschaubilder, Pinterest-Pins und LinkedIn. Nur nach Freigabe verwenden. „Größe ändern“ nur im Bezahl-Tarif.
+- **Typefully** (Gratis, 10 Beiträge/Monat) – verbunden mit Dieters LinkedIn-Profil. Für Beiträge wie „YouTube-Kanal ist online“ oder je Video ein Fachbeitrag mit Link: Claude legt einen Entwurf an, veröffentlicht nur nach Freigabe.
+- Details: Projekt.md (Abschnitt 3) im Claude-Projekt „Überarbeiten“.
 
 
 ## Vorhandene Videos (Stand 27.11.2026)
