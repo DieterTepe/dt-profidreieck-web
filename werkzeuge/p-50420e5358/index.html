@@ -130,6 +130,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>💬 Sätze für Claude</h2>
     <p class="s muted">Antippen kopiert den Satz. Dann einfach im Projekt „Überarbeiten“ in einen neuen Chat einfügen.</p>
     <button class="copy">Lies Projekt.md und mach weiter mit …</button>
+    <button class="copy">Lies Projekt.md und Auswertung-SEO.md und mach die Auswertung vom 8.12.</button>
     <button class="copy">Vergleiche Google und Bing mit den Ausgangswerten in Projekt.md</button>
     <button class="copy">Starte die Lighthouse-Messung von Hand und zeig mir die Werte</button>
     <button class="copy">Prüfe die Klicks für „dreiecksberechnung online“ seit dem 24.11.</button>
@@ -232,6 +233,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <div class="tl"><span class="dot"></span><details><summary>2.12. – Zweite Auswertung: Impressionen verdreifacht</summary><div class="in">
       <p>Google 28 Tage: 458 Impressionen, 10 Klicks (Ausgangswert 149 / 4), davon 6 echte Fremdklicks. Ubersuggest: 9 von 25 Begriffen in den Top 100 (vorher 2). Einzelheiten im Bereich „Zahlen“ und im Projekt-Dokument „Auswertung-SEO.md“.</p>
       <p class="s">Vorschläge für ~8.12.: Schweißnaht Englisch auf „Weld Stress Calculator“ ausrichten (Entwurf liegt vor), Dreieck-Titel prüfen, Schraube „VDI 2230“, Passung-Startseite stärken.</p>
+      <p><b>Aluminium geprüft:</b> Claude hat das Schweißnaht-Programm im eigenen Browser getestet. Es kann EN AW-5083, 6060 und 6082 mit den Zusatzwerkstoffen 5356 und 4043A nach EN 1999-1-1 berechnen und weist die Entfestigung der <span class="w" data-w="WEZ">WEZ</span> aus. Dazu kommt eine englische FAQ in den Entwurf (17 Suchen nach „aluminum weld strength calculation“).</p>
+      <div class="erkl"><b>Neu:</b> Alle Auswertungen mit Zahlen je Seite, Ubersuggest-Verlauf und dem Text-Entwurf stehen jetzt im eigenen Projekt-Dokument <b>„Auswertung-SEO.md“</b> im Claude-Projekt „Überarbeiten“. Projekt.md verweist darauf.</div>
     </div></details></div>
 
     <div class="tl"><span class="dot"></span><details><summary>1.12. – Sprachhinweis für englische und portugiesische Besucher</summary><div class="in">
@@ -573,7 +576,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
     <h3>Claude</h3>
     <details><summary>Claude-Projekt „Überarbeiten“</summary><div class="in">
-      <p>Ein Ordner in Claude, in dem die Projekt.md liegt. Jeder neue Chat im Projekt kann sie lesen. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
+      <p>Ein Ordner in Claude mit zwei Dokumenten: <b>Projekt.md</b> (was gebaut wurde, Regeln, Pläne) und <b>Auswertung-SEO.md</b> (seit 2.12.: Zahlen je Seite, Ubersuggest-Verlauf, Lighthouse, Text-Entwürfe). Jeder neue Chat im Projekt kann beide lesen. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
       <p><b>Verwalten:</b> claude.ai → links „Projekte“ → „Überarbeiten“</p>
     </div></details>
     <details><summary>Konnektoren in Claude</summary><div class="in">
@@ -699,7 +702,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <details><summary>Bewusst offen gelassen</summary><div class="in">
       <ul class="s">
         <li><b>Passung:</b> fehlende Feldbeschriftungen im verschlüsselten Skript, nur im Quellcode lösbar</li>
-        <li><b>Schweißnaht:</b> Leistung 73–85 (schwankt), nur im Programmcode verbesserbar</li>
+        <li><b>Schweißnaht:</b> Leistung 73–86 (schwankt), nur im Programmcode verbesserbar</li>
+        <li><b>Schweißnaht, Aluminium:</b> Die Zeile „Gerechnet wurde mit: β_w = – · f_u = – · γ_M2 = –“ zeigt nur Striche, besser wären f_w und γ_Mw (nur im Quellcode, nicht dringend)</li>
         <li><b>Schraube/Passung:</b> Der Programmname überlappt auf schmalen Handys mit dem Sprachumschalter, das wäre reines CSS</li>
       </ul>
     </div></details>
@@ -711,7 +715,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 </section>
 
-<p class="foot">Inhalt: Projekt.md aus dem Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
+<p class="foot">Inhalt: Projekt.md und Auswertung-SEO.md aus dem Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
 </main>
 
 <div id="sheet" role="dialog" aria-live="polite"><button aria-label="Schließen">×</button><div id="sheetTx"></div></div>
@@ -749,6 +753,7 @@ const WB = {
   "Pull Request / mergen":"Änderungsvorschlag / Änderung übernehmen.",
   "Konnektor":"Verbindung zwischen Claude und einem anderen Dienst.",
   "Generator":"Kleines Skript, das aus einer Vorlage und Texten die fertigen Seiten in allen Sprachen erzeugt.",
+  "WEZ":"Wärmeeinflusszone neben der Schweißnaht. Bei Aluminium wird der Werkstoff dort durch die Hitze weicher; das berücksichtigt der Faktor ρ_haz.",
   "IndexNow":"Automatische Meldung an Bing & Co., dass sich eine Seite geändert hat. Google macht nicht mit.",
   "Layout-Verschiebung":"Wie stark Inhalte beim Laden noch springen (CLS). 0 = gar nicht, ab 0,25 gilt es als schlecht.",
   "localStorage":"Kleiner Speicher im Browser des Geräts. Er bleibt dort und wird nicht ins Internet geschickt.",
