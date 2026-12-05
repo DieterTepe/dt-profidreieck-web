@@ -1,6 +1,6 @@
 # YouTube – Arbeitsordner
 
-Stand: 02.12.2026 · Besitzer: Dieter Tepe
+Stand: 05.12.2026 · Besitzer: Dieter Tepe
 
 Hier liegt alles, was für die YouTube-Videos gebraucht wird: Planung, Drehbücher,
 Titel und Beschreibungen in DE/EN/PT, Status.
@@ -82,7 +82,22 @@ Einzelheiten: [videoliste.md](videoliste.md)
   - Gratis 150 Credits/Monat (neu am 2. jedes Monats), Recherche meist 5 Credits → sparsam. Kanal-Zahlen und Kontostand kosten nichts.
   - Stand 2.12.: 1 öffentliches Video, 22 Aufrufe, 2 Abonnenten. Erste richtige Auswertung ab 9.12. (alle fünf öffentlich).
   - Änderungen am Kanal (Titel, Beschreibung, Sichtbarkeit) weiter über **Windsor 135204**; über vidIQ nur nach ausdrücklicher Freigabe.
-  - vidIQ bietet zusätzlich **Vorschaubild austauschen** (`update_video_thumbnail`) und **Video hochladen** (`video_upload`) – beides kann Windsor nicht. Noch nicht getestet; erster Versuch nur nach Dieters Freigabe (z. B. beim nächsten Video oder Kacheltausch). Klappt es, entfällt der Umweg über die Studio-App.
+  - **Upload über vidIQ funktioniert (seit 4.12.):** Dieter lädt die MP4 im vidIQ-Upload-Fenster im Chat hoch („Use uploaded in chat“), Claude legt per `vidiq_social_post_draft_create` den YouTube-Beitrag an und veröffentlicht nach Freigabe (`vidiq_social_post_publish`). Gratis 3 YouTube-Uploads/Tag, Neustart 8 Uhr Lissabon. Claudes Umgebung erreicht den vidIQ-Speicher nicht direkt. Vorschaubild austauschen (`update_video_thumbnail`) noch nicht getestet.
+
+### Playlists (seit 5.12.2026)
+
+Jede Playlist beginnt mit einem nicht gelisteten 9-s-Intro (Titelbild, weil YouTube keine eigenen Playlist-Bilder erlaubt). Neue Videos per Windsor `add_video_to_playlist` (Konto 135204) in die Programm-Playlist **und** die Gesamtübersicht.
+
+| Playlist | ID | Intro | Videos |
+|---|---|---|---|
+| DT-ProfiTools – Gesamtübersicht | PLW1ZJUBWZ5e4 | 7BqKV_L4XbE | Y01–Y05 |
+| DT-ProfiDreieck – Dreieck berechnen mit Rechenweg | PLXY47RaN93hI | WXRh6INhzeQ | Y01, Y02 |
+| DT-ProfiSchraube – Schraubenberechnung nach VDI 2230 | PLHjXzJkUqYRQ | ris0B24ffy0 | Y03 |
+| DT-ProfiPassung – Passungen nach ISO 286 | PLXkTbNVo_IZQ | 1NaJ-NbbZ90 | Y04 |
+| DT-ProfiSchweißnaht – Schweißnaht nach EN 1993-1-8 | PLC8qaC_yXNMM | AUz4i_bysVk | Y05 |
+| Eigene Videos (öffentlich, vor privaten Inhalten auf „Privat“) | PLfRJ5abEEqwQ | gywt_Y1QWsI | – |
+
+Intro-Werkzeug: `/home/claude/intro/intro.py` (Bild 16:9 mit dunklem Rand, langsamer Zoom, Musik, Textzeile). Achtung App: „Speichern“ legt ein Video zusätzlich in die zuletzt benutzte Playlist – danach prüfen.
 - **Canva** (Gratis-Konto) – Bilder für Vorschaubilder, Pinterest-Pins und LinkedIn. Nur nach Freigabe verwenden. „Größe ändern“ nur im Bezahl-Tarif.
 - **Typefully** (Gratis, 10 Beiträge/Monat) – verbunden mit Dieters LinkedIn-Profil. Für Beiträge wie „YouTube-Kanal ist online“ oder je Video ein Fachbeitrag mit Link: Claude legt einen Entwurf an, veröffentlicht nur nach Freigabe.
 - Details: Projekt.md (Abschnitt 3) im Claude-Projekt „Überarbeiten“.
