@@ -1,6 +1,6 @@
 # YouTube – Arbeitsordner
 
-Stand: 05.12.2026 · Besitzer: Dieter Tepe
+Stand: 06.12.2026 · Besitzer: Dieter Tepe
 
 Hier liegt alles, was für die YouTube-Videos gebraucht wird: Planung, Drehbücher,
 Titel und Beschreibungen in DE/EN/PT, Status.
@@ -63,6 +63,8 @@ noch in Suchmaschinen auf.
 | Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) auf `videos/passung-iso-286.html` + Hauptseite · YouTube: https://youtu.be/S7Y-1CLh-X4 (privat, öffentlich ab 7.12. 17 Uhr) · Hinweis: im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im Quellcode; danach Video neu) |
 | Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) auf `videos/schweissnaht-en-1993-1-8.html` + Hauptseite · YouTube: https://youtu.be/m0NBcqhuKdc (privat, öffentlich ab 9.12. 17 Uhr) |
 
+**Wirkung in der Google-Suche (Zwischenstand 6.12., 28 Tage bis 4.12.; Einzelheiten in `Auswertung-SEO.md` im Claude-Projekt):** Die Passung-Videoseite erscheint bereits 52-mal (Ø Platz 39; Suchen wie „h7 toleranz“, „h7 passung“, „welle g6“), die Suchdarstellung „Videos“ zählt 47 Impressionen (2.12.: 21). Bei Google sind fast alle Seiten indexiert; offen sind noch die Passung-Startseite und eine Videoseite (Dieter beantragt sie in der Search Console).
+
 Einzelheiten: [videoliste.md](videoliste.md)
 
 ## YouTube-Kanal (seit 29.11.2026)
@@ -80,7 +82,7 @@ Einzelheiten: [videoliste.md](videoliste.md)
 
 - **vidIQ** – verbunden mit dem Kanal **DT-ProfiTools** (@dt-profitools, Kanal-ID `UC2j7sAgiFZ6Grwemm2v0EGQ`), nicht mit dem privaten Kanal. Für YouTube-Zahlen (Aufrufe, Abonnenten), YouTube-Suchbegriffe, Themenideen, Titel/Vorschaubild bewerten.
   - Gratis 150 Credits/Monat (neu am 2. jedes Monats), Recherche meist 5 Credits → sparsam. Kanal-Zahlen und Kontostand kosten nichts.
-  - Stand 2.12.: 1 öffentliches Video, 22 Aufrufe, 2 Abonnenten. Erste richtige Auswertung ab 9.12. (alle fünf öffentlich).
+  - Stand 2.12.: 1 öffentliches Video, 22 Aufrufe, 2 Abonnenten. **Stand 6.12.: 3 öffentliche Videos, 161 Aufrufe, 6 Abonnenten.** Erste richtige Auswertung ab 9.12. (alle fünf öffentlich).
   - Änderungen am Kanal (Titel, Beschreibung, Sichtbarkeit) weiter über **Windsor 135204**; über vidIQ nur nach ausdrücklicher Freigabe.
   - **Upload über vidIQ funktioniert (seit 4.12.):** Dieter lädt die MP4 im vidIQ-Upload-Fenster im Chat hoch („Use uploaded in chat“), Claude legt per `vidiq_social_post_draft_create` den YouTube-Beitrag an und veröffentlicht nach Freigabe (`vidiq_social_post_publish`). Gratis 3 YouTube-Uploads/Tag, Neustart 8 Uhr Lissabon. Claudes Umgebung erreicht den vidIQ-Speicher nicht direkt. Vorschaubild austauschen (`update_video_thumbnail`) noch nicht getestet.
 
