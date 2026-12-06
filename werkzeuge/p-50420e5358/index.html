@@ -243,7 +243,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
     <div class="tl"><span class="dot"></span><details><summary>6.12. – Zwischenstand: Impressionen fast verfünffacht</summary><div class="in">
       <p>Google 28 Tage (7.11.–4.12.): 687 Impressionen, 11 Klicks (davon 7 echte Fremdklicks). Ausgangswert 149 / 4, am 2.12. 458 / 10. Zuletzt etwa 72 Impressionen pro Tag. Einzelheiten im Bereich „Zahlen“ und in „Auswertung-SEO.md“.</p>
-      <p>Bing: 46 Impressionen (2.12.: 26). IndexNow für alle 24 Seiten neu angestoßen. <b>Abends geprüft:</b> Es gibt keine alten Adressen mehr. Bing kennt die Startseite (indexiert), Info und Datenschutz (absichtlich gesperrt) und index.html (richtig ausgeschlossen). Bei Schraube und Passung hat Bing noch gar nichts aufgenommen – dort die Sitemaps prüfen.</p>
+      <p>Bing: 46 Impressionen (2.12.: 26). IndexNow für alle 24 Seiten neu angestoßen. <b>Abends geprüft:</b> Es gibt keine alten Adressen mehr. Bing kennt die Startseite (indexiert), Info und Datenschutz (absichtlich gesperrt) und index.html (richtig ausgeschlossen). Bei Schraube und Passung hat Bing noch nichts aufgenommen, obwohl beide Sitemaps richtig eingetragen sind („Erfolg“) – Bing braucht dort einfach länger.</p>
+      <p><b>Info-Seite freigegeben (PR #67):</b> „Informationen – DT-ProfiTools“ ist jetzt für Suchmaschinen sichtbar und steht in der Sitemap. Sie zeigt Google, Bing und KI-Suchen, wer hinter den Programmen steht. Impressum und Datenschutz bleiben gesperrt.</p>
       <p>Lighthouse 6.12.: unverändert gut (Schweißnaht-Programm 78, sonst 93–100). YouTube: 161 Aufrufe, 6 Abonnenten.</p>
     </div></details></div>
 
@@ -925,8 +926,7 @@ LH.forEach(r=>{
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
-  ["bingsm","Bing: Sitemaps bei Schraube und Passung prüfen","Bing Webmaster → oben die Property Schraube bzw. Passung wählen → links „Sitemaps“: steht die Sitemap mit „Erfolg“ drin? Sonst „Sitemap übermitteln“. Dazu unter „URL-Übermittlung“ die Startseite mit /en/ und /pt/ eintragen. Foto an Claude."],
-  ["infohtml","Entscheiden: Info-Seite für Suchmaschinen freigeben?","Die Seite „Informationen – DT-ProfiTools“ ist bisher für Suchmaschinen gesperrt (noindex). Freigeben hilft Google, Bing und KI-Suchen zu erkennen, wer hinter den Programmen steht. Impressum und Datenschutz bleiben gesperrt."],
+  ["gscinfo","Info-Seite in der Search Console beantragen","Property dt-profidreieck.de → oben ins Suchfeld https://dt-profidreieck.de/info.html → „Indexierung beantragen“. Seit 6.12. ist die Seite für Suchmaschinen freigegeben."],
   ["gscpass","Passung-Seite und fehlende Videoseite in der Search Console beantragen","Stand 6.12.: sonst ist bei Google fast alles indexiert."],
   ["gsc","Indexierung in der Search Console beantragen","Neue Adressen je Property (/en/, /pt/), Dreieck-Startseite erneut. Liste unter „Werkzeuge“."],
   ["frau","Ehefrau auf die portugiesischen Seiten schauen lassen","dt-profidreieck.de/pt/ und die Dreieck-Startseite /pt/#aufgaben"],
