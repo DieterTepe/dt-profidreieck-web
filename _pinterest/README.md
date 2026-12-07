@@ -52,7 +52,7 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 Im Projekt-Dashboard (`werkzeuge/p-50420e5358/index.html`) die Liste `PINS` im Skript ergänzen:
 `[Pin-ID, Kurzname, Ziel-Link, Bilddatei, Titel]`. Die Gruppe ergibt sich aus dem Dateinamen
 (`pin-dreieck-…`, `pin-schraube-…`, `pin-passung-…`, `pin-schweissnaht-…`); neue Gruppen in
-`GRUPPEN` eintragen. Die Anzahl zeigt das Dashboard automatisch.
+`GRUPPEN` eintragen. Die Anzahl zeigt das Dashboard automatisch. Die Vorschaubilder lädt das Dashboard direkt von dt-profidreieck.de (`../../Landigpage_Daten/pins/<datei>.jpg`).
 
 ## Entscheidungen (Pinterest)
 
