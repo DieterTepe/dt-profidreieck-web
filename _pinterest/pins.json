@@ -13,7 +13,8 @@
    "alt_text": "Ergebnis im Dreiecksrechner DT-ProfiDreieck: Seiten 7, 5 und 6 mm, Winkel 78,46°, 44,42° und 57,12°, Fläche 14,70 mm².",
    "link": "https://dietertepe.github.io/test-dreieck/",
    "pin_id": "696369161184413624",
-   "status": "online"
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413624/"
   },
   {
    "datei": "pin-dreieck-en.jpg",
@@ -22,8 +23,9 @@
    "description": "Triangle calculator with full working: enter three sides and get all angles, the area (Heron's formula, no height needed) and every height. Example: sides 7, 5 and 6 mm → angles 78.46°, 44.42°, 57.12°, area 14.70 mm². Law of cosines shown step by step. Free trial in your browser, no sign-up.",
    "alt_text": "Triangle calculator result: sides 7, 5 and 6 mm, angles 78.46°, 44.42° and 57.12°, area 14.70 mm².",
    "link": "https://dietertepe.github.io/test-dreieck/en/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413770",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413770/"
   },
   {
    "datei": "pin-dreieck-video.jpg",
@@ -32,8 +34,9 @@
    "description": "Video: Knotenblech mit a = 400 mm, b = 250 mm und 70° berechnen. Ergebnis c = 392,55 mm, Winkel 73,24° und 36,76°, Fläche 46.984,63 mm². Danach die Kontur als DXF in echten Millimetern für Laser, Plasma und CNC (Vollversion). Dreieck berechnen mit Kosinussatz und Rechenweg.",
    "alt_text": "DXF-Vorschau eines Knotenblechs mit den Seiten 400, 250 und 392,55 mm.",
    "link": "https://dt-profidreieck.de/videos/dreieck-dxf-werkstatt.html",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413772",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413772/"
   },
   {
    "datei": "pin-schraube-de.jpg",
@@ -42,8 +45,9 @@
    "description": "Schraubenberechnung nach VDI 2230 mit Rechenweg: Vorspannkraft, Anziehdrehmoment und Sicherheiten Schritt für Schritt. Beispiel M12 10.9: F_M 27.519 … 46.782 N ≤ F_Mzul 58.379 N, Anziehdrehmoment 103,4 N·m, S_F 1,23. Für Konstruktion und Werkstatt. Kostenlose Testversion im Browser, ohne Anmeldung.",
    "alt_text": "Ergebnis der Schraubenberechnung M12 10.9 nach VDI 2230 mit Anziehdrehmoment 103,4 N·m.",
    "link": "https://dietertepe.github.io/dt-profischraube-web/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413773",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413773/"
   },
   {
    "datei": "pin-schraube-en.jpg",
@@ -52,8 +56,9 @@
    "description": "Bolted joint calculation to VDI 2230 with every step shown. Example M16 10.9, clamp length 40 mm, axial load 12 kN, shear load 4 kN → F_Mzul = 106,119 N, tightening torque 274 N·m, S_F = 1.25. Free trial in your browser, no sign-up.",
    "alt_text": "VDI 2230 bolt calculation for M16 10.9 with safety factors.",
    "link": "https://dietertepe.github.io/dt-profischraube-web/en/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413774",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413774/"
   },
   {
    "datei": "pin-schraube-video.jpg",
@@ -62,8 +67,9 @@
    "description": "Video: Durchsteckverbindung M16 10.9, Klemmlänge 40 mm, Axialkraft 12 kN, Querkraft 4 kN. Ergebnis F_Mzul = 106.119 N, Anziehdrehmoment 274 N·m, Sicherheiten S_F 1,25, S_P 1,38, S_G 1,30. Mit Verspannungsdiagramm und Rechenweg. VDI 2230 Beispiel.",
    "alt_text": "Sicherheiten der Schraube M16 10.9: S_F 1,25, S_P 1,38, S_G 1,30.",
    "link": "https://dt-profidreieck.de/videos/schraube-vdi-2230.html",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413775",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413775/"
   },
   {
    "datei": "pin-passung-de.jpg",
@@ -72,8 +78,9 @@
    "description": "Passung berechnen nach ISO 286: „25 H7/g6“ eintippen, sofort erscheinen Abmaße, Spiel und Toleranzfeld. Beispiel 25 H7/g6: Spiel 7 … 41 µm. Auch Pressverbände nach DIN 7190 mit Fugendruck und Einpresskraft. Kostenlose Testversion im Browser, ohne Anmeldung.",
    "alt_text": "Toleranzfeld der Passung 25 H7/g6 mit Spiel 7 bis 41 µm.",
    "link": "https://dietertepe.github.io/dt-profipassung-web/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413776",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413776/"
   },
   {
    "datei": "pin-passung-en.jpg",
@@ -82,8 +89,9 @@
    "description": "ISO 286 fit calculator: type “25 H7/g6” and get limits, clearance and tolerance zones instantly. Example 25 H7/g6: clearance 7 … 41 µm. Press fits like H7/s6 with contact pressure and press-in force. Free trial in your browser, no sign-up.",
    "alt_text": "Tolerance zones of the fit 25 H7/g6, clearance 7 to 41 µm.",
    "link": "https://dietertepe.github.io/dt-profipassung-web/en/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413778",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413778/"
   },
   {
    "datei": "pin-passung-video.jpg",
@@ -92,8 +100,9 @@
    "description": "Video: Zahnrad-Schrumpfsitz 60 H7/s6. Übermaß 23 … 72 µm, Fugendruck 24,3 … 88,6 N/mm², Drehmoment 962 Nm, Einpresskraft 116,9 kN, Nabe auf 211 °C erwärmen. Dazu 25 H7/g6 mit Spiel 7 … 41 µm.",
    "alt_text": "Ergebnis Pressverband 60 H7/s6 mit Fugendruck und Einpresskraft.",
    "link": "https://dt-profidreieck.de/videos/passung-iso-286.html",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413779",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413779/"
   },
   {
    "datei": "pin-schweissnaht-de.jpg",
@@ -102,8 +111,9 @@
    "description": "Schweißnaht berechnen online: Kehl- und Stumpfnähte nach EN 1993-1-8 mit Rechenweg. Beispiel Rundrohr 114,3 × 6, Kehlnaht a = 4 mm, S235, Torsion 9 kNm → τ∥ = 113,3 N/mm², σ_v = 196,3 ≤ 360 N/mm², Auslastung 0,55. Auch Aluminium. Kostenlose Testversion im Browser, ohne Anmeldung.",
    "alt_text": "Nachweis einer Kehlnaht: Vergleichsspannung 196,3 N/mm² kleiner als 360 N/mm².",
    "link": "https://dietertepe.github.io/dt-profischweissnaht-web/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413780",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413780/"
   },
   {
    "datei": "pin-schweissnaht-en.jpg",
@@ -112,8 +122,9 @@
    "description": "Weld stress calculation step by step: τ∥ = F / (Σ a·l). Example: 2 fillet welds, a = 4 mm, l = 100 mm, F = 100 kN, S235 → τ∥ = 125 N/mm², σ_w = 216.5 ≤ 360 N/mm², η = 0.60. Weld strength calculator for fillet and butt welds, circular welds under torsion and aluminium welds. Free trial in your browser.",
    "alt_text": "Weld stress formula with a worked fillet weld example, 125 N/mm².",
    "link": "https://dietertepe.github.io/dt-profischweissnaht-web/en/",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413781",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413781/"
   },
   {
    "datei": "pin-schweissnaht-video.jpg",
@@ -122,8 +133,9 @@
    "description": "Video: Schweißnahtberechnung am Rundrohr 114,3 × 6 unter Torsion 9 kNm, Kehlnaht a = 4 mm, S235. W_t = 79.408 mm³, τ∥ = 113,3 N/mm², σ_v = 196,3 ≤ 360 N/mm². Rechenweg in 7 Schritten.",
    "alt_text": "Kehlnaht am Rundrohr unter Torsion: Rechenweg mit Schubspannung 113,34 N/mm² und Vergleichsspannung 196,31 N/mm².",
    "link": "https://dt-profidreieck.de/videos/schweissnaht-en-1993-1-8.html",
-   "pin_id": null,
-   "status": "offen – nach Dieters OK zum Test-Pin"
+   "pin_id": "696369161184413782",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184413782/"
   }
  ]
 }
