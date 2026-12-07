@@ -137,6 +137,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <div id="todos"></div>
   </div>
 
+  <div class="card" id="pinCard">
+    <h2>📌 Pinterest-Pins prüfen</h2>
+    <p class="s muted">Pin antippen → öffnet sich in der Pinterest-App. Prüfen: Bild scharf, Text richtig, und führt „Besuchen“ auf die angegebene Seite? Dann Haken setzen. Die Haken bleiben nur auf diesem Gerät gespeichert.</p>
+    <div id="pinliste"></div>
+    <p class="s muted" id="pinstand"></p>
+    <div class="erkl">Stimmt etwas nicht, sag Claude einfach, welcher Pin und was – zum Beispiel „Pin Schraube Englisch: Bild unscharf“.</div>
+  </div>
+
   <div class="card">
     <h2>💬 Sätze für Claude</h2>
     <p class="s muted">Antippen kopiert den Satz. Dann einfach im Projekt „Überarbeiten“ in einen neuen Chat einfügen.</p>
@@ -818,7 +826,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     </div></details>
     <details><summary>Pinterest <span class="pill ok">Pinnwand seit 7.12.</span></summary><div class="in">
       <p>Konto „dieter2136“, über Windsor.ai verbunden. Claude kann Pinnwände anlegen und Pins veröffentlichen (Bild, Titel, Beschreibung, Alt-Text, Link).</p>
-      <p><b>Pinnwand „Berechnungen für Werkstatt &amp; Konstruktion“</b> (ID 696369229823029992, öffentlich). Geplant: 12 Pins, je Programm Deutsch, Englisch und Video. Seit 7.12. sind alle 12 Pins online (Liste mit Pin-Nummern: <code>_pinterest/pins.json</code>). Später: Pin-Zahlen (Impressionen, Klicks) auswerten, eventuell Pins auf Portugiesisch.</p>
+      <p><b>Pinnwand „Berechnungen für Werkstatt &amp; Konstruktion“</b> (ID 696369229823029992, öffentlich). Geplant: 12 Pins, je Programm Deutsch, Englisch und Video. Seit 7.12. sind alle 12 Pins online (Liste mit Pin-Nummern: <code>_pinterest/pins.json</code>). Prüfliste mit allen 12 Pins: Bereich Start → „📌 Pinterest-Pins prüfen“. Später: Pin-Zahlen (Impressionen, Klicks) auswerten, eventuell Pins auf Portugiesisch.</p>
       <p class="s"><b>Bilder:</b> <code>Landigpage_Daten/pins/</code> (1000 × 1500, echte Programmbilder, keine KI). Adresse für Pinterest: dt-profidreieck.de/Landigpage_Daten/pins/&lt;datei&gt;.jpg. Nicht verlinkt, nicht in der Sitemap.</p>
       <div class="erkl warn"><b>Wichtig:</b> Jeder Pin erst nach deiner Freigabe.</div>
       <div class="erkl"><b>Warum Pinterest?</b> Pinterest ist auch eine Suchmaschine für Bilder. Pins bleiben lange auffindbar und bringen Besucher über ihren Link direkt auf deine Seite, ohne dass du Geld für Werbung ausgibst.</div>
@@ -961,8 +969,27 @@ LH.forEach(r=>{
   d.innerHTML=h+'</div>'; lhx.appendChild(d);
 });
 
+
+/* ---------- Pinterest-Pins prüfen ---------- */
+const PINS=[["696369161184413624", "Dreieck · Deutsch", "dietertepe.github.io/test-dreieck/"], ["696369161184413770", "Dreieck · Englisch", "dietertepe.github.io/test-dreieck/en/"], ["696369161184413772", "Knotenblech · Video", "dt-profidreieck.de/videos/dreieck-dxf-werkstatt.html"], ["696369161184413773", "Schraube · Deutsch", "dietertepe.github.io/dt-profischraube-web/"], ["696369161184413774", "Schraube · Englisch", "dietertepe.github.io/dt-profischraube-web/en/"], ["696369161184413775", "Schraube M16 · Video", "dt-profidreieck.de/videos/schraube-vdi-2230.html"], ["696369161184413776", "Passung · Deutsch", "dietertepe.github.io/dt-profipassung-web/"], ["696369161184413778", "Passung · Englisch", "dietertepe.github.io/dt-profipassung-web/en/"], ["696369161184413779", "Pressverband · Video", "dt-profidreieck.de/videos/passung-iso-286.html"], ["696369161184413780", "Schweißnaht · Deutsch", "dietertepe.github.io/dt-profischweissnaht-web/"], ["696369161184413781", "Schweißnaht · Englisch", "dietertepe.github.io/dt-profischweissnaht-web/en/"], ["696369161184413782", "Rohr unter Torsion · Video", "dt-profidreieck.de/videos/schweissnaht-en-1993-1-8.html"]];
+let pinOk={}; try{pinOk=JSON.parse(localStorage.getItem("dtPinPruefung")||"{}");}catch(e){}
+const pl=document.getElementById("pinliste"), ps=document.getElementById("pinstand");
+function pinZaehler(){const n=PINS.filter(p=>pinOk[p[0]]).length; ps.textContent=n+" von "+PINS.length+" Pins geprüft"+(n===PINS.length?" ✓":"");}
+PINS.forEach(p=>{
+  const l=document.createElement("label"); l.className="todo"+(pinOk[p[0]]?" done":"");
+  l.innerHTML='<input type="checkbox"><div class="tx"><b></b><small></small> <a target="_blank" rel="noopener">Pin öffnen ↗</a></div>';
+  const cb=l.querySelector("input"); cb.checked=!!pinOk[p[0]];
+  l.querySelector("b").textContent=p[1]; l.querySelector("small").textContent="führt zu "+p[2];
+  l.querySelector("a").href="https://www.pinterest.com/pin/"+p[0]+"/";
+  cb.onchange=()=>{pinOk[p[0]]=cb.checked; l.classList.toggle("done",cb.checked); pinZaehler();
+    try{localStorage.setItem("dtPinPruefung",JSON.stringify(pinOk));}catch(e){}};
+  pl.appendChild(l);
+});
+pinZaehler();
+
 /* ---------- Aufgaben ---------- */
 const TODOS=[
+  ["pinpruef","Pinterest: alle 12 Pins in der App prüfen","Liste „📌 Pinterest-Pins prüfen“ weiter unten auf dieser Seite: jeden Pin antippen, prüfen, Haken setzen."],
   ["bingurl","Optional: Bing – Startseiten Schraube und Passung per „URL-Übermittlung“ eintragen","Bing Webmaster → Property der Startseite → URL-Übermittlung: /, /en/, /pt/. Bing nimmt diese beiden bisher nur langsam auf."],
   ["frau","Ehefrau auf die portugiesischen Seiten schauen lassen","dt-profidreieck.de/pt/ und die Dreieck-Startseite /pt/#aufgaben"],
   ["vid","Videoseiten auf EN/PT (optional)","Mit dem neuen Weg sind echte EN/PT-Videos möglich: Claude stellt das Programm per ?lang= um und filmt es neu."],
