@@ -76,8 +76,8 @@ KOPF = {
  "schweissnaht": {
   "de": ("Schweißnaht berechnen EN 1993-1-8 | DT-ProfiSchweissnaht",
          "Schweißnaht nach EN 1993-1-8 online berechnen: Kehl- und Stumpfnähte, maßstäbliches Nahtbild, Rechenweg mit Quellen. Gratis im Browser testen."),
-  "en": ("Weld Strength Calculator EN 1993-1-8 | DT-ProfiSchweissnaht",
-         "Check fillet and butt welds to EN 1993-1-8 (Eurocode 3): true-to-scale weld layout and a calculation path with sources. Try it free online."),
+  "en": ("Weld Stress Calculator – Fillet Welds to EN 1993-1-8",
+         "Calculate weld stress and weld strength online: fillet and butt welds to EN 1993-1-8, tubes under torsion, formulas step by step. Free trial in your browser."),
   "pt": ("Cálculo de Solda EN 1993-1-8 | DT-ProfiSchweissnaht",
          "Verifique soldas de filete e de topo conforme EN 1993-1-8 (Eurocode 3): geometria do cordão em escala e memória de cálculo. Teste grátis."),
  },
@@ -218,8 +218,8 @@ T = {
  },
  "schweissnaht": {
   "en": dict(
-   kat="Weld calculation to Eurocode 3",
-   h1='<em>Calculate</em> welds to EN 1993-1-8 – fully traceable.',
+   kat="Weld stress & weld strength calculator",
+   h1='<em>Weld stress</em> calculator for fillet and butt welds – EN 1993-1-8, fully traceable.',
    lead="With <strong>DT-ProfiSchweissnaht</strong> you check welds to EN 1993-1-8 (Eurocode 3) and to classic mechanical engineering methods. Every step shows formula, inserted values, result and source – and the program states openly what it does not check.",
    caption="Weld layout · check · calculation path with sources",
    img_alt="Start view of DT-ProfiSchweissnaht with utilisation, equivalent stress and governing point",
@@ -232,7 +232,9 @@ T = {
              ("Openly stated limits", "A list of what the program does not check – so what it calculates is clearly bounded and documented.")],
    steps=["Choose material and steel grade.", "Enter weld type and weld geometry.", "Set actions and calculation method.", "Check weld layout, verification and calculation path."],
    box=("Example: simplified method", "In the simplified method of EN 1993-1-8, the force per unit length is compared with the design resistance:"),
-   faq=[("Which standard does DT-ProfiSchweissnaht use?", "EN 1993-1-8 (Eurocode 3) and the classic methods of mechanical engineering; heat control to EN 1011-2."),
+   faq=[("How do I calculate weld stress?", "Divide the force by the effective throat area (throat thickness a × weld length l). For EN 1993-1-8 the stress components are combined into an equivalent stress and compared with f<sub>u</sub> / (β<sub>w</sub> · γ<sub>M2</sub>); DT-ProfiSchweissnaht shows every step with formula and values."),
+        ("Can I calculate aluminium welds?", "Yes. DT-ProfiSchweissnaht covers EN AW-5083, EN AW-6060 and EN AW-6082 with filler metals 5356 and 4043A to EN 1999-1-1. The weld is checked against the weld metal strength f<sub>w</sub> (aluminium has no β<sub>w</sub>), and the softening of the heat-affected zone (ρ<sub>haz</sub>) is shown – without it, aluminium welds come out far too favourable."),
+        ("Which standard does DT-ProfiSchweissnaht use?", "EN 1993-1-8 (Eurocode 3) and the classic methods of mechanical engineering; heat control to EN 1011-2."),
         ("Which welds are supported?", "Fillet welds and butt welds with the matching weld preparations; the weld layout is drawn to scale."),
         ("What does the program not check?", "The program lists explicitly what it does not check – for example verifications outside the weld itself."),
         ("What does the free version do?", "It calculates everything. Only outputs are locked: save, open, print and the Word report. It may be passed on freely."),
@@ -292,11 +294,14 @@ T["dreieck"]["pt"]["aufgaben"] = {
  "btn": "Calcular área, ângulo ou altura agora →"}
 
 T["schweissnaht"]["en"]["aufgaben"] = {
- "eyebrow": "Worked example",
- "h2": "Weld calculation for a tube under torsion",
- "text": "A typical case in machine and steel construction: a tube welded all round to a plate is twisted. This is how DT-ProfiSchweissnaht checks the circular weld.",
+ "eyebrow": "Worked examples",
+ "h2": "Weld strength calculation for a tube under torsion",
+ "text": "First the basic weld stress formula, then a typical case in machine and steel construction: a tube welded all round to a plate is twisted. This is how DT-ProfiSchweissnaht checks the weld.",
  "items": [
-  {"id": "rohr-torsion", "h3": "Example: round tube under torsion – circular fillet weld to EN 1993-1-8",
+  {"id": "weld-stress-formula", "h3": "Weld stress formula – how weld stress is calculated",
+   "text": "For a fillet weld the force is carried by the throat area a · l. In the directional method of EN 1993-1-8 the stresses σ<sub>⊥</sub>, τ<sub>⊥</sub> and τ<sub>∥</sub> are combined into one equivalent stress and compared with the weld strength. Hand calculation: two fillet welds, a = 4 mm, l = 100 mm, F = 100 kN, S235.",
+   "formeln": ["τ<sub>∥</sub> = F / (Σ a · l)", "σ<sub>w</sub> = √(σ<sub>⊥</sub>² + 3 · (τ<sub>⊥</sub>² + τ<sub>∥</sub>²)) ≤ f<sub>u</sub> / (β<sub>w</sub> · γ<sub>M2</sub>)", "τ<sub>∥</sub> = 100,000 / (2 · 4 · 100) = 125 N/mm²", "σ<sub>w</sub> = √3 · 125 = 216.5 N/mm² ≤ 360 / (0.80 · 1.25) = 360 N/mm²", "η = 216.5 / 360 = 0.60 ✓"]},
+  {"id": "rohr-torsion", "h3": "Circular weld strength calculation: round tube under torsion (EN 1993-1-8)",
    "text": "Round tube Ø 114.3 × 6 mm welded to a plate, fillet weld all round with throat a = 4 mm, S235, torque T = 9 kNm. Under torsion the shear stress runs along the weld (τ<sub>∥</sub>); the outer edge of the weld governs.",
    "formeln": ["W<sub>t</sub> = I<sub>p</sub> / r<sub>max</sub> = 79,408 mm³", "τ<sub>∥</sub> = T / W<sub>t</sub> = 9,000,000 / 79,408 = 113.3 N/mm²", "σ<sub>v</sub> = √3 · τ<sub>∥</sub> = 196.3 N/mm² ≤ 360 N/mm²", "η = 196.3 / 360 = 0.55 ✓"]},
   {"id": "selbst-rechnen", "h3": "Recalculate the example yourself",
