@@ -74,7 +74,7 @@ Einzelheiten: [videoliste.md](videoliste.md)
 - **Upload:** Windsor `upload_video` ist für diesen Kanal „rate-limited“ (29./30.11.). Ablauf deshalb: Dieter lädt die MP4 von dt-profidreieck.de in der Studio-App als „Privat“ hoch → kopiert die Links → Claude setzt per `update_video_details` Titel, Beschreibung, Tags, Kategorie 28, Sichtbarkeit → Dieter prüft, ob Titel und Vorschaubild zusammenpassen.
 - Beschreibungs-Schema: Aufgabe · Ergebnis · Kapitel (0:00, jedes ≥ 10 s) · Testversion-Link · Preis Vollversion · „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ · Impressum/Datenschutz.
 - Kanal-Links (seit 1.12.): 1. „Programme kostenlos testen“ → https://dt-profidreieck.de/ (wird unter dem Kanalnamen angezeigt), 2. Impressum, 3. Datenschutz (`datenschutz.html#youtube`-Abschnitt existiert).
-- Vorschaubilder: große Kacheln (Dieters Motive, Schrift von Claude vergrößert) seit 1.12. bei allen fünf Videos eingesetzt. Dateien bei Claude: `/home/claude/yt/kachel/Kachel_*_gross_1280.jpg`.
+- Vorschaubilder: große Kacheln (Dieters Motive, Schrift von Claude vergrößert) seit 1.12. bei allen fünf Videos eingesetzt. Die Kachel-Dateien lagen nur in Claudes Arbeitsumgebung und sind nicht mehr vorhanden (jede Chat-Umgebung startet irgendwann neu). Öffentlich abrufbar sind sie auf YouTube: `https://i.ytimg.com/vi/<Video-ID>/maxresdefault.jpg`.
 - Bilder: Kanalbild = Webseiten-Logo (800 × 800), Banner 2560 × 1440 (Schrift im sicheren Bereich 1546 × 423).
 - Veröffentlichung: 1./3./5./7./9.12.2026 je 17 Uhr (Y01 → Y05), Claude schaltet per geplanter Aufgabe um.
 
@@ -99,7 +99,7 @@ Jede Playlist beginnt mit einem nicht gelisteten 9-s-Intro (Titelbild, weil YouT
 | DT-ProfiSchweißnaht – Schweißnaht nach EN 1993-1-8 | PLC8qaC_yXNMM | AUz4i_bysVk | Y05 |
 | Eigene Videos (öffentlich, vor privaten Inhalten auf „Privat“) | PLfRJ5abEEqwQ | gywt_Y1QWsI | – |
 
-Intro-Werkzeug: `/home/claude/intro/intro.py` (Bild 16:9 mit dunklem Rand, langsamer Zoom, Musik, Textzeile). Achtung App: „Speichern“ legt ein Video zusätzlich in die zuletzt benutzte Playlist – danach prüfen.
+Intro-Werkzeug: lag nur in Claudes Arbeitsumgebung (`/home/claude/intro/intro.py`, nicht mehr vorhanden; bei Bedarf neu bauen: Bild 16:9 mit dunklem Rand, langsamer Zoom, Musik, Textzeile). Achtung App: „Speichern“ legt ein Video zusätzlich in die zuletzt benutzte Playlist – danach prüfen.
 - **Canva** (Gratis-Konto) – Bilder für Vorschaubilder, Pinterest-Pins und LinkedIn. Nur nach Freigabe verwenden. „Größe ändern“ nur im Bezahl-Tarif.
 - **Typefully** (Gratis, 10 Beiträge/Monat) – verbunden mit Dieters LinkedIn-Profil. Für Beiträge wie „YouTube-Kanal ist online“ oder je Video ein Fachbeitrag mit Link: Claude legt einen Entwurf an, veröffentlicht nur nach Freigabe.
 - Details: Projekt.md (Abschnitt 3) im Claude-Projekt „Überarbeiten“.
