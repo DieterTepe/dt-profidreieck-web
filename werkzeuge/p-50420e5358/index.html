@@ -56,6 +56,12 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin:1px 2px 1px 0;white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
 .lang a{display:inline-block;margin-right:6px;font-weight:700;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);border-radius:8px}
+details.card.klapp{padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:visible}
+details.card.klapp>summary{padding:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+details.card.klapp>summary h2{font-size:1.02rem;margin:0;flex:1 1 auto}
+details.card.klapp>summary .kurz{flex-basis:100%;padding-left:18px;font-size:.84rem;color:var(--muted);font-weight:600}
+details.card.klapp[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details.card.klapp>.in{padding:0 14px 14px}
 details.aelter{background:none;border-style:dashed;margin-top:12px}details.aelter>.in{padding:0 8px 8px 8px}
 .tl{position:relative;padding-left:18px;margin:6px 0}
 .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:0;width:2px;background:var(--line)}
@@ -471,38 +477,23 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 <!-- ============ ZAHLEN ============ -->
 <section class="tab" id="t-zahlen">
   <div class="card">
-    <h2>🔎 Ausgangswerte Google</h2>
-    <p class="s muted">28 Tage bis 18.11.2026, also vor der Überarbeitung. Das ist die Vergleichsbasis.</p>
+    <h2>📊 Entwicklung auf einen Blick</h2>
+    <p class="s muted">Google, jeweils die letzten 28 Tage. Alle Einzelheiten darunter zum Aufklappen, neueste zuerst.</p>
     <div class="tw"><table>
-      <thead><tr><th>Seite</th><th>Impressionen</th><th>Klicks</th><th>Ø Position</th></tr></thead>
+      <thead><tr><th>Daten bis</th><th>Google Impressionen</th><th>Klicks</th><th>Bing</th></tr></thead>
       <tbody>
-        <tr><td>Dreieck – Startseite</td><td>116</td><td>0</td><td>16,2</td></tr>
-        <tr><td>dt-profidreieck.de</td><td>29</td><td>4</td><td>17,9</td></tr>
-        <tr><td>Schraube – Programm</td><td>2</td><td>0</td><td>7</td></tr>
-        <tr><td>Schraube – Startseite</td><td>1</td><td>1</td><td>3</td></tr>
-        <tr><td>Schweißnaht – Startseite</td><td>1</td><td>0</td><td>30</td></tr>
-        <tr><td>Passung, Videoseiten</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td><b>4.12.</b></td><td><b>687</b><div class="bar"><i style="width:100%;background:var(--accent)"></i></div></td><td><b>11</b> <span class="muted s">(7 echte)</span></td><td style="white-space:nowrap">46 / 1</td></tr>
+        <tr><td>30.11.</td><td>458<div class="bar"><i style="width:67%;background:var(--accent)"></i></div></td><td>10 <span class="muted s">(6 echte)</span></td><td style="white-space:nowrap">26 / 1</td></tr>
+        <tr><td>26.11.</td><td>273<div class="bar"><i style="width:40%;background:var(--accent)"></i></div></td><td>5</td><td style="white-space:nowrap">17 / 1</td></tr>
+        <tr><td>18.11. <span class="pill">Ausgangswert</span></td><td>149<div class="bar"><i style="width:22%;background:var(--accent)"></i></div></td><td>4</td><td style="white-space:nowrap">9 / 3</td></tr>
       </tbody>
     </table></div>
-    <details><summary>Was bedeuten die Spalten?</summary><div class="in">
-      <p><b>Impressionen:</b> So oft wurde die Seite in den Suchergebnissen angezeigt, egal ob jemand geklickt hat.</p>
-      <p><b>Klicks:</b> So oft wurde in den Suchergebnissen auf die Seite geklickt.</p>
-      <p><b>Ø Position:</b> der durchschnittliche Platz in den Ergebnissen. 1 ist ganz oben. Ab Platz 11 steht die Seite auf der zweiten Ergebnisseite, dort klickt kaum noch jemand.</p>
-    </div></details>
+    <p class="s"><b>YouTube</b> (6.12.): 3 öffentliche Videos, 161 Aufrufe, 6 Abonnenten. <b>Nächste Auswertung</b> ~8.12., Ubersuggest misst am 9.12.</p>
+    <!-- Pflege-Regel: Neuer Zwischenstand = neue Zeile oben in dieser Tabelle (Balkenbreite relativ zum größten Wert)
+         und eine neue aufklappbare Karte direkt darunter (ganz oben). -->
   </div>
 
-  <div class="card">
-    <h2>🔎 Ausgangswerte Bing</h2>
-    <p class="s muted">30 Tage bis 19.11.2026</p>
-    <div class="grid">
-      <div class="kpi"><small>Impressionen</small><b>9</b></div>
-      <div class="kpi"><small>Klicks</small><b>3</b></div>
-    </div>
-    <p class="s">Fast nur Suchen mit „dt-profi“, also Leute, die dich schon kennen. Einzige fremde Suche: „schweißnahtberechnung rohr torsion“. Daraus entstand am 24.11. das Rohr-Beispiel auf der Schweißnaht-Seite.</p>
-  </div>
-
-  <div class="card">
-    <h2>📊 Zwischenstand Google (6.12.)</h2>
+  <details class="card klapp"><summary><h2>📊 Zwischenstand 6.12.</h2><span class="kurz">687 Impressionen · 11 Klicks · Bing 46 / 1</span></summary><div class="in">
     <p class="s muted">Google-Exporte, letzte 28 Tage (7.11.–4.12.) · Bing 28 Tage: 46 Impressionen, 1 Klick</p>
     <div class="grid">
       <div class="kpi"><small>Impressionen 28 T</small><b>687</b></div>
@@ -528,10 +519,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p><b>Bing</b> wächst langsam: 46 Impressionen (2.12.: 26), davon 38 Schweißnaht.</p>
       <p><b>YouTube (vidIQ, 6.12.):</b> 3 öffentliche Videos, 161 Aufrufe, 6 Abonnenten (2.12.: 22 / 2).</p>
     </div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>📊 Zwischenstand Google (2.12.)</h2>
+  <details class="card klapp"><summary><h2>📊 Zwischenstand 2.12.</h2><span class="kurz">458 Impressionen · 10 Klicks · Bing 26 / 1</span></summary><div class="in">
     <p class="s muted">Google-Exporte, letzte 28 Tage (3.–30.11.) · Bing 28 Tage: 26 Impressionen, 1 Klick</p>
     <div class="grid">
       <div class="kpi"><small>Impressionen 28 T</small><b>458</b></div>
@@ -553,10 +543,38 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p><b>Passung:</b> Google zeigt bei „passungsrechner“ und „h7 g6“ das Testprogramm statt der Startseite.</p>
       <p><b>Videos:</b> Die Hauptseite erscheint 21-mal als Video-Treffer.</p>
     </div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>📈 Ubersuggest-Projekt</h2>
+  <details class="card klapp"><summary><h2>🔎 Ausgangswerte Google</h2><span class="kurz">bis 18.11. · 149 Impressionen · 4 Klicks</span></summary><div class="in">
+    <p class="s muted">28 Tage bis 18.11.2026, also vor der Überarbeitung. Das ist die Vergleichsbasis.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Seite</th><th>Impressionen</th><th>Klicks</th><th>Ø Position</th></tr></thead>
+      <tbody>
+        <tr><td>Dreieck – Startseite</td><td>116</td><td>0</td><td>16,2</td></tr>
+        <tr><td>dt-profidreieck.de</td><td>29</td><td>4</td><td>17,9</td></tr>
+        <tr><td>Schraube – Programm</td><td>2</td><td>0</td><td>7</td></tr>
+        <tr><td>Schraube – Startseite</td><td>1</td><td>1</td><td>3</td></tr>
+        <tr><td>Schweißnaht – Startseite</td><td>1</td><td>0</td><td>30</td></tr>
+        <tr><td>Passung, Videoseiten</td><td>–</td><td>–</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+    <details><summary>Was bedeuten die Spalten?</summary><div class="in">
+      <p><b>Impressionen:</b> So oft wurde die Seite in den Suchergebnissen angezeigt, egal ob jemand geklickt hat.</p>
+      <p><b>Klicks:</b> So oft wurde in den Suchergebnissen auf die Seite geklickt.</p>
+      <p><b>Ø Position:</b> der durchschnittliche Platz in den Ergebnissen. 1 ist ganz oben. Ab Platz 11 steht die Seite auf der zweiten Ergebnisseite, dort klickt kaum noch jemand.</p>
+    </div></details>
+  </div></details>
+
+  <details class="card klapp"><summary><h2>🔎 Ausgangswerte Bing</h2><span class="kurz">bis 19.11. · 9 Impressionen · 3 Klicks</span></summary><div class="in">
+    <p class="s muted">30 Tage bis 19.11.2026</p>
+    <div class="grid">
+      <div class="kpi"><small>Impressionen</small><b>9</b></div>
+      <div class="kpi"><small>Klicks</small><b>3</b></div>
+    </div>
+    <p class="s">Fast nur Suchen mit „dt-profi“, also Leute, die dich schon kennen. Einzige fremde Suche: „schweißnahtberechnung rohr torsion“. Daraus entstand am 24.11. das Rohr-Beispiel auf der Schweißnaht-Seite.</p>
+  </div></details>
+
+  <details class="card klapp"><summary><h2>📈 Ubersuggest-Projekt</h2><span class="kurz">2.12.: 9 von 25 Begriffen in den Top 100 · nächste Messung 9.12.</span></summary><div class="in">
     <p class="s muted">Angelegt 25.11.2026 · dietertepe.github.io · Deutschland · Platzierung wöchentlich</p>
     <div class="grid">
       <div class="kpi"><small>Suchbegriffe</small><b>25</b></div>
@@ -572,10 +590,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s"><b>Schweißnaht (5):</b> schweißnaht berechnen · schweißnahtberechnung online · kehlnaht berechnen · schweißnahtberechnung rohr torsion · schweißnaht berechnen eurocode 3</p>
     </div></details>
     <div class="erkl"><b>Gut zu wissen:</b> Gratis gibt es nur 1 Domain und 1 Land. Die Hauptseite dt-profidreieck.de und die englischen und portugiesischen Seiten werden hier nicht gemessen. Hin und wieder prüfen wir, ob Begriffe getauscht werden sollen.</div>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>⚡ Lighthouse live</h2>
+  <details class="card klapp"><summary><h2>⚡ Lighthouse 6.12.</h2><span class="kurz">SEO überall 100 · Leistung 78–100</span></summary><div class="in">
     <p class="s muted">Median aus 3 Messungen, 6.12.2026. Reihenfolge: Leistung · Barrierefreiheit · Best Practices · SEO</p>
     <div class="lh" id="lh"></div>
     <p class="s">Die <span class="w" data-w="Layout-Verschiebung">Layout-Verschiebung</span> liegt überall bei 0,000–0,003, also praktisch null.</p>
@@ -589,10 +606,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <details><summary>Warum ist Schweißnaht bei der Leistung schwächer?</summary><div class="in">
       <p>Das verschlüsselte Skript ist 1,1 MB groß und braucht ca. 0,5 Sekunden Rechenzeit. Deshalb schwanken die Messungen (73–85). Besser geht es nur über den Programmcode selbst.</p>
     </div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>🎯 Begriffs-Tabelle</h2>
+  <details class="card klapp"><summary><h2>🎯 Begriffs-Tabelle</h2><span class="kurz">Welche Seite zielt auf welche Suche</span></summary><div class="in">
     <p class="s">Welche Seite zielt auf welche Suche? Jede Seite hat ihr eigenes Hauptthema, damit sich deine Seiten bei Google nicht gegenseitig Konkurrenz machen.</p>
     <p class="s muted">Zahlen = Suchen pro Monat laut Ubersuggest (23.11.2026; DE = Deutschland, EN = USA, PT = Brasilien)</p>
     <div class="tw"><table>
@@ -616,7 +632,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p><b>PT:</b> „com 3 lados diferentes“, „sem altura“, „com dois lados e um ângulo“, „pelo ângulo“, „escaleno“</p>
     </div></details>
     <div class="erkl"><b>Erkenntnis:</b> Das größte Potenzial hat der Dreiecksrechner, auf Deutsch und vor allem auf Englisch. Nach Schraube, Passung und Schweißnaht sucht wenig Publikum, dafür sehr gezielt (Fachleute). Für Portugiesisch hat Ubersuggest nur wenige Daten.</div>
-  </div>
+  </div></details>
 </section>
 
 <!-- ============ WERKZEUGE ============ -->
@@ -992,7 +1008,7 @@ function filter(q){
   secs.forEach(s=>s.classList.add("on"));
   blocks().forEach(c=>{
     const hit=c.textContent.toLowerCase().includes(q); c.classList.toggle("hide",!hit);
-    if(hit){ c.querySelectorAll("details").forEach(d=>{ if(d.textContent.toLowerCase().includes(q)) d.open=true; }); markIn(c,q); }
+    if(hit){ if(c.tagName==="DETAILS") c.open=true; c.querySelectorAll("details").forEach(d=>{ if(d.textContent.toLowerCase().includes(q)) d.open=true; }); markIn(c,q); }
   });
 }
 let tmr; suche.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>filter(suche.value),180);});
