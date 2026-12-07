@@ -56,6 +56,13 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin:1px 2px 1px 0;white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
 .lang a{display:inline-block;margin-right:6px;font-weight:700;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);border-radius:8px}
+.pingrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pin{background:var(--panel2);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:3px}
+.pin .pimg img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.pin b{font-size:.88rem;line-height:1.25;margin-top:4px}.pin small{color:var(--muted);font-size:.72rem;word-break:break-all}
+.pbtn{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.pb{display:block;text-align:center;font-weight:700;font-size:.82rem;padding:7px 6px;border-radius:9px;border:1px solid var(--accent)}
+.pb.zl{border-color:var(--line);color:var(--text)}
 details.card.klapp{padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:visible}
 details.card.klapp>summary{padding:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 details.card.klapp>summary h2{font-size:1.02rem;margin:0;flex:1 1 auto}
@@ -135,14 +142,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>✅ Deine Aufgaben</h2>
     <p class="s muted">Haken setzen, wenn erledigt. Die Haken bleiben nur auf diesem Gerät gespeichert.</p>
     <div id="todos"></div>
-  </div>
-
-  <div class="card" id="pinCard">
-    <h2>📌 Pinterest-Pins prüfen</h2>
-    <p class="s muted">Pin antippen → öffnet sich in der Pinterest-App. Prüfen: Bild scharf, Text richtig, und führt „Besuchen“ auf die angegebene Seite? Dann Haken setzen. Die Haken bleiben nur auf diesem Gerät gespeichert.</p>
-    <div id="pinliste"></div>
-    <p class="s muted" id="pinstand"></p>
-    <div class="erkl">Stimmt etwas nicht, sag Claude einfach, welcher Pin und was – zum Beispiel „Pin Schraube Englisch: Bild unscharf“.</div>
   </div>
 
   <div class="card">
@@ -258,7 +257,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p>Neue öffentliche Pinnwand <b>„Berechnungen für Werkstatt &amp; Konstruktion“</b> im Konto dieter2136 (ID 696369229823029992). Je Programm ein Pin auf Deutsch, einer auf Englisch und einer zum Video – zusammen 12.</p>
       <ul class="s"><li><b>Bilder:</b> 12 Pin-Bilder im Hochformat (1000 × 1500) mit echten Programmbildern, neu im Browser aufgenommen, keine KI. Abgelegt in <code>Landigpage_Daten/pins/</code> (PR #77), nicht verlinkt und nicht in der Sitemap.</li>
       <li><b>Test-Pin:</b> „Dreieck berechnen aus 3 Seiten“ → Dreieck-Startseite (<a href="https://www.pinterest.com/pin/696369161184413624/" target="_blank" rel="noopener">Pin ansehen</a>). Von dir in der App geprüft: „super geworden“.</li>
-      <li><b>Danach die übrigen 11 Pins</b> angelegt – jetzt sind alle 12 online: je Programm Deutsch → Startseite, Englisch → /en/, Video → Videoseite. Texte und Pin-Nummern im Arbeitsordner <code>_pinterest/pins.json</code>.</li></ul>
+      <li><b>Danach die übrigen 11 Pins</b> angelegt – jetzt sind alle 12 online: je Programm Deutsch → Startseite, Englisch → /en/, Video → Videoseite. Texte und Pin-Nummern im Arbeitsordner <code>_pinterest/pins.json</code>.</li>
+      <li><b>Alle 12 Pins von dir geprüft</b> (7.12.). Seitdem eigener Bereich <b>„📌 Pins“</b> unten in der Leiste: jeder Pin mit Bild, „Pin öffnen“ und „Ziel-Seite“ zum Antippen.</li></ul>
     </div></details></div>
 
     <div class="tl"><span class="dot"></span><details><summary>7.12. – Schweißnaht Englisch: „Weld Stress Calculator“ online</summary><div class="in">
@@ -658,6 +658,28 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div></details>
 </section>
 
+<!-- ============ PINS ============ -->
+<section class="tab" id="t-pins">
+  <div class="card">
+    <h2>📌 Pinterest-Pinnwand</h2>
+    <p><b>„Berechnungen für Werkstatt &amp; Konstruktion“</b> · Konto dieter2136 · <b id="pinanzahl">12</b> Pins, alle am 7.12. von dir geprüft <span class="pill ok">✓</span></p>
+    <p class="s">Bild oder „Pin öffnen“ antippen → der Pin öffnet sich in der Pinterest-App. „Ziel-Seite“ öffnet die Seite, auf die der Pin führt.</p>
+    <p><a href="https://www.pinterest.com/dieter2136/" target="_blank" rel="noopener">Profil und Pinnwand auf Pinterest öffnen ↗</a></p>
+    <details><summary>Regeln für neue Pins</summary><div class="in">
+      <ul class="s">
+        <li>Zahlen und Formeln nur aus den echten Rechenbeispielen der Startseiten und Videos.</li>
+        <li>Bilder 1000 × 1500, JPG unter 300 KB, in <code>Landigpage_Daten/pins/</code>; echte Programmbilder, keine KI (sonst Hinweis „Bild mit KI-Unterstützung erstellt.“).</li>
+        <li>Ziel-Links ohne Tracking-Zusätze. Jeder Pin nur nach deiner Freigabe.</li>
+        <li>Ändern sich Programmbeispiele, die betroffenen Pins prüfen.</li>
+      </ul>
+    </div></details>
+    <details><summary>Zahlen (ab ca. 21.12.)</summary><div class="in">
+      <p class="s">Impressionen, Klicks und Speicherungen der Pins liest Claude über Windsor aus und trägt sie in Auswertung-SEO.md ein. Danach entscheiden wir, ob weitere Pins sinnvoll sind (z. B. Portugiesisch oder neue Rechenbeispiele).</p>
+    </div></details>
+  </div>
+  <div id="pingruppen"></div>
+</section>
+
 <!-- ============ WERKZEUGE ============ -->
 <section class="tab" id="t-werkzeuge">
   <div class="card">
@@ -875,6 +897,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   <button data-t="seiten"><span>🌐</span>Seiten</button>
   <button data-t="verlauf"><span>📜</span>Verlauf</button>
   <button data-t="zahlen"><span>📊</span>Zahlen</button>
+  <button data-t="pins"><span>📌</span>Pins</button>
   <button data-t="werkzeuge"><span>🧰</span>Werkzeuge</button>
 </nav>
 
@@ -970,26 +993,31 @@ LH.forEach(r=>{
 });
 
 
-/* ---------- Pinterest-Pins prüfen ---------- */
-const PINS=[["696369161184413624", "Dreieck · Deutsch", "dietertepe.github.io/test-dreieck/"], ["696369161184413770", "Dreieck · Englisch", "dietertepe.github.io/test-dreieck/en/"], ["696369161184413772", "Knotenblech · Video", "dt-profidreieck.de/videos/dreieck-dxf-werkstatt.html"], ["696369161184413773", "Schraube · Deutsch", "dietertepe.github.io/dt-profischraube-web/"], ["696369161184413774", "Schraube · Englisch", "dietertepe.github.io/dt-profischraube-web/en/"], ["696369161184413775", "Schraube M16 · Video", "dt-profidreieck.de/videos/schraube-vdi-2230.html"], ["696369161184413776", "Passung · Deutsch", "dietertepe.github.io/dt-profipassung-web/"], ["696369161184413778", "Passung · Englisch", "dietertepe.github.io/dt-profipassung-web/en/"], ["696369161184413779", "Pressverband · Video", "dt-profidreieck.de/videos/passung-iso-286.html"], ["696369161184413780", "Schweißnaht · Deutsch", "dietertepe.github.io/dt-profischweissnaht-web/"], ["696369161184413781", "Schweißnaht · Englisch", "dietertepe.github.io/dt-profischweissnaht-web/en/"], ["696369161184413782", "Rohr unter Torsion · Video", "dt-profidreieck.de/videos/schweissnaht-en-1993-1-8.html"]];
-let pinOk={}; try{pinOk=JSON.parse(localStorage.getItem("dtPinPruefung")||"{}");}catch(e){}
-const pl=document.getElementById("pinliste"), ps=document.getElementById("pinstand");
-function pinZaehler(){const n=PINS.filter(p=>pinOk[p[0]]).length; ps.textContent=n+" von "+PINS.length+" Pins geprüft"+(n===PINS.length?" ✓":"");}
-PINS.forEach(p=>{
-  const l=document.createElement("label"); l.className="todo"+(pinOk[p[0]]?" done":"");
-  l.innerHTML='<input type="checkbox"><div class="tx"><b></b><small></small> <a target="_blank" rel="noopener">Pin öffnen ↗</a></div>';
-  const cb=l.querySelector("input"); cb.checked=!!pinOk[p[0]];
-  l.querySelector("b").textContent=p[1]; l.querySelector("small").textContent="führt zu "+p[2];
-  l.querySelector("a").href="https://www.pinterest.com/pin/"+p[0]+"/";
-  cb.onchange=()=>{pinOk[p[0]]=cb.checked; l.classList.toggle("done",cb.checked); pinZaehler();
-    try{localStorage.setItem("dtPinPruefung",JSON.stringify(pinOk));}catch(e){}};
-  pl.appendChild(l);
+/* ---------- Pinterest-Pins (Bereich „Pins“) ----------
+   Neue Pins: hier ergänzen [Pin-ID, Kurzname, Ziel-Link, Bilddatei in Landigpage_Daten/pins/, Titel] */
+const PINS=[["696369161184413624", "Dreieck · Deutsch", "https://dietertepe.github.io/test-dreieck/", "pin-dreieck-de.jpg", "Dreieck berechnen aus 3 Seiten – Winkel, Fläche & Höhe mit Rechenweg"], ["696369161184413770", "Dreieck · Englisch", "https://dietertepe.github.io/test-dreieck/en/", "pin-dreieck-en.jpg", "Triangle Calculator – Angles, Area & Height from 3 Sides, Step by Step"], ["696369161184413772", "Knotenblech · Video", "https://dt-profidreieck.de/videos/dreieck-dxf-werkstatt.html", "pin-dreieck-video.jpg", "Knotenblech berechnen und als DXF an die CNC – Dreieck mit Rechenweg (Video)"], ["696369161184413773", "Schraube · Deutsch", "https://dietertepe.github.io/dt-profischraube-web/", "pin-schraube-de.jpg", "Schraubenberechnung online nach VDI 2230 – Vorspannkraft & Anziehdrehmoment"], ["696369161184413774", "Schraube · Englisch", "https://dietertepe.github.io/dt-profischraube-web/en/", "pin-schraube-en.jpg", "VDI 2230 Bolt Calculator – Preload, Tightening Torque & Safety Factors"], ["696369161184413775", "Schraube M16 · Video", "https://dt-profidreieck.de/videos/schraube-vdi-2230.html", "pin-schraube-video.jpg", "Schraube M16 10.9 nach VDI 2230 berechnen – Video mit Rechenweg"], ["696369161184413776", "Passung · Deutsch", "https://dietertepe.github.io/dt-profipassung-web/", "pin-passung-de.jpg", "Passungsrechner ISO 286 – Passung H7/g6 berechnen mit Toleranzfeld"], ["696369161184413778", "Passung · Englisch", "https://dietertepe.github.io/dt-profipassung-web/en/", "pin-passung-en.jpg", "ISO 286 Fit & Tolerance Calculator – H7/g6 Clearance and Press Fits"], ["696369161184413779", "Pressverband · Video", "https://dt-profidreieck.de/videos/passung-iso-286.html", "pin-passung-video.jpg", "Passung H7/g6 und Pressverband H7/s6 berechnen – Video ISO 286 & DIN 7190"], ["696369161184413780", "Schweißnaht · Deutsch", "https://dietertepe.github.io/dt-profischweissnaht-web/", "pin-schweissnaht-de.jpg", "Schweißnaht berechnen nach EN 1993-1-8 – Kehlnaht mit Rechenweg"], ["696369161184413781", "Schweißnaht · Englisch", "https://dietertepe.github.io/dt-profischweissnaht-web/en/", "pin-schweissnaht-en.jpg", "Weld Stress Calculator – Fillet Weld Stress Formula to EN 1993-1-8"], ["696369161184413782", "Rohr unter Torsion · Video", "https://dt-profidreieck.de/videos/schweissnaht-en-1993-1-8.html", "pin-schweissnaht-video.jpg", "Schweißnaht am Rohr unter Torsion berechnen – Kehlnaht EN 1993-1-8 (Video)"]];
+const GRUPPEN=[["Dreieck","pin-dreieck"],["Schraube","pin-schraube"],["Passung","pin-passung"],["Schweißnaht","pin-schweissnaht"]];
+const pg=document.getElementById("pingruppen");
+GRUPPEN.forEach(g=>{
+  const box=document.createElement("div"); box.className="card";
+  box.innerHTML='<h2></h2><div class="pingrid"></div>'; box.querySelector("h2").textContent=g[0];
+  const grid=box.querySelector(".pingrid");
+  PINS.filter(x=>x[3].startsWith(g[1]+"-")).forEach(x=>{
+    const el=document.createElement("div"); el.className="pin";
+    const url="https://www.pinterest.com/pin/"+x[0]+"/";
+    el.innerHTML='<a class="pimg" target="_blank" rel="noopener"><img loading="lazy" alt=""></a><b></b><small></small><div class="pbtn"><a class="pb" target="_blank" rel="noopener">Pin öffnen ↗</a><a class="pb zl" target="_blank" rel="noopener">Ziel-Seite ↗</a></div>';
+    el.querySelector(".pimg").href=url;
+    const im=el.querySelector("img"); im.src="../../Landigpage_Daten/pins/"+x[3]; im.alt=x[4];
+    el.querySelector("b").textContent=x[1]; el.querySelector("small").textContent=x[2].replace("https://","");
+    el.querySelectorAll(".pb")[0].href=url; el.querySelectorAll(".pb")[1].href=x[2];
+    grid.appendChild(el);
+  });
+  pg.appendChild(box);
 });
-pinZaehler();
+document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
-  ["pinpruef","Pinterest: alle 12 Pins in der App prüfen","Liste „📌 Pinterest-Pins prüfen“ weiter unten auf dieser Seite: jeden Pin antippen, prüfen, Haken setzen."],
   ["bingurl","Optional: Bing – Startseiten Schraube und Passung per „URL-Übermittlung“ eintragen","Bing Webmaster → Property der Startseite → URL-Übermittlung: /, /en/, /pt/. Bing nimmt diese beiden bisher nur langsam auf."],
   ["frau","Ehefrau auf die portugiesischen Seiten schauen lassen","dt-profidreieck.de/pt/ und die Dreieck-Startseite /pt/#aufgaben"],
   ["vid","Videoseiten auf EN/PT (optional)","Mit dem neuen Weg sind echte EN/PT-Videos möglich: Claude stellt das Programm per ?lang= um und filmt es neu."],
