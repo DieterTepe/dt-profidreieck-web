@@ -1,6 +1,6 @@
 # YouTube – Arbeitsordner
 
-Stand: 06.12.2026 · Besitzer: Dieter Tepe
+Stand: 07.12.2026 · Besitzer: Dieter Tepe
 
 Hier liegt alles, was für die YouTube-Videos gebraucht wird: Planung, Drehbücher,
 Titel und Beschreibungen in DE/EN/PT, Status.
@@ -60,7 +60,7 @@ noch in Suchmaschinen auf.
 | Y01 | Dreieck: Fläche, Winkel, Höhe aus 3 Seiten | V1 (KI, `videos/dreieck-berechnen-demo.html`) | **Freigegeben 25.11.** · Webseite: `Dreieck_Daten/videos/dreieck-aus-3-seiten.mp4` (5,7 MB) auf `videos/dreieck-berechnen-demo.html` + Hauptseite · YouTube: https://youtu.be/-lu2qksggNk (**öffentlich seit 1.12.2026**) |
 | Y02 | Dreieck: Knotenblech a = 400, b = 250, γ = 70° → Zeichnung → DXF für CNC (Vollversion) | V2 (KI, `videos/dreieck-dxf-werkstatt.html`) | **Freigegeben 27.11.** · Webseite: `Dreieck_Daten/videos/dreieck-knotenblech-dxf.mp4` (4,7 MB, 1:22) auf `videos/dreieck-dxf-werkstatt.html` + Hauptseite · YouTube: https://youtu.be/oaaQ4LodDWI (**öffentlich seit 3.12.2026**) |
 | Y03 | Schraube: VDI 2230, Beispiel „Kombiniert M16 10.9 (axial + Querkraft)“ | `schraube-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schraube_Daten/videos/schraube-m16-vdi-2230.mp4` (8,9 MB, 1:33) auf `videos/schraube-vdi-2230.html` + Hauptseite · YouTube: https://youtu.be/c_hOLzBPb5M (**öffentlich seit 5.12.2026**) |
-| Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) auf `videos/passung-iso-286.html` + Hauptseite · YouTube: https://youtu.be/S7Y-1CLh-X4 (privat, öffentlich ab 7.12. 17 Uhr) · Hinweis: im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im Quellcode; danach Video neu) |
+| Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) auf `videos/passung-iso-286.html` + Hauptseite · YouTube: https://youtu.be/S7Y-1CLh-X4 (**öffentlich seit 7.12.2026**) · Hinweis: im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im Quellcode; danach Video neu) |
 | Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | **Freigegeben 26.11.** · Webseite: `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) auf `videos/schweissnaht-en-1993-1-8.html` + Hauptseite · YouTube: https://youtu.be/m0NBcqhuKdc (privat, öffentlich ab 9.12. 17 Uhr) |
 
 **Wirkung in der Google-Suche (Zwischenstand 6.12., 28 Tage bis 4.12.; Einzelheiten in `Auswertung-SEO.md` im Claude-Projekt):** Die Passung-Videoseite erscheint bereits 52-mal (Ø Platz 39; Suchen wie „h7 toleranz“, „h7 passung“, „welle g6“), die Suchdarstellung „Videos“ zählt 47 Impressionen (2.12.: 21). Bei Google sind fast alle Seiten indexiert; offen sind noch die Passung-Startseite und eine Videoseite (Dieter beantragt sie in der Search Console).
