@@ -8,7 +8,7 @@ im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist
 
 **Was woanders steht (nicht hier doppeln):**
 - Videoseiten-Adressen, YouTube-Links und Veröffentlichungs-Status je Video, Kanal-Adresse,
-  Windsor-Konto (135204 / privat 121983) und alle Konnektoren: `Projekt.md` (Abschnitte 1 und 3).
+  Windsor-Konten und alle Konnektoren: `Projekt.md` (Abschnitte 1 und 3).
 - Zahlen (Aufrufe, Abonnenten, Google-Treffer der Videoseiten) und Begriffs-Tabelle für Titel
   und Beschreibungen: `Auswertung-SEO.md`.
 - Was wann erledigt wurde: `Erledigt.md`.
