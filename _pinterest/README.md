@@ -1,9 +1,68 @@
-# Pinterest – Pinnwand „Berechnungen für Werkstatt & Konstruktion“
+# Pinterest – Arbeitsordner
 
-Arbeitsordner (wird von GitHub Pages nicht veröffentlicht). Pinnwand-ID 696369229823029992, Konto dieter2136 über Windsor.ai (`pinterest_organic`).
+Stand: 07.12.2026 (neu geordnet) · Besitzer: Dieter Tepe
 
-- `pins.json` – alle 12 Pins mit Titel, Beschreibung, Alt-Text, Ziel-Link, Pin-ID und Status (freigegeben 7.12.2026).
-- Bilder: `Landigpage_Daten/pins/` (1000 × 1500, JPG < 300 KB, nicht verlinkt, nicht in der Sitemap, nicht unter /werkzeuge/).
-- `cap.py`, `cap2.py` – Programmbilder im eigenen Browser aufnehmen (Testversionen lokal aus den Repos, DE und `?lang=en`).
-- `build.py` – baut die Pin-Bilder (Logo, Schrift weiß/türkis/gold, echtes Programmbild, Ergebnis, Knopf). Pfade auf Claudes Arbeitsumgebung (/home/claude/pins/) anpassen.
-- Regeln: Zahlen nur aus echten Rechenbeispielen; keine KI-Bilder (sonst „Bild mit KI-Unterstützung erstellt.“ in die Beschreibung); keine Tracking-Zusätze; jeder Pin nur nach Dieters Freigabe.
+**Dies ist die einzige Stelle für die ausführlichen Pinterest-Angaben und -Regeln.** `Projekt.md`
+im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher. Zahlen der Pins
+(Impressionen, Klicks, Speicherungen) stehen in `Auswertung-SEO.md`, der Verlauf in `Erledigt.md`.
+
+Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
+
+## Pinnwand
+
+- **Name:** „Berechnungen für Werkstatt & Konstruktion“ (öffentlich)
+- **Pinnwand-ID:** 696369229823029992
+- **Konto:** dieter2136 – Profil https://www.pinterest.com/dieter2136/
+- **Zugriff für Claude:** Windsor.ai, Konnektor `pinterest_organic`, Aktionen `create_board`,
+  `create_pin`. Vor dem Anlegen mit `get_connectors` prüfen, ob verbunden.
+- **16 Pins** – je Programm (Dreieck, Schraube, Passung, Schweißnaht) vier:
+  Deutsch → Startseite, Englisch → `/en/`, Video → Videoseite (deutsch), Portugiesisch → `/pt/`.
+  - 12 Pins (DE, EN, Video) seit 7.12. vormittags, von Dieter in der App geprüft.
+  - 4 PT-Pins seit 7.12. nachmittags, Texte von Dieters Frau gegengelesen.
+  - Test-Pin Dreieck DE: https://www.pinterest.com/pin/696369161184413624/
+- **Alle Pin-IDs, Titel, Beschreibungen, Alt-Texte und Ziel-Links:** `pins.json` (hier im Ordner).
+- **Alle Pins zum Antippen:** Projekt-Dashboard → Bereich „📌 Pins“.
+
+## Dateien
+
+- `pins.json` – alle 16 Pins mit Titel, Beschreibung, Alt-Text, Ziel-Link, Bilddatei, Pin-ID und Status.
+- **Bilder:** `Landigpage_Daten/pins/` → `https://dt-profidreieck.de/Landigpage_Daten/pins/<datei>.jpg`
+  (1000 × 1500, JPG < 300 KB; nicht verlinkt, nicht in der Sitemap, **nicht unter `/werkzeuge/`**,
+  weil robots.txt das sperrt). Dateinamen `pin-<programm>-<de|en|video|pt>.jpg`.
+- `cap.py`, `cap2.py` – Programmbilder im eigenen Browser aufnehmen (Testversionen lokal aus den
+  Repos, DE und `?lang=en`).
+- `cap_pt.py` – dasselbe für Portugiesisch (`?lang=pt`).
+- `build.py`, `build_pt.py` – bauen die Pin-Bilder (Logo, Schrift weiß/türkis/gold, echtes
+  Programmbild, Ergebnis, Knopf). Pfade auf Claudes Arbeitsumgebung anpassen; die Umgebung wird
+  zurückgesetzt, deshalb Ergebnisse immer ins Repo.
+
+## Regeln
+
+- Zahlen und Formeln nur aus den **echten Rechenbeispielen** der Startseiten und Videos.
+- Bilder 1000 × 1500, JPG < 300 KB, per Pull Request nach `Landigpage_Daten/pins/`.
+- Nur echte Programmbilder, **keine KI**. Hat ein Bild doch KI-Anteile, kommt
+  „Bild mit KI-Unterstützung erstellt.“ in die Beschreibung.
+- Ziel-Links ohne Tracking-Zusätze.
+- Pinnwand und **jeder Pin nur nach Dieters ausdrücklicher Freigabe**.
+- Ändern sich Programmbeispiele, auch die betroffenen Pins prüfen.
+- Begriffe für Titel und Beschreibung: Begriffs-Tabelle in `Auswertung-SEO.md`.
+
+## Neue Pins ins Dashboard
+
+Im Projekt-Dashboard (`werkzeuge/p-50420e5358/index.html`) die Liste `PINS` im Skript ergänzen:
+`[Pin-ID, Kurzname, Ziel-Link, Bilddatei, Titel]`. Die Gruppe ergibt sich aus dem Dateinamen
+(`pin-dreieck-…`, `pin-schraube-…`, `pin-passung-…`, `pin-schweissnaht-…`); neue Gruppen in
+`GRUPPEN` eintragen. Die Anzahl zeigt das Dashboard automatisch.
+
+## Entscheidungen (Pinterest)
+
+- **7.12.:** eine Pinnwand „Berechnungen für Werkstatt & Konstruktion“ (kurzer Name statt
+  „DT-ProfiTools – …“, Claude durfte entscheiden); je Programm DE → Startseite, EN → `/en/`,
+  Video → Videoseite; Pin-Bilder mit Python statt Canva, nur echte Programmbilder; erst ein
+  Test-Pin, nach Dieters OK die übrigen 11. Nach Dieters Prüfung ersetzt der Dashboard-Bereich
+  „📌 Pins“ die frühere Prüfliste (alle Pins zum Antippen, ohne Haken).
+- **7.12. nachmittags – Portugiesisch** (viele Besucher aus Brasilien): je Programm ein PT-Pin →
+  `/pt/`-Startseite, gleicher Stil, Bilder mit `?lang=pt`; Plan, Bilder und Anlegen in einem
+  Schritt freigegeben („komplett frei“), ohne Test-Pin. **Vorerst keine PT-Video-Pins**, weil die
+  Videoseiten nur Deutsch sind; ob PT-Videos (und dann PT-Video-Pins) kommen, wird am 10.12.
+  besprochen (siehe `Projekt.md`, offene Punkte).
