@@ -12,7 +12,12 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <!--
   DT-ProfiTools Projekt-Dashboard – nur fuer Dieter. Nicht verlinken.
-  Inhalt = Projekt.md aus dem Claude-Projekt "Ueberarbeiten" (Stand siehe STAND unten).
+  Quellen (Claude-Projekt "Ueberarbeiten", Stand siehe STAND unten; jede Angabe steht nur an einer Stelle):
+    Start, Seiten, Verlauf  -> Projekt.md (Verlauf ausfuehrlich: Erledigt.md)
+    Zahlen, Begriffs-Tabelle -> Auswertung-SEO.md
+    Werkzeuge, Woerterbuch   -> Anleitung.md
+    Pins (Liste PINS)        -> _pinterest/pins.json, Pflege: _pinterest/README.md (Repo)
+    YouTube-Einzelheiten     -> _youtube/README.md (Repo)
   Keine fremden Skripte, nichts wird gesendet. Nur die Haken bei den Aufgaben
   werden im Browser dieses Geraets gespeichert (localStorage).
   Aktualisieren: Claude sagen "Aktualisiere das Projekt-Dashboard aus Projekt.md".
@@ -150,7 +155,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <p class="s muted">Antippen kopiert den Satz. Dann einfach im Projekt „Überarbeiten“ in einen neuen Chat einfügen.</p>
     <button class="copy">Lies Projekt.md und mach weiter mit …</button>
     <button class="copy">Lies Projekt.md und Auswertung-SEO.md und mach die Auswertung vom 8.12.</button>
-    <button class="copy">Vergleiche Google und Bing mit den Ausgangswerten in Projekt.md</button>
+    <button class="copy">Vergleiche Google und Bing mit den Ausgangswerten in Auswertung-SEO.md</button>
     <button class="copy">Starte die Lighthouse-Messung von Hand und zeig mir die Werte</button>
     <button class="copy">Prüfe die Klicks für „dreiecksberechnung online“ seit dem 24.11.</button>
     <button class="copy">Zeig mir die Ubersuggest-Platzierungen und schlag vor, welche Begriffe wir tauschen</button>
@@ -254,6 +259,17 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>7.12. abends – Projekt-Dokumente neu geordnet</summary><div class="in">
+      <p>Damit jeder Chat schneller und mit weniger Aufwand den Stand kennt, sind die Projekt-Dokumente aufgeräumt. <b>Jede Angabe steht jetzt an genau einer Stelle</b>, sonst nur ein Verweis.</p>
+      <ul class="s">
+        <li><b>Projekt.md</b> ist etwa halb so groß: aktueller Stand, Regeln, Aufgaben, Entscheidungen. Oben eine Tabelle „Was steht wo – wann lesen“.</li>
+        <li><b>Anleitung.md</b> (neu): alle Werkzeuge einfach erklärt und das Wörterbuch – Quelle für „Werkzeuge“ hier im Dashboard.</li>
+        <li><b>Auswertung-SEO.md</b>: alle Zahlen an einem Ort – Ausgangswerte, Entwicklung, Ubersuggest mit den 25 Begriffen, Begriffs-Tabelle, frühere Zahlen.</li>
+        <li><b>YouTube- und Pinterest-Regeln</b> ausführlich in <code>_youtube/README.md</code> und <code>_pinterest/README.md</code> (PR #89), in Projekt.md nur die Kurzfassung.</li>
+      </ul>
+      <p class="s">Am Inhalt dieses Dashboards ändert sich nichts.</p>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>7.12. – Viertes Video auf YouTube öffentlich</summary><div class="in">
       <p>„Passung H7/g6 und Pressverband H7/s6 berechnen“ ist seit 17 Uhr öffentlich: <a href="https://youtu.be/S7Y-1CLh-X4" target="_blank" rel="noopener">youtu.be/S7Y-1CLh-X4</a>. Es erscheint automatisch in den Playlists DT-ProfiPassung und Gesamtübersicht.</p>
       <p class="s">Als Nächstes: 9.12. Schweißnaht, 17 Uhr – dann sind alle fünf Videos online.</p>
@@ -266,6 +282,10 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <li>Alle 4 im Bereich „📌 Pins“ zum Antippen.</li></ul>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">29</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>7.12. – Pinterest-Pinnwand mit 12 Pins online</summary><div class="in">
       <p>Neue öffentliche Pinnwand <b>„Berechnungen für Werkstatt &amp; Konstruktion“</b> im Konto dieter2136 (ID 696369229823029992). Je Programm ein Pin auf Deutsch, einer auf Englisch und einer zum Video – zusammen 12.</p>
       <ul class="s"><li><b>Bilder:</b> 12 Pin-Bilder im Hochformat (1000 × 1500) mit echten Programmbildern, neu im Browser aufgenommen, keine KI. Abgelegt in <code>Landigpage_Daten/pins/</code> (PR #77), nicht verlinkt und nicht in der Sitemap.</li>
@@ -275,10 +295,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     </div></details></div>
 
 
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">28</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>7.12. – Schweißnaht Englisch: „Weld Stress Calculator“ online</summary><div class="in">
       <p>Von dir freigegeben und sofort eingebaut (PR #16 im Schweißnaht-Repo, Generator PR #74). Nur die <b>englische</b> Startseite hat sich geändert, Deutsch und Portugiesisch bleiben gleich.</p>
       <ul class="s"><li><b>Titel:</b> „Weld Stress Calculator – Fillet Welds to EN 1993-1-8“, neue Beschreibung und Überschrift.</li>
@@ -525,7 +541,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </tbody>
     </table></div>
     <p class="s"><b>YouTube</b> (6.12.): 3 öffentliche Videos, 161 Aufrufe, 6 Abonnenten. <b>Nächste Auswertung</b> ~8.12., Ubersuggest misst am 9.12.</p>
-    <!-- Pflege-Regel: Neuer Zwischenstand = neue Zeile oben in dieser Tabelle (Balkenbreite relativ zum größten Wert)
+    <!-- Quelle: Auswertung-SEO.md (A2 Entwicklung, B Auswertungen). Pflege-Regel: Neuer Zwischenstand = neue Zeile oben in dieser Tabelle (Balkenbreite relativ zum größten Wert)
          und eine neue aufklappbare Karte direkt darunter (ganz oben). -->
   </div>
 
@@ -694,6 +710,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 </section>
 
 <!-- ============ WERKZEUGE ============ -->
+<!-- Quelle für Werkzeuge und Wörterbuch (WB im Skript): Anleitung.md im Claude-Projekt. -->
 <section class="tab" id="t-werkzeuge">
   <div class="card">
     <h2>🔌 Claudes Zugriff (Konnektoren)</h2>
@@ -743,7 +760,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
     <h3>Claude</h3>
     <details><summary>Claude-Projekt „Überarbeiten“</summary><div class="in">
-      <p>Ein Ordner in Claude mit drei Dokumenten: <b>Projekt.md</b> (aktueller Stand, Regeln, offene Aufgaben, Pläne), <b>Auswertung-SEO.md</b> (seit 2.12.: Zahlen je Seite, Ubersuggest-Verlauf, Lighthouse, Text-Entwürfe) und <b>Erledigt.md</b> (seit 7.12.: der ganze Verlauf und alle erledigten Aufgaben, damit Projekt.md schlank bleibt). Jeder neue Chat im Projekt kann alle drei lesen. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
+      <p>Ein Ordner in Claude mit vier Dokumenten: <b>Projekt.md</b> (aktueller Stand, Regeln, Aufgaben, Entscheidungen – wird immer gelesen), <b>Auswertung-SEO.md</b> (alle Zahlen, Ausgangswerte, Suchbegriffe, Text-Entwürfe), <b>Erledigt.md</b> (der ganze Verlauf und alle erledigten Aufgaben) und <b>Anleitung.md</b> (seit 7.12.: alle Werkzeuge einfach erklärt und das Wörterbuch). Jeder neue Chat im Projekt kann alle lesen; welches wann gelesen wird, steht oben in Projekt.md. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
       <p><b>Verwalten:</b> claude.ai → links „Projekte“ → „Überarbeiten“</p>
     </div></details>
     <details><summary>Konnektoren in Claude</summary><div class="in">
@@ -900,7 +917,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 </section>
 
-<p class="foot">Inhalt: Projekt.md, Auswertung-SEO.md und Erledigt.md aus dem Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
+<p class="foot">Inhalt: Projekt.md, Auswertung-SEO.md, Erledigt.md und Anleitung.md aus dem Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
 </main>
 
 <div id="sheet" role="dialog" aria-live="polite"><button aria-label="Schließen">×</button><div id="sheetTx"></div></div>
@@ -1006,7 +1023,7 @@ LH.forEach(r=>{
 });
 
 
-/* ---------- Pinterest-Pins (Bereich „Pins“) ----------
+/* ---------- Pinterest-Pins (Bereich „Pins“) – Quelle: _pinterest/pins.json, Pflege: _pinterest/README.md ----------
    Neue Pins: hier ergänzen [Pin-ID, Kurzname, Ziel-Link, Bilddatei in Landigpage_Daten/pins/, Titel] */
 const PINS=[["696369161184413624", "Dreieck · Deutsch", "https://dietertepe.github.io/test-dreieck/", "pin-dreieck-de.jpg", "Dreieck berechnen aus 3 Seiten – Winkel, Fläche & Höhe mit Rechenweg"], ["696369161184413770", "Dreieck · Englisch", "https://dietertepe.github.io/test-dreieck/en/", "pin-dreieck-en.jpg", "Triangle Calculator – Angles, Area & Height from 3 Sides, Step by Step"], ["696369161184413772", "Knotenblech · Video", "https://dt-profidreieck.de/videos/dreieck-dxf-werkstatt.html", "pin-dreieck-video.jpg", "Knotenblech berechnen und als DXF an die CNC – Dreieck mit Rechenweg (Video)"], ["696369161184413773", "Schraube · Deutsch", "https://dietertepe.github.io/dt-profischraube-web/", "pin-schraube-de.jpg", "Schraubenberechnung online nach VDI 2230 – Vorspannkraft & Anziehdrehmoment"], ["696369161184413774", "Schraube · Englisch", "https://dietertepe.github.io/dt-profischraube-web/en/", "pin-schraube-en.jpg", "VDI 2230 Bolt Calculator – Preload, Tightening Torque & Safety Factors"], ["696369161184413775", "Schraube M16 · Video", "https://dt-profidreieck.de/videos/schraube-vdi-2230.html", "pin-schraube-video.jpg", "Schraube M16 10.9 nach VDI 2230 berechnen – Video mit Rechenweg"], ["696369161184413776", "Passung · Deutsch", "https://dietertepe.github.io/dt-profipassung-web/", "pin-passung-de.jpg", "Passungsrechner ISO 286 – Passung H7/g6 berechnen mit Toleranzfeld"], ["696369161184413778", "Passung · Englisch", "https://dietertepe.github.io/dt-profipassung-web/en/", "pin-passung-en.jpg", "ISO 286 Fit & Tolerance Calculator – H7/g6 Clearance and Press Fits"], ["696369161184413779", "Pressverband · Video", "https://dt-profidreieck.de/videos/passung-iso-286.html", "pin-passung-video.jpg", "Passung H7/g6 und Pressverband H7/s6 berechnen – Video ISO 286 & DIN 7190"], ["696369161184413780", "Schweißnaht · Deutsch", "https://dietertepe.github.io/dt-profischweissnaht-web/", "pin-schweissnaht-de.jpg", "Schweißnaht berechnen nach EN 1993-1-8 – Kehlnaht mit Rechenweg"], ["696369161184413781", "Schweißnaht · Englisch", "https://dietertepe.github.io/dt-profischweissnaht-web/en/", "pin-schweissnaht-en.jpg", "Weld Stress Calculator – Fillet Weld Stress Formula to EN 1993-1-8"], ["696369161184413782", "Rohr unter Torsion · Video", "https://dt-profidreieck.de/videos/schweissnaht-en-1993-1-8.html", "pin-schweissnaht-video.jpg", "Schweißnaht am Rohr unter Torsion berechnen – Kehlnaht EN 1993-1-8 (Video)"], ["696369161184416545", "Dreieck · Portugiesisch", "https://dietertepe.github.io/test-dreieck/pt/", "pin-dreieck-pt.jpg", "Calculadora de Triângulo Online – Ângulos, Área e Altura com 3 Lados"], ["696369161184416546", "Schraube · Portugiesisch", "https://dietertepe.github.io/dt-profischraube-web/pt/", "pin-schraube-pt.jpg", "Cálculo de Parafusos VDI 2230 – Pré-carga e Torque de Aperto"], ["696369161184416547", "Passung · Portugiesisch", "https://dietertepe.github.io/dt-profipassung-web/pt/", "pin-passung-pt.jpg", "Calculadora de Ajustes ISO 286 – Ajuste H7/g6 e Zonas de Tolerância"], ["696369161184416549", "Schweißnaht · Portugiesisch", "https://dietertepe.github.io/dt-profischweissnaht-web/pt/", "pin-schweissnaht-pt.jpg", "Cálculo de Solda de Filete EN 1993-1-8 – com Memória de Cálculo"]];
 const GRUPPEN=[["Dreieck","pin-dreieck"],["Schraube","pin-schraube"],["Passung","pin-passung"],["Schweißnaht","pin-schweissnaht"]];
