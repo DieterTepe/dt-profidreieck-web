@@ -144,8 +144,9 @@
    "description": "Calcular triângulo online: informe os três lados e veja todos os ângulos, a área (fórmula de Heron, sem a altura) e as alturas – com memória de cálculo passo a passo (lei dos cossenos). Exemplo: lados 7, 5 e 6 mm → ângulos 78,46°, 44,42° e 57,12°, área 14,70 mm². Teste grátis no navegador, sem cadastro.",
    "alt_text": "Resultado da calculadora de triângulo: lados 7, 5 e 6 mm, ângulos 78,46°, 44,42° e 57,12°, área 14,70 mm².",
    "link": "https://dietertepe.github.io/test-dreieck/pt/",
-   "pin_id": null,
-   "status": "freigegeben 7.12.2026, wird angelegt"
+   "pin_id": "696369161184416545",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184416545/"
   },
   {
    "datei": "pin-schraube-pt.jpg",
@@ -154,8 +155,9 @@
    "description": "Cálculo de uniões parafusadas conforme VDI 2230 com memória de cálculo: pré-carga, torque de aperto e fatores de segurança passo a passo. Exemplo M12 10.9: pré-carga 27.519 … 46.782 N ≤ F_Mzul 58.379 N, torque de aperto 103,4 N·m, S_F 1,23. Teste grátis no navegador, sem cadastro.",
    "alt_text": "Cálculo de parafuso M12 10.9 conforme VDI 2230 com torque de aperto de 103,4 N·m.",
    "link": "https://dietertepe.github.io/dt-profischraube-web/pt/",
-   "pin_id": null,
-   "status": "freigegeben 7.12.2026, wird angelegt"
+   "pin_id": "696369161184416546",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184416546/"
   },
   {
    "datei": "pin-passung-pt.jpg",
@@ -164,8 +166,9 @@
    "description": "Calcule ajustes ISO 286: digite “25 H7/g6” e veja desvios, folga e zonas de tolerância na hora. Exemplo 25 H7/g6: folga 7 … 41 µm. Também ajustes prensados conforme DIN 7190 com pressão de contato e força de prensagem. Teste grátis no navegador, sem cadastro.",
    "alt_text": "Zonas de tolerância do ajuste 25 H7/g6, folga de 7 a 41 µm.",
    "link": "https://dietertepe.github.io/dt-profipassung-web/pt/",
-   "pin_id": null,
-   "status": "freigegeben 7.12.2026, wird angelegt"
+   "pin_id": "696369161184416547",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184416547/"
   },
   {
    "datei": "pin-schweissnaht-pt.jpg",
@@ -174,8 +177,9 @@
    "description": "Cálculo de solda online: soldas de filete e de topo conforme EN 1993-1-8 (Eurocode 3) com memória de cálculo. Exemplo: tubo redondo 114,3 × 6 sob torção de 9 kNm, solda de filete a = 4 mm, S235 → τ‖ = 113,3 N/mm², σ_v = 196,3 ≤ 360 N/mm², utilização 0,55. Também alumínio. Teste grátis no navegador.",
    "alt_text": "Verificação de solda de filete: tensão equivalente de 196,3 N/mm², menor que 360 N/mm².",
    "link": "https://dietertepe.github.io/dt-profischweissnaht-web/pt/",
-   "pin_id": null,
-   "status": "freigegeben 7.12.2026, wird angelegt"
+   "pin_id": "696369161184416549",
+   "status": "online seit 7.12.2026",
+   "pin_url": "https://www.pinterest.com/pin/696369161184416549/"
   }
  ]
 }
