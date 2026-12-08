@@ -257,6 +257,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>8.12. – LinkedIn: Weg geprüft, Plan vorgeschlagen</summary><div class="in">
+      <p>Typefully mit deinem LinkedIn-Profil getestet: <b>Ein Entwurf lässt sich im Gratis-Tarif über die Schnittstelle anlegen</b> (Test-Entwurf angelegt und gleich wieder gelöscht). Im Dezember sind noch 10 von 10 Beiträgen frei.</p>
+      <p class="s">Regeln und Beitragsliste stehen jetzt in <code>_linkedin/README.md</code> im Repo. Vorschlag: 5 Fachbeiträge auf Deutsch (Schweißnaht, Passung, Schraube, Knotenblech, Dreieck), etwa einer pro Woche, mit Pin-Bild und YouTube-Link. Veröffentlicht wird nur nach deiner Freigabe.</p>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>8.12. – Schraube und Passung: neue Texte online</summary><div class="in">
       <p>Du hast die Entwürfe freigegeben, sie sind auf den deutschen Startseiten eingebaut (Englisch und Portugiesisch unverändert).</p>
       <ul class="s"><li><b>Schraube:</b> Überschrift „Schraube berechnen nach VDI 2230 – Online-Rechner mit Rechenweg“, neue erste Karte „VDI 2230 online-Rechner: was berechnet wird“, neue Frage „Gibt es einen VDI-2230-Rechner online?“ (PR #15).</li>
@@ -272,6 +277,10 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Beide Entwürfe stehen in Auswertung-SEO.md (B0) – am selben Tag freigegeben und eingebaut.</p>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">32</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>7.12. abends – Projekt-Dokumente neu geordnet</summary><div class="in">
       <p>Damit jeder Chat schneller und mit weniger Aufwand den Stand kennt, sind die Projekt-Dokumente aufgeräumt. <b>Jede Angabe steht jetzt an genau einer Stelle</b>, sonst nur ein Verweis.</p>
       <ul class="s">
@@ -283,10 +292,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Am Inhalt dieses Dashboards ändert sich nichts.</p>
     </div></details></div>
 
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">31</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>7.12. – Viertes Video auf YouTube öffentlich</summary><div class="in">
       <p>„Passung H7/g6 und Pressverband H7/s6 berechnen“ ist seit 17 Uhr öffentlich: <a href="https://youtu.be/S7Y-1CLh-X4" target="_blank" rel="noopener">youtu.be/S7Y-1CLh-X4</a>. Es erscheint automatisch in den Playlists DT-ProfiPassung und Gesamtübersicht.</p>
       <p class="s">Als Nächstes: 9.12. Schweißnaht, 17 Uhr – dann sind alle fünf Videos online.</p>
@@ -915,8 +920,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <details><summary>Kostenlose Verbreitung</summary><div class="in"><p>Fachforen (CNC/Zerspanung, Techniker-Forum, Reddit), Software-Verzeichnisse (AlternativeTo, Product Hunt), Berufs- und Technikerschulen.</p></div></details>
     <details><summary>LinkedIn</summary><div class="in">
       <p>Profil: <a href="https://www.linkedin.com/in/dieter-tepe-702117430" target="_blank" rel="noopener">Dieter Tepe</a></p>
-      <p>Ideen: Fachbeiträge aus den Rechenbeispielen (Rohr unter Torsion, H7/g6, VDI 2230 M16, Fläche/Winkel/Höhe, Knotenblech als DXF) mit Link zum Video bzw. zur Startseite. Claude schreibt die Texte in DE/EN/PT.</p>
-      <p><b>Seit 2.12. über Typefully:</b> Claude legt den Beitrag als Entwurf an (Bild aus Canva), du gibst ihn frei, dann wird er veröffentlicht oder geplant. Gratis 10 Beiträge pro Monat.</p>
+      <p>Ideen: Fachbeiträge aus den Rechenbeispielen (Rohr unter Torsion, H7/g6, VDI 2230 M16, Fläche/Winkel/Höhe, Knotenblech als DXF) mit Link zum Video bzw. zur Startseite. Deutsch zuerst, Englisch/Portugiesisch nur auf deinen Wunsch.</p>
+      <p><b>Über Typefully</b> (seit 2.12., am 8.12. getestet: Entwurf per Schnittstelle geht): Claude zeigt dir Text und Bild im Chat, legt nach deinem OK den Entwurf an, veröffentlicht oder geplant wird erst nach deiner Freigabe. Gratis 10 Beiträge pro Monat. Bilder: vorhandene Pin-Bilder oder echte Programmbilder.</p>
+      <p><b>Regeln und Beitragsliste</b> (Status, Datum, Link): <code>_linkedin/README.md</code> im Repo. Vorschlag 8.12.: L01 Schweißnaht 10.12. · L02 Passung 15.12. · L03 Schraube 17.12. · L04 Knotenblech 7.1. · L05 Dreieck 12.1.</p>
       <p>Später eine Unternehmensseite „DT-ProfiTools“ anlegen und in Windsor verbinden.</p>
     </div></details>
     <details><summary>Pinterest <span class="pill ok">Pinnwand seit 7.12.</span></summary><div class="in">
@@ -1093,6 +1099,7 @@ document.getElementById("pinanzahl").textContent=PINS.length;
 const TODOS=[
   ["bingurl","Optional: Bing – Startseiten Schraube und Passung per „URL-Übermittlung“ eintragen","Bing Webmaster → Property der Startseite → URL-Übermittlung: /, /en/, /pt/. Bing nimmt diese beiden bisher nur langsam auf."],
   ["vid","10.12.: Videos auf Portugiesisch besprechen (Claude erinnert dich)","Ob die 4 Programmvideos mit portugiesischer Oberfläche neu aufgenommen werden (eigene PT-Videoseiten, YouTube) und danach 4 PT-Video-Pins kommen. Erst besprechen, ob es Sinn macht."],
+  ["li","LinkedIn: Plan freigeben (Themen, Reihenfolge, Daten)","Vorschlag im LinkedIn-Chat: 5 Fachbeiträge auf Deutsch, etwa einer pro Woche. Danach zeigt Claude jeden Text zuerst im Chat."],
   ["gsc2","Sitemap-Status und restliche URL-Prüfung kontrollieren","nach einigen Tagen in der Search Console"]
 ];
 let done={}; try{done=JSON.parse(localStorage.getItem("dtProjektTodos")||"{}");}catch(e){}
