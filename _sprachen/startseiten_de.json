@@ -143,7 +143,7 @@
   "kauf": "https://www.checkout-ds24.com/product/722968",
   "kat": "Schraubenberechnung nach VDI 2230",
   "video": "schraube-vdi-2230",
-  "h1": "Schraube <em>berechnen</em> nach VDI 2230 – jeder Schritt belegt.",
+  "h1": "Schraube <em>berechnen</em> nach VDI 2230 – Online-Rechner mit Rechenweg.",
   "lead": "Mit <strong>DT-ProfiSchraube</strong> berechnen Sie vorgespannte Schraubenverbindungen nach VDI 2230 Blatt 1. Das Programm zeigt jeden Rechenschritt mit allgemeiner Formel, eingesetzten Werten, Ergebnis und Quelle – eine Handrechnung lässt sich Zeile für Zeile danebenlegen.",
   "caption": "Fünf Nachweise · Ampelanzeige · Rechenweg mit Quelle",
   "trust": [
@@ -205,6 +205,10 @@
   ],
   "faq": [
    [
+    "Gibt es einen VDI-2230-Rechner online?",
+    "Ja. Die Testversion von DT-ProfiSchraube läuft direkt im Browser, ohne Installation und ohne Anmeldung. Sie rechnet nach VDI 2230 Blatt 1 und zeigt jeden Schritt mit Formel, Werten und Quelle – zwei durchgerechnete Beispiele (M12 und M16 10.9) stehen oben auf dieser Seite."
+   ],
+   [
     "Nach welcher Norm rechnet DT-ProfiSchraube?",
     "Nach VDI 2230 Blatt 1 für hochbeanspruchte, zylindrische Einschraubenverbindungen. Jeder Rechenschritt nennt die zugehörige Stelle."
    ],
@@ -247,6 +251,18 @@
    "h2": "Schraubenberechnung nach VDI 2230 – Beispiele M12 und M16 10.9",
    "text": "Das im Programm hinterlegte VDI-2230-Beispiel „Hydraulikzylinder“: Durchsteckverbindung M12, Festigkeitsklasse 10.9, Klemmlänge 42 mm, Reibwerte μ<sub>G</sub> = μ<sub>K</sub> = 0,10, Axialkraft F<sub>A</sub> = 24,9 kN, drehmomentgesteuert angezogen. Alle Zahlen stammen aus dem Rechenweg des Programms.",
    "items": [
+    {
+     "id": "vdi-2230-rechner",
+     "h3": "VDI 2230 online-Rechner: was berechnet wird",
+     "text": "Die VDI 2230 Blatt 1 beschreibt Schritt für Schritt, wie eine hochbeanspruchte Schraubenverbindung ausgelegt wird. DT-ProfiSchraube rechnet diese Schritte im Browser durch und zeigt zu jedem Ergebnis die Formel, die eingesetzten Werte und die Stelle in der Richtlinie.",
+     "formeln": [
+      "Nachgiebigkeiten von Schraube und verspannten Teilen, Kraftverhältnis Φ",
+      "Vorspannkraftverlust durch Setzen F<sub>Z</sub>",
+      "Mindest- und Höchst-Montagevorspannkraft F<sub>Mmin</sub>, F<sub>Mmax</sub> (mit Anziehfaktor α<sub>A</sub>)",
+      "zulässige Montagevorspannkraft F<sub>Mzul</sub> und Anziehdrehmoment M<sub>A</sub>",
+      "Sicherheiten gegen Fließen (S<sub>F</sub>), Dauerbruch (S<sub>D</sub>), Flächenpressung (S<sub>P</sub>) und Gleiten (S<sub>G</sub>)"
+     ]
+    },
     {
      "id": "vorspannkraft",
      "h3": "Vorspannkraft berechnen – Mindestwert und Streuung",
@@ -300,7 +316,7 @@
   "kauf": "https://www.checkout-ds24.com/product/722972",
   "kat": "Passungsrechner nach ISO 286",
   "video": "passung-iso-286",
-  "h1": "Passung <em>berechnen</em> nach ISO 286 – mit Selbstprüfung.",
+  "h1": "<em>Passungsrechner</em> nach ISO 286 – Passung berechnen mit Selbstprüfung.",
   "lead": "Mit <strong>DT-ProfiPassung</strong> ermitteln Sie Grenzmaße, Abmaße, Spiel und Übermaß für Passungen nach ISO 286. Zusätzlich rechnet das Programm Pressverbände nach DIN 7190 und Allgemeintoleranzen nach ISO 2768 – jeder Schritt mit Formel, Werten und Quelle.",
   "caption": "Grenzmaße · Spiel/Übermaß · Toleranzfeld",
   "trust": [
@@ -366,6 +382,10 @@
     "H7 ist das Toleranzfeld der Bohrung (Grundabmaß H, untere Abweichung 0, Toleranzgrad IT7), g6 das der Welle. Zusammen ergibt das eine Spielpassung: Bei Ø 25 mm liegt das Spiel zwischen 7 und 41 µm."
    ],
    [
+    "Wie groß ist die Toleranz H7?",
+    "Das hängt vom Nennmaß ab: bei Ø 10 mm 0 bis +15 µm, bei Ø 25 mm 0 bis +21 µm, bei Ø 50 mm 0 bis +25 µm (ISO 286-2). Die Bohrung H7 ist nie kleiner als das Nennmaß. Für jedes andere Maß liefert der Passungsrechner die Werte sofort."
+   ],
+   [
     "Nach welchen Normen rechnet DT-ProfiPassung?",
     "Passungen nach ISO 286, Pressverbände nach DIN 7190 und Allgemeintoleranzen nach ISO 2768."
    ],
@@ -413,6 +433,18 @@
       "Welle 25 g6: es = −7 µm, ei = −20 µm → 24,980 … 24,993 mm",
       "Mindestspiel = EI − es = 0 − (−7) = 7 µm",
       "Höchstspiel = ES − ei = 21 − (−20) = 41 µm"
+     ]
+    },
+    {
+     "id": "toleranzen-h7-g6",
+     "h3": "Toleranzen H7 und g6 – Tabelle von 6 bis 80 mm",
+     "text": "Die häufigste Spielpassung im Maschinenbau: Bohrung H7, Welle g6. Die Abmaße nach ISO 286-2 in µm – andere Nennmaße und Toleranzklassen berechnet der Passungsrechner direkt, mit Grenzmaßen, Spiel oder Übermaß.",
+     "formeln": [
+      "über 6 bis 10 mm: H7 +15 / 0 · g6 −5 / −14 → Spiel 5 … 29 µm",
+      "über 10 bis 18 mm: H7 +18 / 0 · g6 −6 / −17 → Spiel 6 … 35 µm",
+      "über 18 bis 30 mm: H7 +21 / 0 · g6 −7 / −20 → Spiel 7 … 41 µm",
+      "über 30 bis 50 mm: H7 +25 / 0 · g6 −9 / −25 → Spiel 9 … 50 µm",
+      "über 50 bis 80 mm: H7 +30 / 0 · g6 −10 / −29 → Spiel 10 … 59 µm"
      ]
     },
     {

@@ -21,7 +21,7 @@ SAME_AS = ["https://www.linkedin.com/in/dieter-tepe-702117430", "https://www.red
 GH = "https://dietertepe.github.io/"
 HEUTE = "2026-11-23"
 # Letzte inhaltliche Aenderung je Startseite (fuer <lastmod> in der Sitemap); sonst HEUTE
-LASTMOD = {"dreieck": "2026-11-26", "schweissnaht": "2026-12-07", "schraube": "2026-11-26", "passung": "2026-11-26"}
+LASTMOD = {"dreieck": "2026-11-26", "schweissnaht": "2026-12-07", "schraube": "2026-12-08", "passung": "2026-12-08"}
 DIRS = {"de": "", "en": "en/", "pt": "pt/"}
 HTML_LANG = {"de": "de", "en": "en", "pt": "pt-BR"}
 OG = {"de": "de_DE", "en": "en_US", "pt": "pt_BR"}
