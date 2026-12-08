@@ -85,8 +85,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) | `werkzeuge/y04/` |
 | Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) | `werkzeuge/y05/` |
 
-- Y04: Im Rechenweg steht bei Schritt 27/32 „— artok“ (Fehler im Programm, behebt Dieter im
-  Quellcode); danach Y04 neu aufnehmen (Webseite und YouTube).
+- Y04: Im Rechenweg steht bei Schritt 27/32 „— artok“ – nur ein Anzeigefehler, gerechnet wird
+  richtig. Dieter behebt ihn erst beim nächsten Programm-Update (Quellcode, Test- und
+  Vollversion); das kann lange dauern. Danach Y04 neu aufnehmen (Webseite und YouTube).
 - Alle alten Videos (V1–V8, drei Teaser) sind gelöscht – Verlauf in `Erledigt.md`.
 
 ## YouTube-Kanal – Arbeitsweise
