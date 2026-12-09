@@ -63,6 +63,8 @@ Im Projekt-Dashboard (`werkzeuge/p-50420e5358/index.html`) die Liste `PINS` im S
   „📌 Pins“ die frühere Prüfliste (alle Pins zum Antippen, ohne Haken).
 - **7.12. nachmittags – Portugiesisch** (viele Besucher aus Brasilien): je Programm ein PT-Pin →
   `/pt/`-Startseite, gleicher Stil, Bilder mit `?lang=pt`; Plan, Bilder und Anlegen in einem
-  Schritt freigegeben („komplett frei“), ohne Test-Pin. **Vorerst keine PT-Video-Pins**, weil die
-  Videoseiten nur Deutsch sind; ob PT-Videos (und dann PT-Video-Pins) kommen, wird am 10.12.
-  besprochen (siehe `Projekt.md`, offene Punkte).
+  Schritt freigegeben („komplett frei“), ohne Test-Pin. **Keine PT-Video-Pins**, weil die
+  Videoseiten nur Deutsch sind.
+- **9.12. – Videos vorerst nur auf Deutsch** (Dieters Entscheidung, Gründe in `Projekt.md` →
+  Entscheidungen): keine EN/PT-Fassungen der Videos, deshalb auch **keine EN/PT-Video-Pins**.
+  Neu prüfen frühestens nach der Auswertung im März 2027.
