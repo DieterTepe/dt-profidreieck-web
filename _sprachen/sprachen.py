@@ -18,7 +18,7 @@ from sprachhinweis import einsetzen, entfernen
 REPO = Path(__file__).resolve().parent.parent
 DOM = "https://dt-profidreieck.de/"
 # Autor-Profile (JSON-LD sameAs)
-SAME_AS = ["https://www.linkedin.com/in/dieter-tepe-702117430", "https://www.reddit.com/user/DieterTepe"]
+SAME_AS = ["https://www.linkedin.com/in/dieter-tepe-702117430", "https://www.reddit.com/user/DieterTepe", "https://www.youtube.com/@DT-ProfiTools"]
 LANGS = {"de": "", "en": "en/", "pt": "pt/"}
 HTML_LANG = {"de": "de", "en": "en", "pt": "pt-BR"}
 OG_LOCALE = {"de": "de_DE", "en": "en_US", "pt": "pt_BR"}

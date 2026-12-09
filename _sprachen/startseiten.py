@@ -17,7 +17,7 @@ from sprachhinweis import einsetzen
 HERE = Path(__file__).resolve().parent
 DOM = "https://dt-profidreieck.de/"
 # Autor-Profile (JSON-LD sameAs)
-SAME_AS = ["https://www.linkedin.com/in/dieter-tepe-702117430", "https://www.reddit.com/user/DieterTepe"]
+SAME_AS = ["https://www.linkedin.com/in/dieter-tepe-702117430", "https://www.reddit.com/user/DieterTepe", "https://www.youtube.com/@DT-ProfiTools"]
 GH = "https://dietertepe.github.io/"
 HEUTE = "2026-11-23"
 # Letzte inhaltliche Aenderung je Startseite (fuer <lastmod> in der Sitemap); sonst HEUTE
