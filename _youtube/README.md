@@ -52,8 +52,11 @@ noch in Suchmaschinen auf.
   Beispiel auf der Videoseite.
 - **Nach dem Einbau:** Videoseite in der Search Console zur Indexierung beantragen (Bing läuft
   automatisch über IndexNow).
-- **Sprachen:** Claude kann das Programm auf EN/PT umstellen (`?lang=`) → echte Fassungen je
-  Sprache möglich (dann auch Datenschutz-Hinweis auf Englisch ergänzen).
+- **Sprachen:** **Vorerst nur Deutsch** (Dieters Entscheidung 9.12., Gründe in `Projekt.md` →
+  Entscheidungen): keine EN/PT-Fassungen der vorhandenen Videos. Technisch ginge es (Programm per
+  `?lang=` umstellen, dann auch Datenschutz-Hinweis auf Englisch). Später eher längere Videos mit
+  gesprochener Erklärung, dann mit eigener Sprachfassung; neu prüfen frühestens März 2027.
+  Shorts nur Deutsch oder möglichst ohne Text (Aufgabe, Zahlen, Ergebnis).
 - **Beschreibung (YouTube und Videoseite)** enthält immer den Satz
   „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ (EN/PT übersetzt).
   Beim YouTube-Upload „Veränderte Inhalte“ = **Nein** (echte Aufnahme, keine Täuschung).
