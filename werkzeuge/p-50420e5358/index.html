@@ -127,7 +127,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
   <div class="card">
     <h2>📅 Termine</h2>
-    <div class="todo"><div class="tx"><b>3.–9.12.2026, je 17 Uhr</b>: weitere YouTube-Videos gehen online<small>✓ 1.12. Dreieck aus 3 Seiten · ✓ 3.12. Knotenblech · ✓ 5.12. Schraube · ✓ 7.12. Passung · 9.12. Schweißnaht. Claude schaltet sie automatisch auf „Öffentlich“ und schickt dir jeweils den Link. Du musst nichts tun.</small></div></div>
+    <div class="todo"><div class="tx"><b>3.–9.12.2026, je 17 Uhr</b>: weitere YouTube-Videos gehen online<small>✓ 1.12. Dreieck aus 3 Seiten · ✓ 3.12. Knotenblech · ✓ 5.12. Schraube · ✓ 7.12. Passung · ✓ 9.12. Schweißnaht. Alle fünf Videos sind online – erledigt.</small></div></div>
     <div class="todo"><div class="tx"><b>nach dem 9.12.</b>: YouTube abrunden<small>YouTube-Kanal in den Seitendaten (sameAs) und „Auf YouTube ansehen“-Links auf den Videoseiten. Übersichtsbild für LinkedIn/Facebook (Beitrag „YouTube-Kanal ist online“) nutzen.</small></div></div>
     <div class="todo"><div class="tx"><b>8.12.2026</b>: ✓ Auswertung gemacht, ✓ Entwürfe eingebaut<small>Dreieck: Titel bleibt (stabil, Platz 11). Schraube und Passung (Deutsch) haben seit 8.12. die neuen Texte. Wirkung prüfen wir bei der Auswertung um den 21.12. Ubersuggest-Begriffe prüfen wir nach der Messung am 9.12.</small></div></div>
     <div class="todo"><div class="tx"><b>10.12.2026</b>: Videos auf Portugiesisch besprechen<small>Claude erinnert dich im Pinterest-Chat. Frage: Lohnt es sich, die 4 Videos mit portugiesischer Programm-Oberfläche neu aufzunehmen (dann auch 4 PT-Video-Pins)?</small></div></div>
@@ -258,6 +258,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>9.12. – Alle fünf Videos auf YouTube öffentlich</summary><div class="in">
+      <p>„Schweißnaht am Rohr unter Torsion“ ist seit 17 Uhr öffentlich: <a href="https://youtu.be/m0NBcqhuKdc" target="_blank" rel="noopener">youtu.be/m0NBcqhuKdc</a>. Damit ist der Veröffentlichungsplan abgeschlossen – <b>alle 5 Videos sind online</b> und stehen in ihren Playlists.</p>
+      <p class="s">Als Nächstes: erste YouTube-Auswertung mit vidIQ, danach YouTube-Kanal ins JSON-LD und Link „Auf YouTube ansehen“ auf den Videoseiten (nur nach deiner Freigabe).</p>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>9.12. – Ubersuggest: 11 von 25, erstmals Seite 1</summary><div class="in">
       <p>Dritte Messung: <b>11 von 25 Begriffen in den Top 100</b> (2.12.: 9), Ø Platz 55,7. „schweißnahtberechnung rohr torsion“ steht erstmals auf <b>Platz 10</b>. „vdi 2230 beispiel“ 82 → 32, „schraubenberechnung“ 37 → 31, „schraubenberechnung online“ 26 → 23.</p>
       <p class="s">Bei „passungsrechner“ zeigt Google jetzt die <b>Startseite</b> statt der Programm-Datei (Platz 74) – das war das Ziel der neuen Texte. 4 Begriffe ohne jede Platzierung getauscht (du hast sie auf ubersuggest.com gelöscht): neu sind vdi 2230 · vdi 2230 online rechner · h7 toleranz · passungstabelle h7. Nächste Messung 16.12.</p>
@@ -268,17 +273,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Regeln und Beitragsliste stehen jetzt in <code>_linkedin/README.md</code> im Repo. Plan von dir freigegeben: 5 Fachbeiträge auf Deutsch (Schweißnaht, Passung, Schraube, Knotenblech, Dreieck), mit Pin-Bild; der YouTube-Link kommt in den ersten Kommentar. Weiter geht es ab Samstag 12.12. Veröffentlicht wird jeder Beitrag nur nach deiner Freigabe.</p>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">34</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>8.12. – Schraube und Passung: neue Texte online</summary><div class="in">
       <p>Du hast die Entwürfe freigegeben, sie sind auf den deutschen Startseiten eingebaut (Englisch und Portugiesisch unverändert).</p>
       <ul class="s"><li><b>Schraube:</b> Überschrift „Schraube berechnen nach VDI 2230 – Online-Rechner mit Rechenweg“, neue erste Karte „VDI 2230 online-Rechner: was berechnet wird“, neue Frage „Gibt es einen VDI-2230-Rechner online?“ (PR #15).</li>
       <li><b>Passung:</b> Überschrift „Passungsrechner nach ISO 286 – …“, neue Karte „Toleranzen H7 und g6 – Tabelle von 6 bis 80 mm“ (alle Werte vorher im Programm nachgerechnet), neue Frage „Wie groß ist die Toleranz H7?“ (PR #16).</li></ul>
       <p class="s">Bing ist über IndexNow informiert, bei Google hast du beide Startseiten um 9 Uhr beantragt. Beide Seiten von dir am Handy und Laptop geprüft: alles in Ordnung. Wirkung ab ca. 21.12.</p>
     </div></details></div>
-
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Der vollständige Verlauf steht zusätzlich in Erledigt.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">33</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>8.12. – Auswertung: stabil, Entwürfe für Schraube und Passung</summary><div class="in">
       <p>Google 28 Tage (9.11.–6.12.): <b>813 Impressionen, 11 Klicks</b> (7 echte), etwa 69 pro Tag. Bing 48 / 1. Lighthouse: Hauptseite und Startseiten 100. YouTube 235 Aufrufe.</p>
       <ul class="s"><li><b>Dreieck:</b> Titel bleibt (stabil auf Platz 11, wieder steigend).</li>
@@ -906,7 +910,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
   <div class="card">
     <h2>🗺️ Pläne für später</h2>
-    <details><summary>YouTube <span class="pill ok">4 von 5 online</span></summary><div class="in">
+    <details><summary>YouTube <span class="pill ok">5 von 5 online</span></summary><div class="in">
       <p><b>Entscheidung 25.11.:</b> Erst bessere Videos erstellen, und erst hochladen, wenn die Seiten in den Suchmaschinen bekannter sind.</p>
       <p>Kanal DT-ProfiTools (Brand-Konto) über Windsor.ai verbunden: Claude setzt Titel, Beschreibung, Schlagwörter und Sichtbarkeit. Hochladen machst du in der Studio-App, weil der Upload über Windsor gesperrt ist. Seit 2.12. liefert <b>vidIQ</b> die YouTube-Zahlen und Suchbegriffe.</p>
       <p><b>In Arbeit (seit 25.11.):</b> neue Videos statt der KI-Videos und Teaser. Arbeitsordner <code>_youtube/</code>, Status in <code>README.md</code>, Inhalte in <code>videoliste.md</code>.</p>
@@ -920,7 +924,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s"><b>Reihenfolge:</b> Y01 ✓ → Y05 ✓ → Y03 ✓ → Y04 ✓ → Y02 ✓.</p>
       <p class="s"><b>So entstehen sie:</b> Claude lässt das Programm im eigenen Browser laufen, gibt die Werte per Skript ein und macht scharfe Bilder. Dazu Vorspann, Bildunterschriften, Abspann und eine ruhige, selbst erzeugte Musik (keine Lizenzfragen). Du musst nichts aufnehmen.</p>
       <p class="s"><b>Feste Regeln:</b> Ergebnis und Rechenweg sind in jedem Video aufgeklappt und gut lesbar. Jedes Video kommt zuerst im Chat zur Freigabe, dann per Pull Request auf die Seiten, YouTube erst nach einer zweiten Freigabe. In jeder Beschreibung steht „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung“.</p>
-      <p class="s"><b>Stand:</b> Alle fünf Videos Y01–Y05 sind live auf den Webseiten und auf YouTube hochgeladen (Kanal <a href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">@DT-ProfiTools</a>). Sie werden vom 1. bis 9.12. alle zwei Tage um 17 Uhr öffentlich.</p>
+      <p class="s"><b>Stand:</b> Alle fünf Videos Y01–Y05 sind live auf den Webseiten und auf YouTube hochgeladen (Kanal <a href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">@DT-ProfiTools</a>). Seit 9.12. sind alle fünf öffentlich (1.–9.12. alle zwei Tage um 17 Uhr).</p>
       <p class="s"><b>Passung-Video Y04 später neu:</b> „— artok“ im Rechenweg (Schritt 27 und 32) ist nur ein Anzeigefehler, gerechnet wird richtig. Du behebst ihn erst beim nächsten Programm-Update (Quellcode der Test- und der Vollversion bei Digistore24). Danach Claude Bescheid geben, dann wird Y04 neu aufgenommen.</p>
       <div class="erkl warn"><b>Wichtig:</b> Jedes Video erst nach deiner Freigabe.</div>
     </div></details>
