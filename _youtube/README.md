@@ -175,6 +175,8 @@ Umgebung). Für ein neues Video kopieren und anpassen.
 - Y04: `werkzeuge/y04/` (zwei Teile, Kamerafahrten innerhalb eines Bildes, Rechenweg mit hohem Browserfenster aufnehmen).
 - Y02: `werkzeuge/y02/` (Vollversion lokal, Assistent, Zeichnung ohne Hilfslinien, DXF-Export; `cad.py` zeichnet die DXF-Vorschau aus der heruntergeladenen Datei mit ezdxf, `vtt.py` erzeugt die Untertitel aus den Szenen).
 - Zusammenfügen: `ffmpeg -f concat -safe 0 -i list.txt -c copy` und Ton mit `loudnorm=I=-16:TP=-1.5`.
+- **Shorts** (S01–S04, seit 12.12.): `werkzeuge/shorts/` mit eigener [README](werkzeuge/shorts/README.md)
+  (Handy-Format 1080 × 1920, fast ohne Text, Titelbild = erstes Bild, keine eigenen Kachelbilder).
 
 ## Ordner-Inhalt
 
