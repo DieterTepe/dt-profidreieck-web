@@ -96,12 +96,18 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | S02 | Schraube M16 10.9 in 30 Sekunden, 32 s | HVpd2_tB-uY | 13.12., 17 Uhr | Y03 |
 | S03 | Passung H7/g6 in 5 Sekunden, 26 s | wl7gzg3bx_o | 14.12., 17 Uhr | Y04 |
 | S04 | Schweißnaht am Rohr – Torsion, 31 s | wv-12RGkYvE | 15.12., 17 Uhr | Y05 |
+| S05 | Rechter Winkel ohne Winkelmesser? 3-4-5 nachgerechnet (60/80/100 → γ = 90°), 31 s | sCSsrqrUu_o | 16.12., 17 Uhr | Y01 |
 
 - Shorts stehen in der Programm-Playlist und in der Gesamtübersicht. Hochgeladen über vidIQ
   mit Termin (bis dahin privat, YouTube schaltet selbst öffentlich).
 - **Nach jedem Upload über vidIQ:** vidIQ setzt die **Zielgruppe** nicht → Dieter stellt in der
   Studio-App „Nein, nicht speziell für Kinder“ ein (sonst Einschränkungen bei Kommentaren/Empfehlungen).
   Vorschaubild bei Shorts optional in der App wählen (Dieter nahm das Schlussbild mit Ergebnis).
+- **Recherche 12.12. (vidIQ Max):** Fachbegriffe werden auf YouTube kaum gesucht (< 750/Monat, wenig
+  Konkurrenz) → Zuschauer kommen über Shorts-Feed und Empfehlungen, nicht über die Suche. Titel bleiben.
+  Shorts-Ideen nach dem, was bei ähnlichen Kanälen läuft („kurz erklärt“, Werkstatt-Irrtum, Mathe-Rätsel,
+  3-4-5-Trick). Nur Ideen, die das Programm selbst zeigt (Kehlnaht-Schenkellänge z. B. nicht). Zahlen:
+  `Auswertung-SEO.md` („YouTube-Recherche 12.12.“).
 - Upload-Tageslimit: gratis 3/Tag; im Tarif **Max** (seit 12.12.) meldete vidIQ beim 4. Upload am
   selben Tag keine Grenze mehr.
 
