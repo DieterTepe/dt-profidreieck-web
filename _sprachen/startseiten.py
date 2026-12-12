@@ -83,7 +83,7 @@ def seite(k, l):
                   f"\n    .primary {{ background: linear-gradient(135deg, {d['accent']}, {d['accent_dark']}); color:#fff; box-shadow:none; }}")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": page + "#webpage", "url": page, "name": title, "description": desc,
-         "inLanguage": HTML_LANG[l], "primaryImageOfPage": img_url,
+         "inLanguage": HTML_LANG[l], "primaryImageOfPage": img_url, "dateModified": LASTMOD.get(k, HEUTE),
          "isPartOf": {"@type": "WebSite", "name": "DT-ProfiTools", "url": DOM}, "mainEntity": {"@id": page + "#software"}},
         {"@type": "SoftwareApplication", "@id": page + "#software", "name": name, "url": app,
          "applicationCategory": "BusinessApplication", "applicationSubCategory": t["kat"],
@@ -95,6 +95,12 @@ def seite(k, l):
              {"@type": "Offer", "name": ui["k_eyebrow"], "price": f"{preis:.2f}", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": d["kauf"]}]}]}
     if t.get("aufgaben"):
         ld["@graph"][1]["featureList"] = [plain(x["h3"]) for x in t["aufgaben"]["items"]]
+    # FAQ als strukturierte Daten (gleiche Fragen/Antworten wie sichtbar auf der Seite) – fuer Bing/Copilot, ChatGPT, Perplexity, Google AI
+    if t.get("faq"):
+        ld["@graph"].append({"@type": "FAQPage", "@id": page + "#faq", "url": page, "inLanguage": HTML_LANG[l],
+                             "isPartOf": {"@id": page + "#webpage"},
+                             "mainEntity": [{"@type": "Question", "name": plain(q),
+                                             "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in t["faq"]]})
     alt_links = "".join(f'  <link rel="alternate" hreflang="{x}" href="{base}{DIRS[x]}">\n' for x in DIRS)
     alt_links += f'  <link rel="alternate" hreflang="x-default" href="{base}">\n'
     og_alt = "".join(f'  <meta property="og:locale:alternate" content="{OG[x]}">\n' for x in DIRS if x != l)
