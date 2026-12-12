@@ -88,6 +88,18 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) | `werkzeuge/y04/` |
 | Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) | `werkzeuge/y05/` |
 
+**Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
+
+| Nr. | Short | YouTube | online ab | Verweis |
+|---|---|---|---|---|
+| S01 | Dreieck: fehlende Seite und Fläche (a = 400, b = 250, γ = 70°), 32 s | jFFqcy38EOM | 12.12., 17 Uhr | Y02 |
+| S02 | Schraube M16 10.9 in 30 Sekunden, 32 s | HVpd2_tB-uY | 13.12., 17 Uhr | Y03 |
+| S03 | Passung H7/g6 in 5 Sekunden, 26 s | wl7gzg3bx_o | 14.12., 17 Uhr | Y04 |
+| S04 | Schweißnaht am Rohr – Torsion, 31 s | (Upload 13.12.) | 15.12., 17 Uhr | Y05 |
+
+- Shorts stehen in der Programm-Playlist und in der Gesamtübersicht. Hochgeladen über vidIQ
+  mit Termin (bis dahin privat, YouTube schaltet selbst öffentlich).
+
 - Y04: Im Rechenweg steht bei Schritt 27/32 „— artok“ – nur ein Anzeigefehler, gerechnet wird
   richtig. Dieter behebt ihn erst beim nächsten Programm-Update (Quellcode, Test- und
   Vollversion); das kann lange dauern. Danach Y04 neu aufnehmen (Webseite und YouTube).
