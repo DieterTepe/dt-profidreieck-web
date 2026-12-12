@@ -15,6 +15,8 @@ Hochformat 1080 × 1920, 26–32 s, **fast ohne Text** (nur Aufgabe, Zahlen, Erg
    Ton aus `lib/audio_tpl.py`, `loudnorm=I=-16:TP=-1.5`. Rendern dauert nur Sekunden.
 4. Short im Chat zeigen → nach Dieters zweiter Freigabe Upload über vidIQ.
 
+- `dreieck345/` – S05 3-4-5-Trick (Kopie des Dreieck-Ablaufs mit 60/80/100, `make.py` mit `shortlib`).
+
 ## Hinweise
 
 - Pfade in den Skripten zeigen auf `/home/claude/sh/…` und `/home/claude/<repo>/…`
