@@ -111,7 +111,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   Chat hoch („Use uploaded in chat“). **Dateien einzeln hochladen**, weil das Tablet sie
   umbenennt. Claude legt per `vidiq_social_post_draft_create` den YouTube-Beitrag an (Titel,
   Beschreibung, Schlagwörter, Kategorie, Sichtbarkeit) und veröffentlicht nach Freigabe
-  (`vidiq_social_post_publish`). Gratis 3 YouTube-Uploads/Tag, Neustart 8 Uhr Lissabon. Claudes
+  (`vidiq_social_post_publish`). Seit 12.12.2026 vidIQ-Tarif **Max** (6.000 Credits/Monat, neu am 12.); Upload-Tageslimit im Max-Tarif noch nicht geprüft (gratis waren es 3 pro Tag, Neustart 8 Uhr Lissabon). Claudes
   Umgebung erreicht den vidIQ-Speicher nicht direkt. Vorschaubild austauschen
   (`update_video_thumbnail`) noch nicht getestet.
 - **Ausweichweg:** Windsor `upload_video` ist für diesen Kanal „rate-limited“ (29./30.11.). Dann
