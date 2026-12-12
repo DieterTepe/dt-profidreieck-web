@@ -86,6 +86,11 @@ def kopf_block(l):
 def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
+# Datum der letzten sichtbaren Aenderung der Hauptseite (dateModified im JSON-LD) –
+# bei sichtbaren Aenderungen hier UND in sitemap.xml (<lastmod> fuer /, /en/, /pt/) anpassen
+STAND_HAUPTSEITE = "2026-11-27"
+
+
 def jsonld(l):
     test_q = "" if l == "de" else f"?lang={l}"
     graph = [
@@ -95,7 +100,7 @@ def jsonld(l):
          "inLanguage": ["de", "en", "pt-BR"], "publisher": {"@id": DOM + "#dieter-tepe"}},
         {"@type": "WebPage", "@id": url(l) + "#webpage", "url": url(l), "name": KOPF[l]["title"],
          "description": KOPF[l]["desc"], "isPartOf": {"@id": DOM + "#website"}, "inLanguage": HTML_LANG[l],
-         "primaryImageOfPage": DOM + "Landigpage_Daten/og-card-profitools.jpg",
+         "primaryImageOfPage": DOM + "Landigpage_Daten/og-card-profitools.jpg", "dateModified": STAND_HAUPTSEITE,
          "hasPart": [{"@id": url(l) + "#" + p[0]} for p in PRODUKTE]},
     ]
     for key, name, preis, kauf, test, beschr, bild in PRODUKTE:
