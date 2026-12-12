@@ -95,10 +95,15 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | S01 | Dreieck: fehlende Seite und Fläche (a = 400, b = 250, γ = 70°), 32 s | jFFqcy38EOM | 12.12., 17 Uhr | Y02 |
 | S02 | Schraube M16 10.9 in 30 Sekunden, 32 s | HVpd2_tB-uY | 13.12., 17 Uhr | Y03 |
 | S03 | Passung H7/g6 in 5 Sekunden, 26 s | wl7gzg3bx_o | 14.12., 17 Uhr | Y04 |
-| S04 | Schweißnaht am Rohr – Torsion, 31 s | (Upload 13.12.) | 15.12., 17 Uhr | Y05 |
+| S04 | Schweißnaht am Rohr – Torsion, 31 s | wv-12RGkYvE | 15.12., 17 Uhr | Y05 |
 
 - Shorts stehen in der Programm-Playlist und in der Gesamtübersicht. Hochgeladen über vidIQ
   mit Termin (bis dahin privat, YouTube schaltet selbst öffentlich).
+- **Nach jedem Upload über vidIQ:** vidIQ setzt die **Zielgruppe** nicht → Dieter stellt in der
+  Studio-App „Nein, nicht speziell für Kinder“ ein (sonst Einschränkungen bei Kommentaren/Empfehlungen).
+  Vorschaubild bei Shorts optional in der App wählen (Dieter nahm das Schlussbild mit Ergebnis).
+- Upload-Tageslimit: gratis 3/Tag; im Tarif **Max** (seit 12.12.) meldete vidIQ beim 4. Upload am
+  selben Tag keine Grenze mehr.
 
 - Y04: Im Rechenweg steht bei Schritt 27/32 „— artok“ – nur ein Anzeigefehler, gerechnet wird
   richtig. Dieter behebt ihn erst beim nächsten Programm-Update (Quellcode, Test- und
