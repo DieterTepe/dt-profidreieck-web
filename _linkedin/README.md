@@ -1,6 +1,6 @@
 # LinkedIn – Arbeitsordner
 
-Stand: 08.12.2026 mittags (Plan freigegeben) · Besitzer: Dieter Tepe
+Stand: 12.12.2026 (L01 geplant für 15.12.) · Besitzer: Dieter Tepe
 
 **Dies ist die einzige Stelle für die ausführlichen LinkedIn-Regeln und die Beitragsliste.**
 `Projekt.md` im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher.
@@ -13,6 +13,7 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 - **Profil:** https://www.linkedin.com/in/dieter-tepe-702117430 (persönliches Profil, Dieter postet als er selbst)
 - **Weg:** Typefully (Gratis-Tarif), Social-Set-ID **377344**, Konto „dietertepe702117430“.
   10 veröffentlichte Beiträge pro Monat, neu am 1. jedes Monats.
+- **Bild-Upload:** Die Domain `typefully-user-uploads.s3.amazonaws.com` hat Dieter am 12.12. in claude.ai freigegeben (Einstellungen → Funktionen → Erlaubte Websites); seitdem lädt Claude die Bilder selbst hoch (vorher Fehler 403).
 - **Geprüft 8.12.:** Entwurf über die Schnittstelle anlegen geht im Gratis-Tarif (Test-Entwurf
   angelegt und gleich wieder gelöscht). Bilder: `create_media_upload` (PUT der Datei ohne
   Zusatz-Header), dann `media_ids` im Entwurf.
@@ -51,7 +52,7 @@ Status: Vorschlag · freigegeben (Plan) · Text im Chat · Entwurf (Typefully) �
 
 | Nr. | Thema | Zahlen (echt) | Link (erster Kommentar) | Bild | Sprache | Datum | Status | LinkedIn-Link |
 |---|---|---|---|---|---|---|---|---|
-| L01 | Schweißnaht am Rohr unter Torsion | Rundrohr 114,3 × 6, Kehlnaht a = 4 mm, S235, T = 9 kNm → τ∥ = 113,3 N/mm², σ_v = 196,3 ≤ 360 N/mm², η = 0,55 | https://youtu.be/m0NBcqhuKdc (Y05) | `pin-schweissnaht-video.jpg` | DE | Di 15.12.2026 | freigegeben | – |
+| L01 | Schweißnaht am Rohr unter Torsion | Rundrohr 114,3 × 6, Kehlnaht a = 4 mm, S235, T = 9 kNm → τ∥ = 113,3 N/mm², σ_v = 196,3 ≤ 360 N/mm², η = 0,55 | https://youtu.be/m0NBcqhuKdc (Y05) | `pin-schweissnaht-video.jpg` | DE | Di 15.12.2026, 8 Uhr DE | **geplant** (Typefully-Entwurf 12610345, Text freigegeben 12.12.) | – |
 | L02 | Passung H7/g6 und Pressverband H7/s6 | 25 H7/g6: Spiel 7 … 41 µm · 60 H7/s6: Übermaß 23 … 72 µm, Fugendruck 24,3 … 88,6 N/mm², 962 N·m, Einpresskraft 116,9 kN, Nabe 211 °C | https://youtu.be/S7Y-1CLh-X4 (Y04) | `pin-passung-video.jpg` | DE | Do 17.12.2026 | freigegeben | – |
 | L03 | Schraube M16 10.9 nach VDI 2230 | Klemmlänge 40 mm, 12 kN axial, 4 kN quer → F_Mzul = 106.119 N, M_A = 274 N·m, S_F 1,25 · S_P 1,38 · S_G 1,30 | https://youtu.be/c_hOLzBPb5M (Y03) | `pin-schraube-video.jpg` | DE | Do 7.1.2027 | freigegeben | – |
 | L04 | Knotenblech als DXF an die CNC | a = 400 mm, b = 250 mm, γ = 70° → c = 392,55 mm, α = 73,24°, β = 36,76°, A = 46.984,63 mm² | https://youtu.be/oaaQ4LodDWI (Y02) | `pin-dreieck-video.jpg` | DE | Di 12.1.2027 | freigegeben | – |
