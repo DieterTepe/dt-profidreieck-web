@@ -1,0 +1,261 @@
+{
+ "_hinweis": "Wird von Claude bei jeder Auswertung aus vidIQ (YouTube Analytics) neu geschrieben. Monitor 2.4 liest diese Datei. Staende: neue Zeile unten anhaengen.",
+ "stand": "2026-12-14",
+ "datenBis": "2026-12-11",
+ "kanal": {
+  "name": "DT-ProfiTools",
+  "url": "https://www.youtube.com/@DT-ProfiTools",
+  "abos": 6,
+  "aufrufe": 470,
+  "videos": 7
+ },
+ "staende": [
+  {
+   "at": "2026-12-02",
+   "aufrufe": 22,
+   "abos": 2,
+   "videos": 1,
+   "suche": null
+  },
+  {
+   "at": "2026-12-06",
+   "aufrufe": 161,
+   "abos": 6,
+   "videos": 3,
+   "suche": null
+  },
+  {
+   "at": "2026-12-08",
+   "aufrufe": 235,
+   "abos": 6,
+   "videos": 4,
+   "suche": null
+  },
+  {
+   "at": "2026-12-09",
+   "aufrufe": 289,
+   "abos": 6,
+   "videos": 5,
+   "suche": 2
+  },
+  {
+   "at": "2026-12-14",
+   "aufrufe": 470,
+   "abos": 6,
+   "videos": 7,
+   "suche": 14
+  }
+ ],
+ "videos": [
+  {
+   "nr": "Y01",
+   "titel": "Dreieck aus 3 Seiten berechnen",
+   "id": "-lu2qksggNk",
+   "seit": "2026-12-01",
+   "art": "Video",
+   "aufrufe": 102,
+   "aktiv": 59,
+   "dauer": 34,
+   "prozent": 46.7,
+   "abos": 3,
+   "likes": 6
+  },
+  {
+   "nr": "Y02",
+   "titel": "Knotenblech & DXF-Export",
+   "id": "oaaQ4LodDWI",
+   "seit": "2026-12-03",
+   "art": "Video",
+   "aufrufe": 72,
+   "aktiv": 44,
+   "dauer": 32,
+   "prozent": 39.7,
+   "abos": 1,
+   "likes": 6
+  },
+  {
+   "nr": "Y03",
+   "titel": "Schraube M16 10.9 (VDI 2230)",
+   "id": "c_hOLzBPb5M",
+   "seit": "2026-12-05",
+   "art": "Video",
+   "aufrufe": 104,
+   "aktiv": 35,
+   "dauer": 37,
+   "prozent": 40.4,
+   "abos": 0,
+   "likes": 4
+  },
+  {
+   "nr": "Y04",
+   "titel": "Passung H7/g6 und H7/s6",
+   "id": "S7Y-1CLh-X4",
+   "seit": "2026-12-07",
+   "art": "Video",
+   "aufrufe": 51,
+   "aktiv": 23,
+   "dauer": 42,
+   "prozent": 49.6,
+   "abos": 0,
+   "likes": 3
+  },
+  {
+   "nr": "Y05",
+   "titel": "Schweißnaht Rohr unter Torsion",
+   "id": "m0NBcqhuKdc",
+   "seit": "2026-12-09",
+   "art": "Video",
+   "aufrufe": 35,
+   "aktiv": 19,
+   "dauer": 48,
+   "prozent": 55.0,
+   "abos": 0,
+   "likes": 2
+  },
+  {
+   "nr": "S01",
+   "titel": "Dreieck: fehlende Seite und Fläche",
+   "id": "jFFqcy38EOM",
+   "seit": "2026-12-12",
+   "art": "Short",
+   "aufrufe": 71,
+   "aktiv": null,
+   "dauer": null,
+   "prozent": null,
+   "abos": null,
+   "likes": 2
+  },
+  {
+   "nr": "S02",
+   "titel": "Schraube M16 10.9 in 30 Sekunden",
+   "id": "HVpd2_tB-uY",
+   "seit": "2026-12-13",
+   "art": "Short",
+   "aufrufe": 39,
+   "aktiv": null,
+   "dauer": null,
+   "prozent": null,
+   "abos": null,
+   "likes": 1
+  }
+ ],
+ "geplant": [
+  {
+   "nr": "S03",
+   "titel": "Passung H7/g6 in 5 Sekunden",
+   "am": "2026-12-14"
+  },
+  {
+   "nr": "S04",
+   "titel": "Schweißnaht am Rohr – Torsion",
+   "am": "2026-12-15"
+  },
+  {
+   "nr": "S05",
+   "titel": "Rechter Winkel: 3-4-5",
+   "am": "2026-12-16"
+  }
+ ],
+ "taeglich": [
+  [
+   "2026-11-30",
+   34,
+   29
+  ],
+  [
+   "2026-12-01",
+   32,
+   29
+  ],
+  [
+   "2026-12-02",
+   33,
+   8
+  ],
+  [
+   "2026-12-03",
+   27,
+   12
+  ],
+  [
+   "2026-12-04",
+   44,
+   28
+  ],
+  [
+   "2026-12-05",
+   56,
+   48
+  ],
+  [
+   "2026-12-06",
+   63,
+   16
+  ],
+  [
+   "2026-12-07",
+   31,
+   18
+  ],
+  [
+   "2026-12-08",
+   19,
+   10
+  ],
+  [
+   "2026-12-09",
+   20,
+   11
+  ],
+  [
+   "2026-12-10",
+   15,
+   5
+  ],
+  [
+   "2026-12-11",
+   8,
+   6
+  ]
+ ],
+ "herkunft": [
+  {
+   "name": "Startseite / Abo-Feed",
+   "aufrufe": 200
+  },
+  {
+   "name": "Externe Links (WhatsApp, Claude, Android …)",
+   "aufrufe": 65
+  },
+  {
+   "name": "Kanalseite",
+   "aufrufe": 34
+  },
+  {
+   "name": "Andere YouTube-Seiten",
+   "aufrufe": 28
+  },
+  {
+   "name": "Playlists",
+   "aufrufe": 28
+  },
+  {
+   "name": "YouTube-Suche",
+   "aufrufe": 14
+  },
+  {
+   "name": "Direkt / ohne Link",
+   "aufrufe": 5
+  },
+  {
+   "name": "Benachrichtigungen",
+   "aufrufe": 5
+  },
+  {
+   "name": "Vorgeschlagene Videos",
+   "aufrufe": 3
+  }
+ ],
+ "herkunftZeitraum": "29.11.–11.12.",
+ "notiz": "Video-Aufrufe und Likes: Live-Stand 14.12. Aktive Aufrufe, Wiedergabe und Abos je Video sowie Tageswerte und Herkunft: YouTube Analytics bis 11.12. (2 Tage Verzug) – die Shorts sind darin noch nicht enthalten. Intros (nicht gelistet) nicht in der Tabelle."
+}

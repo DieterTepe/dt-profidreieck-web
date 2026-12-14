@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.3</title>
+<title>DT-ProfiTools Monitor 2.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.3</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.4</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -166,6 +166,22 @@ a{color:var(--accent)}
   </div>
 </section>
 
+<!-- ====================== YOUTUBE ====================== -->
+<!-- Daten: youtube.json im selben Ordner – schreibt Claude bei jeder Auswertung (vidIQ). Kein fremder Abruf, kein Token. -->
+<section class="tab" id="t-yt">
+  <div class="card">
+    <h2>YouTube – Kanal DT-ProfiTools <button class="info" data-tip="tipYt">i</button></h2>
+    <div class="tip" id="tipYt">Die Zahlen holt Claude bei jeder Auswertung über vidIQ aus YouTube Analytics und legt sie hier ab – du musst nichts hineinladen. <b>Aufrufe</b> zählt YouTube schon ab dem ersten Bild; <b>aktive Aufrufe</b> nur Zuschauer, die wirklich dranbleiben. YouTube-Analytics-Daten haben etwa 2 Tage Verzug. Viele Aufrufe kommen noch aus dem eigenen Umfeld (geteilte Links) – wichtig für fremde Reichweite sind <b>YouTube-Suche</b> und <b>vorgeschlagene Videos</b>.</div>
+    <div id="ytStand" class="s muted"></div>
+    <div class="grid" id="kpiYt"></div>
+    <div class="row"><a class="btn" id="ytLink" href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">↗ Kanal öffnen</a><button class="btn" id="btnYt">🔄 Neu laden</button></div>
+  </div>
+  <div class="card"><h2>Aufrufe pro Tag</h2><div id="ytChart"></div></div>
+  <div class="card"><h2>Videos und Shorts</h2><div id="ytVideos" class="scroll"></div></div>
+  <div class="card"><h2>Woher kommen die Zuschauer?</h2><div id="ytHerkunft"></div></div>
+  <div class="card"><h2>Entwicklung (Stände)</h2><div id="ytStaende" class="scroll"></div></div>
+</section>
+
 <!-- ====================== LIGHTHOUSE ====================== -->
 <section class="tab" id="t-lh">
   <div class="card">
@@ -247,6 +263,7 @@ a{color:var(--accent)}
   <button data-t="t-start" class="on"><span>🏠</span>Übersicht</button>
   <button data-t="t-search"><span>🔍</span>Suche</button>
   <button data-t="t-gh"><span>🐙</span>GitHub</button>
+  <button data-t="t-yt"><span>▶️</span>YouTube</button>
   <button data-t="t-lh"><span>⚡</span>Lighthouse</button>
   <button data-t="t-set"><span>⚙️</span>Mehr</button>
 </nav>
@@ -268,7 +285,7 @@ const SITES = [
   {id:'passung', name:'Passung (Testversion)', url:'https://dietertepe.github.io/dt-profipassung-web/'},
   {id:'schweiss', name:'Schweißnaht (Testversion)', url:'https://dietertepe.github.io/dt-profischweissnaht-web/'}];
 const WF_NAMES = {'pages build and deployment':'Veröffentlichung','Links pruefen':'Linkprüfung','IndexNow':'IndexNow','Lighthouse':'Lighthouse'};
-const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto';
+const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto', K_YT='dtMon2Yt';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = n => (n == null || isNaN(n)) ? '–' : Math.round(n).toLocaleString('de-DE');
@@ -284,6 +301,7 @@ let hist = load(K_HIST, {});      // GitHub-Historie, Format wie Monitor v1.3.4
 let search = load(K_SEARCH, {rows:{}, queries:{}, pages:{}, imports:[]});
 let lh = load(K_LH, {runs:[]});
 let ui = load(K_UI, {open:{}, tab:'t-start', range:90, ghRange:'14', src:'all', site:'all', ghRepo:'all', lastFetch:0});
+let yt = load(K_YT, null);
 let autoRuns = {}; let busy = false;
 
 /* Alte Schluessel (Tippfehler-Version) uebernehmen */
@@ -630,6 +648,37 @@ function renderLh(){
   else $('lhChart').innerHTML = '<p class="s muted">Ab der zweiten Messung erscheint hier der Verlauf.</p>';
 }
 
+/* ================= YouTube (youtube.json, von Claude gepflegt) ================= */
+const dm = d => d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' : '–';
+async function loadYt(force){
+  try { const r = await fetch('youtube.json' + (force ? '?t=' + Date.now() : ''), {cache:'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json(); if (d && d.stand && (!yt || d.stand >= yt.stand || force)) { yt = d; save(K_YT, yt); }
+    if (force) status('✅ YouTube-Zahlen vom ' + dm(yt.stand) + ' geladen', 'ok');
+  } catch(e) { if (force) status('YouTube-Datei nicht erreichbar – zeige gespeicherten Stand.', 'bad'); }
+  renderAll();
+}
+function renderYt(){
+  if (!yt) { $('kpiYt').innerHTML = '<div class="empty">Noch keine YouTube-Zahlen geladen.</div>'; return; }
+  const st = yt.staende || [], last = st[st.length - 1] || {}, prev = st[st.length - 2];
+  const diff = (a, b) => b == null || a == null ? '' : ` (${a - b >= 0 ? '+' : ''}${fmt(a - b)} seit ${dm(prev.at)})`;
+  const vids = yt.videos || [], her = yt.herkunft || [], hs = her.reduce((a, h) => a + h.aufrufe, 0);
+  const suche = her.find(h => /Suche/.test(h.name)), vorg = her.find(h => /Vorgeschlagen/.test(h.name));
+  $('ytStand').innerHTML = `Stand ${dm(yt.stand)} · Analytics-Daten bis ${dm(yt.datenBis)}`;
+  $('kpiYt').innerHTML = kpi('Aufrufe gesamt', fmt(yt.kanal?.aufrufe), 'Kanal' + diff(last.aufrufe, prev?.aufrufe)) + kpi('Abonnenten', fmt(yt.kanal?.abos), diff(last.abos, prev?.abos).trim() || 'Kanal') +
+    kpi('Öffentlich', fmt(yt.kanal?.videos), (yt.geplant || []).length ? (yt.geplant.length + ' Shorts eingeplant') : 'Videos und Shorts') +
+    kpi('Über YouTube-Suche', fmt(suche?.aufrufe), hs ? Math.round((suche?.aufrufe || 0) / hs * 100) + ' % der Aufrufe' + (vorg ? ' · Vorschläge ' + fmt(vorg.aufrufe) : '') : '');
+  const td = yt.taeglich || [];
+  chart($('ytChart'), td.map(r => dm(r[0]).slice(0, 6)), [{name:'Aufrufe', color:'#ef4444', data: td.map(r => r[1]), bar:true}, {name:'aktive Aufrufe', color:'#38bdf8', data: td.map(r => r[2])}]);
+  const pc = v => v == null ? '–' : fmt1(v) + ' %', sec = v => v == null ? '–' : v + ' s';
+  $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th><th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
+    [...vids].sort((a, b) => (b.aufrufe || 0) - (a.aufrufe || 0)).map(v => `<tr><td><span class="pill ${v.art === 'Short' ? 'warn' : ''}">${esc(v.nr)}</span></td><td><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.titel)}</a><br><small class="muted">seit ${dm(v.seit)}</small></td><td class="n">${fmt(v.aufrufe)}</td><td class="n">${fmt(v.aktiv)}</td><td class="n">${sec(v.dauer)}</td><td class="n">${pc(v.prozent)}</td><td class="n">${fmt(v.abos)}</td><td class="n">${fmt(v.likes)}</td></tr>`).join('') + '</table>' +
+    ((yt.geplant || []).length ? '<p class="s muted">Eingeplant: ' + yt.geplant.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (yt.notiz ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
+  const mx = Math.max(1, ...her.map(h => h.aufrufe));
+  $('ytHerkunft').innerHTML = her.length ? `<p class="s muted">Zeitraum ${esc(yt.herkunftZeitraum || '')} · ${fmt(hs)} Aufrufe</p>` + her.map(h => `<div class="s" style="margin:6px 0"><div class="hrow"><span>${esc(h.name)}</span><b>${fmt(h.aufrufe)} <small class="muted">${Math.round(h.aufrufe / hs * 100)} %</small></b></div><div class="bar"><i style="width:${h.aufrufe / mx * 100}%;background:${/Suche|Vorgeschlagen/.test(h.name) ? 'var(--ok)' : 'var(--accent)'}"></i></div></div>`).join('') + '<p class="s muted">Grün = fremde Reichweite über YouTube selbst.</p>' : '<div class="empty">Keine Herkunftsdaten.</div>';
+  $('ytStaende').innerHTML = '<table><tr><th>Stand</th><th class="n">Aufrufe</th><th class="n">Abos</th><th class="n">öffentlich</th><th class="n">über Suche</th></tr>' + [...st].reverse().map(s => `<tr><td>${dm(s.at)}</td><td class="n">${fmt(s.aufrufe)}</td><td class="n">${fmt(s.abos)}</td><td class="n">${fmt(s.videos)}</td><td class="n">${fmt(s.suche)}</td></tr>`).join('') + '</table>';
+}
+$('btnYt').onclick = () => loadYt(true);
+
 /* ================= Übersicht ================= */
 function renderStart(){
   const from = addDays(today(), -28), keysG = SITES.map(s => 'google|' + s.id), keysB = SITES.map(s => 'bing|' + s.id);
@@ -638,7 +687,8 @@ function renderStart(){
   const last = lh.runs[lh.runs.length - 1], avgPerf = last ? last.pages.reduce((a, p) => a + (p.perf || 0), 0) / last.pages.length : null;
   const lastImp = search.imports[search.imports.length - 1];
   $('kpiStart').innerHTML = kpi('Google-Klicks (28 T)', fmt(sum(keysG, 'c')), fmt(sum(keysG, 'i')) + ' Impressionen') + kpi('Bing-Klicks (28 T)', fmt(sum(keysB, 'c')), fmt(sum(keysB, 'i')) + ' Impressionen') +
-    kpi('Code-Aufrufe GitHub (14 T)', fmt(gh14), 'keine Webseiten-Besucher') + kpi('Lighthouse Ø Leistung', avgPerf != null ? Math.round(avgPerf * 100) : '–', last ? 'Messung vom ' + last.at : 'noch keine Messung');
+    kpi('Code-Aufrufe GitHub (14 T)', fmt(gh14), 'keine Webseiten-Besucher') + kpi('Lighthouse Ø Leistung', avgPerf != null ? Math.round(avgPerf * 100) : '–', last ? 'Messung vom ' + last.at : 'noch keine Messung') +
+    kpi('YouTube-Aufrufe', yt ? fmt(yt.kanal?.aufrufe) : '–', yt ? fmt(yt.kanal?.abos) + ' Abos · Stand ' + dm(yt.stand) : 'noch nicht geladen');
   const ar = Object.keys(autoRuns).length ? autoRuns : load(K_AUTO, {});
   if (Object.keys(ar).length) {
     $('autoBox').className = 'scroll';
@@ -652,13 +702,14 @@ function renderStart(){
   else if (Date.now() - new Date(lastImp.at) > 14 * 864e5) todo.push('🔍 Letzter Suchmaschinen-Export ist älter als 2 Wochen – neuen hineinladen.');
   if (!last || Date.now() - new Date(last.at) > 8 * 864e5) todo.push('⚡ Neue Lighthouse-Messung (montags) hineinladen.');
   Object.values(ar).flat().filter(x => x.status === 'completed' && x.conclusion !== 'success').forEach(x => todo.push(`❗ ${WF_NAMES[x.name] || x.name} hatte einen Fehler – <a href="${x.url}" target="_blank" rel="noopener">ansehen</a>.`));
+  if (yt && Date.now() - new Date(yt.stand) > 21 * 864e5) todo.push('▶️ YouTube-Zahlen sind älter als 3 Wochen – Claude bei der nächsten Auswertung neu holen lassen.');
   if (!ui.lastBackup || Date.now() - ui.lastBackup > 30 * 864e5) todo.push('💾 Daten sichern (unter „Mehr“) – letzte Sicherung ' + (ui.lastBackup ? 'vor über 30 Tagen' : 'noch nie') + '.');
   $('todo').innerHTML = todo.length ? '<ul>' + todo.map(t => '<li>' + t + '</li>').join('') + '</ul>' : '✅ Alles erledigt.';
 }
 
 /* ================= Sicherung ================= */
 function backupDownload(prefix){
-  const data = {format:'dt-monitor-2', saved: new Date().toISOString(), github: hist, search, lighthouse: lh};
+  const data = {format:'dt-monitor-2', saved: new Date().toISOString(), github: hist, search, lighthouse: lh, youtube: yt};
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
   a.download = (prefix || 'dt-monitor-sicherung-') + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
   ui.lastBackup = Date.now(); save(K_UI, ui);
@@ -692,7 +743,8 @@ $('fileBak').onchange = async e => {
       for (const t of ['rows']) for (const k of Object.keys(d.search?.[t] || {})) { if (!safeKey(k)) continue; search.rows[k] = Object.assign({}, d.search.rows[k], search.rows[k] || {}); }
       for (const t of ['queries','pages']) for (const k of Object.keys(d.search?.[t] || {})) { if (!safeKey(k)) continue; const a = search[t][k], b = d.search[t][k]; if (!a || (b.at || '') > (a.at || '')) search[t][k] = b; }
       search.imports = search.imports.concat(d.search?.imports || []).sort((a, b) => a.at < b.at ? -1 : 1);
-      const runs = {}; lh.runs.concat(d.lighthouse?.runs || []).forEach(r => runs[r.at] = r); lh.runs = Object.values(runs).sort((a, b) => a.at < b.at ? -1 : 1); }
+      const runs = {}; lh.runs.concat(d.lighthouse?.runs || []).forEach(r => runs[r.at] = r); lh.runs = Object.values(runs).sort((a, b) => a.at < b.at ? -1 : 1);
+      if (d.youtube && d.youtube.stand && (!yt || d.youtube.stand > yt.stand)) { yt = d.youtube; save(K_YT, yt); } }
     else mergeHist(d); // Sicherung aus Monitor v1.3.4
     save(K_HIST, hist); save(K_SEARCH, search); save(K_LH, lh); $('bakInfo').textContent = '✅ Eingelesen und zusammengeführt.'; renderAll();
   } catch(err) { $('bakInfo').innerHTML = '<span class="err">❌ Datei nicht lesbar: ' + esc(err.message) + '</span>'; }
@@ -700,7 +752,7 @@ $('fileBak').onchange = async e => {
 };
 
 /* ================= Start ================= */
-function renderAll(){ try { renderStart(); renderStore(); if (ui.tab === 't-search') renderSearch(); if (ui.tab === 't-gh') renderGh(); if (ui.tab === 't-lh') renderLh(); } catch(e) { log('Anzeige-Fehler: ' + e.message); } }
+function renderAll(){ try { renderStart(); renderStore(); if (ui.tab === 't-search') renderSearch(); if (ui.tab === 't-gh') renderGh(); if (ui.tab === 't-lh') renderLh(); if (ui.tab === 't-yt') renderYt(); } catch(e) { log('Anzeige-Fehler: ' + e.message); } }
 try { $('token').value = sessionStorage.getItem(K_TOK) || localStorage.getItem(K_TOK) || ''; $('tokSession').checked = !!sessionStorage.getItem(K_TOK); } catch(e){}
 $('auto').value = String(load(K_UI, {}).autoMin || 0);
 let timer = null; const setAuto = () => { clearInterval(timer); const m = +$('auto').value; ui.autoMin = m; save(K_UI, ui); if (m) timer = setInterval(fetchAll, m * 60000); };
@@ -710,9 +762,10 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.3 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.4 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
+loadYt(false);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
