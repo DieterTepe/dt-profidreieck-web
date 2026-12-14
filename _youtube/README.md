@@ -118,6 +118,12 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen. **Titeländerungen macht nur noch
   Claude im YouTube-Chat** (Dieters Wunsch 14.12.) und trägt sie hier ein (vidIQ
   `vidiq_video_change_history` zeigt den Verlauf).
+- **Kanal-Keywords** (14.12., von Dieter in YouTube Studio im Browser gesetzt – ⚙ Einstellungen → Kanal →
+  Keywords; in der Studio-App nicht vorhanden): DT-ProfiTools, Maschinenbau, Konstruktion, Werkstatt,
+  Technische Berechnung, Berechnungsprogramm, Dreieck berechnen, Knotenblech, Schraubenberechnung, VDI 2230,
+  Passung berechnen, ISO 286, Schweißnaht berechnen, EN 1993-1-8, Eurocode 3, Kosinussatz, engineering
+  calculator, bolt calculation, weld calculation. Wirkung laut YouTube gering (Titel/Beschreibung/Tags der
+  Videos zählen mehr). Studio-Link im Dashboard → Schnellzugriff.
 - Upload-Tageslimit: gratis 3/Tag; im Tarif **Max** (seit 12.12.) meldete vidIQ beim 4. Upload am
   selben Tag keine Grenze mehr.
 
