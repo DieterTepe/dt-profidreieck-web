@@ -115,8 +115,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   einmal) „Rundrohr auf Torsion: Schweißnaht korrekt nach EN 1993-1-8 berechnen“. Y03 hatte er am 14.12.
   in „DT-ProfiSchraube: M16 10.9 Berechnung in der Praxis“ geändert – dabei fiel „VDI 2230“ (wichtigster
   Suchbegriff) weg → nach Absprache von Claude **zurückgestellt** auf den ursprünglichen Titel.
-  Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen; Änderungen kurz im YouTube-Chat
-  nennen, damit sie in den Unterlagen stehen (vidIQ `vidiq_video_change_history` zeigt den Verlauf).
+  Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen. **Titeländerungen macht nur noch
+  Claude im YouTube-Chat** (Dieters Wunsch 14.12.) und trägt sie hier ein (vidIQ
+  `vidiq_video_change_history` zeigt den Verlauf).
 - Upload-Tageslimit: gratis 3/Tag; im Tarif **Max** (seit 12.12.) meldete vidIQ beim 4. Upload am
   selben Tag keine Grenze mehr.
 
