@@ -108,6 +108,15 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   Shorts-Ideen nach dem, was bei ähnlichen Kanälen läuft („kurz erklärt“, Werkstatt-Irrtum, Mathe-Rätsel,
   3-4-5-Trick). Nur Ideen, die das Programm selbst zeigt (Kehlnaht-Schenkellänge z. B. nicht). Zahlen:
   `Auswertung-SEO.md` („YouTube-Recherche 12.12.“).
+- **Titel-Stand 14.12.:** Dieter hat am 12.12. abends die Titel von Y01, Y02, Y04 und Y05 versuchsweise
+  geändert (kürzer, ohne „| DT-Profi…“, Suchbegriffe bleiben drin) – **so lassen**: Y01 „Dreieck berechnen
+  aus 3 Seiten: Winkel, Fläche & Höhen in Sekunden!“, Y02 „Knotenblech berechnen & DXF-Export: So geht's in
+  Sekunden“, Y04 „Gleitsitz H7/g6 oder Pressverband H7/s6? So berechnest du es richtig!“, Y05 (14.12. noch
+  einmal) „Rundrohr auf Torsion: Schweißnaht korrekt nach EN 1993-1-8 berechnen“. Y03 hatte er am 14.12.
+  in „DT-ProfiSchraube: M16 10.9 Berechnung in der Praxis“ geändert – dabei fiel „VDI 2230“ (wichtigster
+  Suchbegriff) weg → nach Absprache von Claude **zurückgestellt** auf den ursprünglichen Titel.
+  Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen; Änderungen kurz im YouTube-Chat
+  nennen, damit sie in den Unterlagen stehen (vidIQ `vidiq_video_change_history` zeigt den Verlauf).
 - Upload-Tageslimit: gratis 3/Tag; im Tarif **Max** (seit 12.12.) meldete vidIQ beim 4. Upload am
   selben Tag keine Grenze mehr.
 
