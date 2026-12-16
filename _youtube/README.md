@@ -158,7 +158,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   bewusst nicht aktiviert) nur wenige eigene Vorschaubilder pro Tag. Die alten Kachel-Dateien
   lagen nur in Claudes Arbeitsumgebung und sind weg; öffentlich abrufbar über
   `https://i.ytimg.com/vi/<Video-ID>/maxresdefault.jpg`. **Neue Kacheln dauerhaft hier im Repo
-  ablegen** (`_youtube/kacheln/`).
+  ablegen** (`_youtube/kacheln/`). **Seit 16.12. liegen dort alle 5 aktuellen Kacheln** (von Dieter
+  am 15.12. mit vidIQ verbessert), die vorherigen in `_youtube/kacheln/urspruenglich/` – Einzelheiten
+  `_youtube/kacheln/README.md`.
 - **Bilder:** Kanalbild = Webseiten-Logo (800 × 800), Banner 2560 × 1440 (Schrift im sicheren
   Bereich 1546 × 423).
 - **Veröffentlichung Y01–Y05:** 1./3./5./7./9.12.2026 je 17 Uhr, Claude schaltet per geplanter
