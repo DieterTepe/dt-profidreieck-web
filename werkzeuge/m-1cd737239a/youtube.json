@@ -1,13 +1,13 @@
 {
  "_hinweis": "Wird von Claude bei jeder Auswertung aus vidIQ (YouTube Analytics) neu geschrieben. Monitor 2.4 liest diese Datei. Staende: neue Zeile unten anhaengen.",
- "stand": "2026-12-14",
- "datenBis": "2026-12-11",
+ "stand": "2026-12-16",
+ "datenBis": "2026-12-13",
  "kanal": {
   "name": "DT-ProfiTools",
   "url": "https://www.youtube.com/@DT-ProfiTools",
-  "abos": 6,
-  "aufrufe": 470,
-  "videos": 7
+  "abos": 7,
+  "aufrufe": 580,
+  "videos": 9
  },
  "staende": [
   {
@@ -44,6 +44,13 @@
    "abos": 6,
    "videos": 7,
    "suche": 14
+  },
+  {
+   "at": "2026-12-16",
+   "aufrufe": 580,
+   "abos": 7,
+   "videos": 9,
+   "suche": 35
   }
  ],
  "videos": [
@@ -53,10 +60,10 @@
    "id": "-lu2qksggNk",
    "seit": "2026-12-01",
    "art": "Video",
-   "aufrufe": 102,
-   "aktiv": 59,
-   "dauer": 34,
-   "prozent": 46.7,
+   "aufrufe": 110,
+   "aktiv": 63,
+   "dauer": 32,
+   "prozent": 44.7,
    "abos": 3,
    "likes": 6
   },
@@ -66,10 +73,10 @@
    "id": "oaaQ4LodDWI",
    "seit": "2026-12-03",
    "art": "Video",
-   "aufrufe": 72,
-   "aktiv": 44,
-   "dauer": 32,
-   "prozent": 39.7,
+   "aufrufe": 77,
+   "aktiv": 46,
+   "dauer": 31,
+   "prozent": 38.1,
    "abos": 1,
    "likes": 6
   },
@@ -79,10 +86,10 @@
    "id": "c_hOLzBPb5M",
    "seit": "2026-12-05",
    "art": "Video",
-   "aufrufe": 104,
-   "aktiv": 35,
-   "dauer": 37,
-   "prozent": 40.4,
+   "aufrufe": 111,
+   "aktiv": 37,
+   "dauer": 35,
+   "prozent": 38.3,
    "abos": 0,
    "likes": 4
   },
@@ -92,10 +99,10 @@
    "id": "S7Y-1CLh-X4",
    "seit": "2026-12-07",
    "art": "Video",
-   "aufrufe": 51,
-   "aktiv": 23,
-   "dauer": 42,
-   "prozent": 49.6,
+   "aufrufe": 54,
+   "aktiv": 28,
+   "dauer": 37,
+   "prozent": 43.3,
    "abos": 0,
    "likes": 3
   },
@@ -105,10 +112,10 @@
    "id": "m0NBcqhuKdc",
    "seit": "2026-12-09",
    "art": "Video",
-   "aufrufe": 35,
-   "aktiv": 19,
-   "dauer": 48,
-   "prozent": 55.0,
+   "aufrufe": 48,
+   "aktiv": 24,
+   "dauer": 39,
+   "prozent": 44.9,
    "abos": 0,
    "likes": 2
   },
@@ -118,11 +125,11 @@
    "id": "jFFqcy38EOM",
    "seit": "2026-12-12",
    "art": "Short",
-   "aufrufe": 71,
-   "aktiv": null,
-   "dauer": null,
-   "prozent": null,
-   "abos": null,
+   "aufrufe": 76,
+   "aktiv": 16,
+   "dauer": 13,
+   "prozent": 43.7,
+   "abos": 0,
    "likes": 2
   },
   {
@@ -131,7 +138,33 @@
    "id": "HVpd2_tB-uY",
    "seit": "2026-12-13",
    "art": "Short",
-   "aufrufe": 39,
+   "aufrufe": 44,
+   "aktiv": 12,
+   "dauer": 16,
+   "prozent": 49.0,
+   "abos": 0,
+   "likes": 1
+  },
+  {
+   "nr": "S03",
+   "titel": "Passung H7/g6 in 5 Sekunden",
+   "id": "wl7gzg3bx_o",
+   "seit": "2026-12-14",
+   "art": "Short",
+   "aufrufe": 11,
+   "aktiv": null,
+   "dauer": null,
+   "prozent": null,
+   "abos": null,
+   "likes": 1
+  },
+  {
+   "nr": "S04",
+   "titel": "Schweißnaht am Rohr – Torsion",
+   "id": "wv-12RGkYvE",
+   "seit": "2026-12-15",
+   "art": "Short",
+   "aufrufe": 66,
    "aktiv": null,
    "dauer": null,
    "prozent": null,
@@ -140,16 +173,6 @@
   }
  ],
  "geplant": [
-  {
-   "nr": "S03",
-   "titel": "Passung H7/g6 in 5 Sekunden",
-   "am": "2026-12-14"
-  },
-  {
-   "nr": "S04",
-   "titel": "Schweißnaht am Rohr – Torsion",
-   "am": "2026-12-15"
-  },
   {
    "nr": "S05",
    "titel": "Rechter Winkel: 3-4-5",
@@ -216,46 +239,60 @@
    "2026-12-11",
    8,
    6
+  ],
+  [
+   "2026-12-12",
+   58,
+   17
+  ],
+  [
+   "2026-12-13",
+   80,
+   31
   ]
  ],
  "herkunft": [
   {
    "name": "Startseite / Abo-Feed",
-   "aufrufe": 200
+   "aufrufe": 207
+  },
+  {
+   "name": "Shorts-Feed",
+   "aufrufe": 72
   },
   {
    "name": "Externe Links (WhatsApp, Claude, Android …)",
-   "aufrufe": 65
+   "aufrufe": 70
   },
   {
    "name": "Kanalseite",
-   "aufrufe": 34
+   "aufrufe": 43
   },
   {
    "name": "Andere YouTube-Seiten",
-   "aufrufe": 28
+   "aufrufe": 37
   },
   {
    "name": "Playlists",
-   "aufrufe": 28
+   "aufrufe": 37
   },
   {
    "name": "YouTube-Suche",
-   "aufrufe": 14
+   "aufrufe": 35
   },
   {
    "name": "Direkt / ohne Link",
-   "aufrufe": 5
+   "aufrufe": 10
   },
   {
    "name": "Benachrichtigungen",
-   "aufrufe": 5
+   "aufrufe": 6
   },
   {
    "name": "Vorgeschlagene Videos",
    "aufrufe": 3
   }
  ],
- "herkunftZeitraum": "29.11.–11.12.",
- "notiz": "Video-Aufrufe und Likes: Live-Stand 14.12. Aktive Aufrufe, Wiedergabe und Abos je Video sowie Tageswerte und Herkunft: YouTube Analytics bis 11.12. (2 Tage Verzug) – die Shorts sind darin noch nicht enthalten. Intros (nicht gelistet) nicht in der Tabelle."
+ "herkunftZeitraum": "29.11.–13.12.",
+ "notiz": "Video-Aufrufe und Likes: Live-Stand 16.12. Aktive Aufrufe, Wiedergabe und Abos je Video sowie Tageswerte und Herkunft: YouTube Analytics bis 13.12. (2 Tage Verzug) – S03 und S04 darin noch nicht bzw. kaum enthalten. Intros (nicht gelistet) nicht in der Tabelle."
 }
