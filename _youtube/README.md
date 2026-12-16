@@ -118,6 +118,10 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen. **Titeländerungen macht nur noch
   Claude im YouTube-Chat** (Dieters Wunsch 14.12.) und trägt sie hier ein (vidIQ
   `vidiq_video_change_history` zeigt den Verlauf).
+- **Tags der Shorts** (16.12.): Dieter hat bei S01–S05 mit vidIQ („Optimieren“) Tags ergänzt (z. B. shorts,
+  einfach erklärt, Geometrie/Mathe, mechanik, ingenieur, studium, englische wie mathematics/welding).
+  Titel und Beschreibungen unverändert. Tags wirken laut YouTube nur wenig; nur passende Begriffe nehmen
+  (nichts, was das Video nicht zeigt).
 - **Kanal-Keywords** (14.12., von Dieter in YouTube Studio im Browser gesetzt – ⚙ Einstellungen → Kanal →
   Keywords; in der Studio-App nicht vorhanden): DT-ProfiTools, Maschinenbau, Konstruktion, Werkstatt,
   Technische Berechnung, Berechnungsprogramm, Dreieck berechnen, Knotenblech, Schraubenberechnung, VDI 2230,
