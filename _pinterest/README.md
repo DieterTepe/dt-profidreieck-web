@@ -12,9 +12,17 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
 - **Name:** „Berechnungen für Werkstatt & Konstruktion“ (öffentlich)
 - **Pinnwand-ID:** 696369229823029992
-- **Konto:** dieter2136 – Profil https://www.pinterest.com/dieter2136/
-- **Zugriff für Claude:** Windsor.ai, Konnektor `pinterest_organic`, Aktionen `create_board`,
-  `create_pin`. Vor dem Anlegen mit `get_connectors` prüfen, ob verbunden.
+- **Konto:** dieter2136 – Profil https://www.pinterest.com/dieter2136/ – **seit 17.12.2026
+  Unternehmenskonto, Profilname „DT-ProfiTools“** (kostenlos umgewandelt; Pins, Pinnwand und Follower
+  unverändert). Nötig, weil Pinterest Statistiken nur für Unternehmenskonten herausgibt: Vorher
+  lieferte Windsor für alle 16 Pins (7.–17.12.) überall 0 = „keine Daten“. Statistik zählt ab 17.12.
+  **Nicht zurück in ein persönliches Konto umwandeln** (sonst wieder keine Zahlen, Verlauf kann verloren gehen).
+- **Zugriff für Claude:** Windsor.ai, Konnektor `pinterest_organic` (ab 19.12.2026 im Gratis-Tarif –
+  die einzige Windsor-Verbindung; nach der Umwandlung am 17.12. neu verbunden, Windsor meldet `BUSINESS`).
+  Aktionen `create_board`, `create_pin`; Zahlen über `get_data` (`pin_impression`, `pin_save`,
+  `pin_click`, `pin_outbound_click`, je `date` und `pin_id`). Vor dem Anlegen mit `get_connectors`
+  prüfen, ob verbunden. Gratis lassen sich keine älteren Daten nachladen → Pin-Zahlen bei jeder
+  Auswertung in `Auswertung-SEO.md` festhalten.
 - **16 Pins** – je Programm (Dreieck, Schraube, Passung, Schweißnaht) vier:
   Deutsch → Startseite, Englisch → `/en/`, Video → Videoseite (deutsch), Portugiesisch → `/pt/`.
   - 12 Pins (DE, EN, Video) seit 7.12. vormittags, von Dieter in der App geprüft.
