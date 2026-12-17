@@ -145,13 +145,15 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   (`vidiq_social_post_publish`). Seit 12.12.2026 vidIQ-Tarif **Max** (6.000 Credits/Monat, neu am 12.); Upload-Tageslimit im Max-Tarif noch nicht geprüft (gratis waren es 3 pro Tag, Neustart 8 Uhr Lissabon). Claudes
   Umgebung erreicht den vidIQ-Speicher nicht direkt. Vorschaubild austauschen
   (`update_video_thumbnail`) noch nicht getestet.
-- **Ausweichweg:** Windsor `upload_video` ist für diesen Kanal „rate-limited“ (29./30.11.). Dann
-  lädt Dieter die MP4 von dt-profidreieck.de in der Studio-App als „Privat“ hoch → kopiert die
-  Links (dafür kurz „Nicht gelistet“) → Claude setzt per Windsor `update_video_details` Titel,
-  Beschreibung, Tags, Kategorie 28 „Wissenschaft & Technik“, Sichtbarkeit.
+- **Ausweichweg:** Dieter lädt die MP4 in der Studio-App als „Privat“ hoch → kopiert den Link →
+  Claude setzt per vidIQ (`vidiq_update_video`) Titel, Beschreibung, Tags und Sichtbarkeit; die
+  Kategorie 28 „Wissenschaft & Technik“ stellt Dieter dann in der App ein (vidIQ kann sie nicht).
 - **Danach immer prüfen**, ob Titel und Vorschaubild zusammenpassen.
-- Änderungen am Kanal (Titel, Beschreibung, Sichtbarkeit) laufen über Windsor; über vidIQ nur
-  nach ausdrücklicher Freigabe.
+- **Änderungen am Kanal seit 17.12.2026 nur noch über vidIQ** (Titel, Beschreibung, Tags,
+  Sichtbarkeit: `vidiq_update_video`; Vorschaubild: `vidiq_update_video_thumbnail`; Antworten auf
+  Kommentare: `vidiq_reply_to_comment`) – jeweils nur nach Dieters ausdrücklicher Freigabe.
+  **Windsor ist für YouTube nicht mehr verbunden** (Windsor ab 19.12. im Gratis-Tarif, nur
+  Pinterest; Stand und Gründe: `Projekt.md` Abschnitt 3).
 - **Beschreibungs-Schema:** Aufgabe · Ergebnis · Kapitel · Testversion-Link · Preis Vollversion ·
   „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ · Impressum/Datenschutz.
 - **Kapitel:** erster Zeitstempel 0:00, jedes Kapitel ≥ 10 s.
@@ -173,8 +175,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 ## Playlists (seit 5.12.2026)
 
 Jede Playlist beginnt mit einem nicht gelisteten 9-s-Intro (Titelbild, weil YouTube keine eigenen
-Playlist-Bilder erlaubt). Neue Videos per Windsor `add_video_to_playlist` in die Programm-Playlist
-**und** die Gesamtübersicht.
+Playlist-Bilder erlaubt). Neue Videos kommen in die Programm-Playlist **und** die Gesamtübersicht –
+**seit 17.12.2026 trägt Dieter sie in der YouTube-App ein** (Windsor-YouTube entfernt, vidIQ kann
+keine Playlists); Claude nennt ihm dazu Video und Playlists.
 
 | Playlist | ID | Intro | Videos |
 |---|---|---|---|
