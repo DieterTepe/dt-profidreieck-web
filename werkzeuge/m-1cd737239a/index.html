@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.6</title>
+<title>DT-ProfiTools Monitor 2.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -72,7 +72,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.6</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -116,7 +116,7 @@ a{color:var(--accent)}
       <select id="fSrc"><option value="all">Google + Bing</option><option value="google">nur Google</option><option value="bing">nur Bing</option></select>
       <select id="fSite"></select>
     </div>
-    <div class="row"><div class="seg" id="segRange"><button data-r="28">28 T</button><button data-r="90" class="on">3 Mon</button><button data-r="365">1 Jahr</button><button data-r="9999">Alles</button></div></div>
+    <div class="row"><div class="seg" id="segRange"><button data-r="7">7 T</button><button data-r="28">28 T</button><button data-r="90" class="on">3 Mon</button><button data-r="365">1 Jahr</button><button data-r="9999">Alles</button></div></div>
     <div class="grid" id="kpiSearch"></div>
     <div id="chartSearch"></div>
   </div>
@@ -182,7 +182,7 @@ a{color:var(--accent)}
   <div class="card">
     <h2>Code-Aufrufe auf github.com <button class="info" data-tip="tipGh">i</button></h2>
     <div class="tip" id="tipGh"><b>Wichtig:</b> Diese Zahlen zählen, wer sich deine <b>Repos auf github.com</b> ansieht (Dateien, Code, README) – oft du selbst, Claude oder Bots. Besucher deiner <b>Webseiten</b> (dt-profidreieck.de, Testversionen) sind hier <b>nicht</b> enthalten; GitHub liefert dafür keine Zahlen. Echte Besucher-Hinweise findest du unter „Suche“.</div>
-    <div class="row"><div class="seg" id="segGh"><button data-r="14" class="on">14 T</button><button data-r="30">30 T</button><button data-r="m">Monate</button></div>
+    <div class="row"><div class="seg" id="segGh"><button data-r="7">7 T</button><button data-r="14" class="on">14 T</button><button data-r="30">30 T</button><button data-r="m">Monate</button></div>
       <select id="ghRepo" style="max-width:260px"></select></div>
     <div id="chartGh"></div>
     <div class="scroll" id="tblGh"></div>
@@ -191,7 +191,7 @@ a{color:var(--accent)}
       <p><b>Besucher (Uniques):</b> verschiedene IP-Adressen pro Tag. Eine Person an 7 Tagen = 7 Besucher.</p>
       <p><b>Klone (Clones):</b> wie oft das Repo komplett heruntergeladen wurde – meist durch Claude, GitHub selbst oder Werkzeuge.</p>
       <p><b>Herkunft:</b> von welcher Seite Leute zu deinem Repo kamen (z. B. google.com, github.com).</p>
-      <p>GitHub liefert nur die <b>letzten 14 Tage</b>. Der Monitor speichert jeden Abruf, so entsteht eine längere Historie – also ab und zu abrufen.</p></div></details>
+      <p>GitHub liefert nur die <b>letzten 14 Tage</b>. Seit 2.7 sichert der tägliche Abruf im privaten Repo <b>dt-daten</b> die Historie (Datei <code>daten/github.json</code>) – Handy und Tablet zeigen dieselben Zahlen, auch wenn du den Monitor länger nicht öffnest. Zusätzlich speichert der Monitor jeden eigenen Abruf.</p></div></details>
   </div>
   <div class="card">
     <h2>Herkunft &amp; meistgesehene Dateien (14 T)</h2>
@@ -222,6 +222,7 @@ a{color:var(--accent)}
     <div class="tip" id="tipLh">Google misst jede Woche (montags) deine Seiten in der Handy-Ansicht. 0–100 Punkte je Bereich: <b>Leistung</b> (wie schnell), <b>Barrierefreiheit</b> (gut bedienbar), <b>Best Practices</b> (technisch sauber), <b>SEO</b> (für Suchmaschinen lesbar). Ab 90 grün, 50–89 gelb, darunter rot. Leistung schwankt von Messung zu Messung um einige Punkte – auf den Trend achten.</div>
     <div class="row"><label class="btn pri">📂 Lighthouse-ZIP wählen<input type="file" id="fileLh" accept=".zip,.json,application/zip" multiple hidden></label>
       <a class="btn" id="lhLink" href="https://github.com/DieterTepe/dt-profidreieck-web/actions/workflows/lighthouse.yml" target="_blank" rel="noopener">↗ Berichte auf GitHub</a></div>
+    <p class="s muted">Seit 2.7 kommen die Messungen <b>automatisch</b> aus dt-daten (jeden Montag neu, oben unter „Suche“ → „Automatisch aus dt-daten“ → „Jetzt laden“). Die ZIP-Datei von Hand ist nur noch der Ersatzweg.</p>
     <details data-id="howLh"><summary>Woher bekomme ich die ZIP-Datei?</summary><div class="s"><ol>
       <li>Oben „↗ Berichte auf GitHub“ antippen (angemeldet sein, im Browser – nicht in der GitHub-App).</li>
       <li>Den obersten (neuesten) Lauf öffnen, ganz nach unten zu <b>Artifacts</b> scrollen.</li>
@@ -319,7 +320,7 @@ const SITES = [
   {id:'passung', name:'Passung (Testversion)', url:'https://dietertepe.github.io/dt-profipassung-web/'},
   {id:'schweiss', name:'Schweißnaht (Testversion)', url:'https://dietertepe.github.io/dt-profischweissnaht-web/'}];
 const WF_NAMES = {'pages build and deployment':'Veröffentlichung','Links pruefen':'Linkprüfung','IndexNow':'IndexNow','Lighthouse':'Lighthouse'};
-const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto', K_YT='dtMon2Yt', K_DATEN='dtMon2Daten', DATEN_REPO='dt-daten';
+const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto', K_YT='dtMon2Yt', K_DATEN='dtMon2Daten', DATEN_REPO='dt-daten', K_KURZ='dtMonKurz';  // K_KURZ: kleine Kurzfassung, die das Projekt-Dashboard liest (seit 2.7)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = n => (n == null || isNaN(n)) ? '–' : Math.round(n).toLocaleString('de-DE');
@@ -608,8 +609,10 @@ function renderSearch(){
     siteSel.value = ui.site; $('fSrc').value = ui.src;
     siteSel.onchange = () => { ui.site = siteSel.value; save(K_UI, ui); renderAll(); }; $('fSrc').onchange = () => { ui.src = $('fSrc').value; save(K_UI, ui); renderAll(); }; }
   const keys = searchSelection(), from = addDays(today(), -ui.range), days = searchDaily(keys, from), ds = Object.keys(days).sort();
-  // Hälfte = Mitte zwischen erstem Datentag und heute (bei „Alles“ sonst sinnlos)
-  const start0 = ds.length ? (ds[0] > from ? ds[0] : from) : from, half = addDays(start0, Math.round((Date.parse(today()) - Date.parse(start0)) / 864e5 / 2));
+  // Hälfte = Mitte zwischen erstem und letztem Datentag (seit 2.7 nicht mehr „heute“: Google hängt ~2 Tage hinterher,
+  // sonst wäre die zweite Hälfte bei „7 T“ zu kurz und der Trend falsch negativ)
+  const start0 = ds.length ? (ds[0] > from ? ds[0] : from) : from, end0 = ds.length ? ds[ds.length - 1] : today(),
+    half = addDays(start0, Math.round((Date.parse(end0) - Date.parse(start0)) / 864e5 / 2));
   const tot = f => ds.reduce((a, d) => a + f(days[d]), 0), totP = (f, cond) => ds.filter(cond).reduce((a, d) => a + f(days[d]), 0);
   const clicks = tot(x => x.gc + x.bc), impr = tot(x => x.gi + x.bi), pw = tot(x => x.pw), pn = tot(x => x.pn);
   // Bei kleinen Zahlen keine Prozente (2 → 1 wären „−50 %“), sondern beide Hälften nennen
@@ -760,6 +763,34 @@ function applyDaten(src, d){
   }
   return n;
 }
+// GitHub-Historie aus dt-daten (seit 2.7): je Tag das Größere aus Gerät und dt-daten, Herkunft/Dateien nur, wenn neuer
+function applyGithub(gj){
+  let n = 0;
+  for (const r of REPOS) { const e = gj?.repos?.[r.repo]; if (!e || !Array.isArray(e.daily)) continue;
+    const h = ensure(keyOf(r.repo)), map = {};
+    (h.daily || []).forEach(x => { if (x && x.date) map[x.date] = x; });
+    e.daily.forEach(x => { if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return;
+      const m = map[x.date] = map[x.date] || {date: x.date, views:0, uniques:0, clones:0, cloneUniques:0};
+      ['views','uniques','clones','cloneUniques'].forEach(f => m[f] = Math.max(+m[f] || 0, +x[f] || 0)); n++; });
+    h.daily = Object.keys(map).sort().map(d => map[d]);
+    const t = e.traffic;
+    if (t && t.lastSnapshot && (!h.traffic?.lastSnapshot || String(t.lastSnapshot) > String(h.traffic.lastSnapshot))) {
+      const ref = (t.referrers || []).slice(0, 50).map(x => ({ref: String(x.ref ?? ''), count: +x.count || 0, uniques: +x.uniques || 0}));
+      const pth = (t.paths || []).slice(0, 50).map(x => ({path: String(x.path ?? ''), title: String(x.title ?? ''), count: +x.count || 0, uniques: +x.uniques || 0}));
+      h.traffic = h.traffic || {history: []}; h.traffic.lastSnapshot = String(t.lastSnapshot); h.traffic.referrers = ref; h.traffic.paths = pth;
+      h.traffic.history = (h.traffic.history || []).concat([{iso: h.traffic.lastSnapshot, referrers: ref, paths: pth}]).slice(-200); }
+  }
+  return n;
+}
+// Lighthouse-Messungen aus dt-daten (seit 2.7): fehlende Messtage ergänzen, von Hand geladene bleiben
+function applyLh(lj){
+  const num = v => v == null || isNaN(+v) ? null : +v; let n = 0;
+  for (const r of (lj?.runs || [])) { if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.at) || !Array.isArray(r.pages) || !r.pages.length) continue;
+    if (lh.runs.some(x => x.at === r.at)) continue;
+    lh.runs.push({at: r.at, pages: r.pages.map(p => ({u: String(p.u ?? ''), n: +p.n || 0, perf: num(p.perf), a11y: num(p.a11y), bp: num(p.bp), seo: num(p.seo), lcp: num(p.lcp), cls: num(p.cls), tbt: num(p.tbt)}))}); n++; }
+  lh.runs.sort((a, b) => a.at < b.at ? -1 : 1);
+  return n;
+}
 function datenMeta(d){
   const m = {abgerufen: d.abgerufen, fehler: (d.fehler || []).slice(0, 20), seiten: {}};
   for (const [url, e] of Object.entries(d.seiten || {})) {
@@ -774,11 +805,16 @@ async function loadDaten(force){
   try {
     try { await gh('/repos/' + OWNER + '/' + DATEN_REPO); }
     catch(e) { throw new Error(/nicht gefunden|Berechtigung/.test(e.message) ? 'Der Token darf dt-daten noch nicht lesen – unter „Mehr“ → „Sicheren Token anlegen“ steht, wie du ihn ergänzt.' : e.message); }
-    const [g, b] = await Promise.all([ghRaw('daten/google.json'), ghRaw('daten/bing.json')]);
+    const [g, b, gj, lj] = await Promise.all([ghRaw('daten/google.json'), ghRaw('daten/bing.json'), ghRaw('daten/github.json'), ghRaw('daten/lighthouse.json')]);
     let n = 0; if (g) n += applyDaten('google', g); if (b) n += applyDaten('bing', b);
-    daten = {at: Date.now(), google: g ? datenMeta(g) : null, bing: b ? datenMeta(b) : null};
-    save(K_DATEN, daten); save(K_SEARCH, search);
-    log('dt-daten: ' + (g ? 'Google vom ' + dtAt(g.abgerufen) : 'Google noch leer') + ', ' + (b ? 'Bing vom ' + dtAt(b.abgerufen) : 'Bing noch leer') + ' – ' + n + ' Tageswerte übernommen.');
+    const nGh = gj ? applyGithub(gj) : 0, nLh = lj ? applyLh(lj) : 0;
+    const ghAb = gj ? Object.values(gj.repos || {}).map(e => (e.daily || [])[0]?.date).filter(Boolean).sort()[0] : null;
+    daten = {at: Date.now(), google: g ? datenMeta(g) : null, bing: b ? datenMeta(b) : null,
+      github: gj ? {abgerufen: gj.abgerufen, fehler: (gj.fehler || []).slice(0, 20), ab: ghAb || null} : null,
+      lighthouse: lj ? {abgerufen: lj.abgerufen, fehler: (lj.fehler || []).slice(0, 20), runs: (lj.runs || []).length, letzte: (lj.runs || []).map(r => r.at).sort().pop() || null} : null};
+    save(K_DATEN, daten); save(K_SEARCH, search); if (gj) { compact(); save(K_HIST, hist); } if (lj) save(K_LH, lh);
+    log('dt-daten: ' + (g ? 'Google vom ' + dtAt(g.abgerufen) : 'Google noch leer') + ', ' + (b ? 'Bing vom ' + dtAt(b.abgerufen) : 'Bing noch leer') + ' – ' + n + ' Tageswerte übernommen' +
+      (gj ? '; GitHub ' + nGh + ' Tageswerte' : '; GitHub noch nicht in dt-daten') + (lj ? ', Lighthouse ' + (lj.runs || []).length + ' Messungen (' + nLh + ' neu)' : '') + '.');
     if (force) status(g || b ? '✅ Zahlen aus dt-daten geladen' : 'dt-daten ist erreichbar, enthält aber noch keine Zahlen (Secrets fehlen noch).', g || b ? 'ok' : 'bad');
   } catch(e) { daten = Object.assign({}, daten || {}, {err: e.message, at: Date.now()}); save(K_DATEN, daten); log('dt-daten: ' + e.message); if (force) status('❌ ' + e.message, 'bad'); }
   renderAll();
@@ -794,8 +830,12 @@ function renderDaten(){
     : m ? `<div>✅ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)}${zr(m)}${m.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : ''}</div>`
     : `<div class="muted">⏳ <b>${name}</b>: noch keine Zahlen (Zugang in dt-daten fehlt noch)</div>`;
   if (!daten) { $('datenStand').innerHTML = '<span class="muted">Noch nicht geladen.' + (token() ? ' Oben auf „Jetzt laden“ tippen.' : ' Zuerst unter „Mehr“ den Token eintragen.') + '</span>'; }
-  else { const f = [...(daten.google?.fehler || []), ...(daten.bing?.fehler || [])];
-    $('datenStand').innerHTML = (daten.err ? `<div class="err">⚠️ ${esc(daten.err)}</div>` : '') + zeile('Google', daten.google) + zeile('Bing', daten.bing) +
+  else { const f = [...(daten.google?.fehler || []), ...(daten.bing?.fehler || []), ...(daten.github?.fehler || []), ...(daten.lighthouse?.fehler || [])];
+    const pillF = m => m?.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : '';
+    const ohneTok = name => `<div class="muted">⏳ <b>${name}</b>: noch nicht in dt-daten (Lese-Token <code>GH_TRAFFIC_TOKEN</code> fehlt noch – README in dt-daten, Schritt 4)</div>`;
+    const zGh = daten.github ? `<div>✅ <b>GitHub</b>: abgerufen ${dtAt(daten.github.abgerufen)}${daten.github.ab ? ' · Historie ab ' + dm(daten.github.ab) : ''}${pillF(daten.github)}</div>` : ohneTok('GitHub');
+    const zLh = daten.lighthouse ? `<div>✅ <b>Lighthouse</b>: ${daten.lighthouse.runs} Messung${daten.lighthouse.runs === 1 ? '' : 'en'}${daten.lighthouse.letzte ? ', letzte vom ' + dm(daten.lighthouse.letzte) : ''}${pillF(daten.lighthouse)}</div>` : ohneTok('Lighthouse');
+    $('datenStand').innerHTML = (daten.err ? `<div class="err">⚠️ ${esc(daten.err)}</div>` : '') + zeile('Google', daten.google) + zeile('Bing', daten.bing) + zGh + zLh +
       (f.length ? `<details data-id="datenFehler"><summary>Hinweise vom Abruf (${f.length})</summary><ul class="s">${f.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></details>` : '') +
       `<p class="s muted">Zuletzt geladen: ${dtAt(daten.at)}</p>`; }
   const rows = [];
@@ -861,6 +901,13 @@ function renderStart(){
   $('kpiStart').innerHTML = kpi('Google-Klicks (28 T)', fmt(sum(keysG, 'c')), fmt(sum(keysG, 'i')) + ' Impressionen') + kpi('Bing-Klicks (28 T)', fmt(sum(keysB, 'c')), fmt(sum(keysB, 'i')) + ' Impressionen') +
     kpi('Code-Aufrufe GitHub (14 T)', fmt(gh14), 'keine Webseiten-Besucher') + kpi('Lighthouse Ø Leistung', avgPerf != null ? Math.round(avgPerf * 100) : '–', last ? 'Messung vom ' + last.at : 'noch keine Messung') +
     kpi('YouTube-Aufrufe', yt ? fmt(yt.kanal?.aufrufe) : '–', yt ? fmt(yt.kanal?.abos) + ' Abos · Stand ' + dm(yt.stand) : 'noch nicht geladen');
+  // Kurzfassung für das Projekt-Dashboard (gleiche Adresse → gleicher Gerätespeicher; seit 2.7). Nur diese Werte, keine Suchbegriffe.
+  const bisOf = keys => keys.flatMap(k => Object.keys(search.rows[k] || {})).sort().pop() || null;
+  try { localStorage.setItem(K_KURZ, JSON.stringify({v: 1, at: Date.now(),
+    google: {c: sum(keysG, 'c'), i: sum(keysG, 'i'), bis: bisOf(keysG)}, bing: {c: sum(keysB, 'c'), i: sum(keysB, 'i'), bis: bisOf(keysB)},
+    github14: gh14, lh: last ? {perf: avgPerf != null ? Math.round(avgPerf * 100) : null, at: last.at} : null,
+    yt: yt ? {aufrufe: yt.kanal?.aufrufe ?? null, abos: yt.kanal?.abos ?? null, stand: yt.stand || null} : null,
+    geladen: daten?.at || null})); } catch(e) {}
   const ar = Object.keys(autoRuns).length ? autoRuns : load(K_AUTO, {});
   if (Object.keys(ar).length) {
     $('autoBox').className = 'scroll';
@@ -872,6 +919,7 @@ function renderStart(){
   if (!token()) todo.push('🔑 Unter „Mehr“ einen GitHub-Token eintragen, dann oben „Abrufen“.');
   const autoAt = Math.max(Date.parse(daten?.google?.abgerufen || '') || 0, Date.parse(daten?.bing?.abgerufen || '') || 0);
   if (daten?.err) todo.push('🤖 Automatischer Abruf (dt-daten): ' + esc(daten.err));
+  if (daten && !daten.err && 'github' in daten && !daten.github) todo.push('🔑 GitHub-Historie und Lighthouse automatisch: in dt-daten den Lese-Token <b>GH_TRAFFIC_TOKEN</b> eintragen (README in dt-daten, Schritt 4). Dann zeigen Handy und Tablet dieselben Zahlen.');
   if (daten?.google && !Object.keys(daten.google.seiten || {}).length) todo.push('🔑 Google: Dienstkonto <b>gsc-abruf@dt-daten.iam.gserviceaccount.com</b> in der Search Console bei allen 5 Webseiten als Nutzer „Eingeschränkt“ eintragen (Einstellungen → Nutzer und Berechtigungen). Bis dahin kommen die Google-Zahlen nur aus Exporten.');
   if (autoAt) { if (Date.now() - autoAt > 3 * 864e5) todo.push('🤖 Der automatische Abruf (dt-daten) hat seit über 3 Tagen nichts Neues geliefert – bei GitHub unter dt-daten → Actions nachsehen oder Claude fragen.'); }
   else if (!lastImp) todo.push('🔍 Google/Bing: automatischen Abruf einrichten (Anleitung im Repo dt-daten) oder einen Export hineinladen (Reiter „Suche“).');
@@ -940,7 +988,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.6 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.7 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);

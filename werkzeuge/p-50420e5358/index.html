@@ -202,7 +202,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>🔗 Schnellzugriff</h2>
     <ul>
       <li><a href="https://dt-profidreieck.de/" target="_blank" rel="noopener">Hauptseite dt-profidreieck.de</a></li>
-      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.6</a> <span class="muted s">(deine Besucherzahlen)</span></li>
+      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.7</a> <span class="muted s">(deine Besucherzahlen)</span></li>
       <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
       <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
       <li><a href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener">Deine Repos auf GitHub</a></li>
@@ -294,6 +294,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet (fast fertig)</summary><div class="in">
+      <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
+      <ul class="s">
+        <li><b>GitHub-Historie und Lighthouse kommen jetzt auch in den täglichen Abruf</b> (privates Repo dt-daten). Die Code-Aufrufe reichen damit weiter zurück als GitHubs 14 Tage, die Lighthouse-ZIP brauchst du nicht mehr von Hand. <b>Es fehlt nur dein Lese-Token</b> (Aufgabe auf der Startseite).</li>
+        <li><b>Monitor 2.7:</b> neuer Knopf <b>„7 T“</b> bei Suche und GitHub; der Trend „1. Hälfte → 2. Hälfte“ rechnet jetzt bis zum letzten Datentag (Google hängt ~2 Tage hinterher).</li>
+        <li><b>Hier unter Zahlen:</b> neue Karte „📡 Aktuell aus dem Monitor“ – füllt sich von selbst, sobald du den Monitor auf dem Gerät öffnest.</li>
+        <li>Bewusst weggelassen: „24 Stunden“ (bei uns meist 0–1 Klick) und YouTube automatisch (nicht nötig).</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Google-Zahlen kommen jetzt auch automatisch (alle 5 Seiten)</summary><div class="in">
       <p>Das Eintragen des Dienstkontos scheiterte auch um 14:15 Uhr noch an „E-Mail nicht gefunden“. Darum <b>Plan B</b> (ca. 14:15–14:30 Uhr): Du hast unterwegs die „Site Verification API“ eingeschaltet, den Rest hat Claude gemacht.</p>
       <ul class="s">
@@ -305,15 +315,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
-    <div class="tl"><span class="dot"></span><details><summary>19.12. – Bing-Zahlen laufen, Google fast fertig, Monitor 2.6 mit neuen Grafiken</summary><div class="in">
-      <p>Gemeinsam Schritt für Schritt eingerichtet (ca. 8:30–9:45 Uhr):</p>
-      <ul class="s">
-        <li><b>Bing ✓</b> – Schlüssel als Secret in dt-daten. Der erste Abruf stimmt genau mit deiner Bing-Seite überein (Hauptseite 2 Klicks / 17 Impressionen). Schweißnaht hat 25 Suchbegriffe, alle Sitemaps OK, keine Crawl-Probleme.</li>
-        <li><b>Monitor-Token ✓</b> – dein Token „dieterhandy“ (Classic, Recht repo) liest dt-daten schon; nichts zu ändern.</li>
-        <li><b>Google fast fertig</b> – Projekt „dt-daten“ in der Google Cloud, Search-Console-Schnittstelle an, Dienstkonto „gsc-abruf“, Schlüssel als Secret (Datei gelöscht). Google nimmt die Anmeldung an. Nur das Eintragen in die 5 Seiten scheitert noch mit „E-Mail nicht gefunden“ – ein bekanntes Google-Problem bei ganz neuen Dienstkonten (meist ein paar Stunden). Nochmal versuchen heute ab 14 Uhr.</li>
-        <li><b>Monitor 2.6</b> (Bereich „Suche“): Grafiken passen sich der Bildschirmbreite an (am Handy lesbar), neu: <b>7-Tage-Schnitt</b>, <b>Position bei Google</b> je Webseite (Seite 1 grün), <b>Webseiten im Vergleich</b>, <b>🎯 Chancen</b> (Suchbegriffe auf Platz 8–20), <b>Bing – Seiten im Index</b>; Positionen farbig, alle Suchbegriffe aufklappbar, bei kleinen Zahlen keine irreführenden Prozente mehr.</li>
-      </ul>
-    </div></details></div>
 
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Google- und Bing-Zahlen kommen jetzt automatisch</summary><div class="in">
       <p>Nach deinen zwei Vorlagen gemeinsam geplant und gebaut: Ein neues <b>privates Repo dt-daten</b> holt <b>jeden Morgen um 6 Uhr</b> die Zahlen aus der Google Search Console und den Bing Webmaster Tools – kostenlos, ohne Windsor.</p>
@@ -330,7 +331,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
          das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
          Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
          der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">7</span></summary><div class="in">
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">8</span></summary><div class="in">
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Bing-Zahlen laufen, Google fast fertig, Monitor 2.6 mit neuen Grafiken</summary><div class="in">
+      <p>Gemeinsam Schritt für Schritt eingerichtet (ca. 8:30–9:45 Uhr):</p>
+      <ul class="s">
+        <li><b>Bing ✓</b> – Schlüssel als Secret in dt-daten. Der erste Abruf stimmt genau mit deiner Bing-Seite überein (Hauptseite 2 Klicks / 17 Impressionen). Schweißnaht hat 25 Suchbegriffe, alle Sitemaps OK, keine Crawl-Probleme.</li>
+        <li><b>Monitor-Token ✓</b> – dein Token „dieterhandy“ (Classic, Recht repo) liest dt-daten schon; nichts zu ändern.</li>
+        <li><b>Google fast fertig</b> – Projekt „dt-daten“ in der Google Cloud, Search-Console-Schnittstelle an, Dienstkonto „gsc-abruf“, Schlüssel als Secret (Datei gelöscht). Google nimmt die Anmeldung an. Nur das Eintragen in die 5 Seiten scheitert noch mit „E-Mail nicht gefunden“ – ein bekanntes Google-Problem bei ganz neuen Dienstkonten (meist ein paar Stunden). Nochmal versuchen heute ab 14 Uhr.</li>
+        <li><b>Monitor 2.6</b> (Bereich „Suche“): Grafiken passen sich der Bildschirmbreite an (am Handy lesbar), neu: <b>7-Tage-Schnitt</b>, <b>Position bei Google</b> je Webseite (Seite 1 grün), <b>Webseiten im Vergleich</b>, <b>🎯 Chancen</b> (Suchbegriffe auf Platz 8–20), <b>Bing – Seiten im Index</b>; Positionen farbig, alle Suchbegriffe aufklappbar, bei kleinen Zahlen keine irreführenden Prozente mehr.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Projekt.md gekürzt</summary><div class="in">
       <p>Auf deinen Wunsch hat Claude Doppeltes aus <b>Projekt.md</b> entfernt – nichts ist verloren, alles steht an genau einer Stelle:</p>
       <ul class="s">
@@ -400,15 +410,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 
   <div class="card">
-    <h2>📈 Traffic-Monitor 2.6</h2>
+    <h2>📈 Traffic-Monitor 2.7</h2>
     <p><a href="../m-1cd737239a/">Monitor öffnen</a> <span class="pill warn">versteckt – nicht weitergeben</span></p>
     <details><summary>Was kann der Monitor?</summary><div class="in">
       <ul>
         <li><b>Übersicht:</b> Besuche aller 5 Repos mit Verlauf</li>
         <li><b>Suche:</b> Google- und Bing-Zahlen kommen <b>jeden Morgen von selbst</b> aus dem privaten Repo dt-daten (seit 2.5) – mit dem <b>Indexstatus jeder Seite</b>, Bing-Crawl-Problemen und dem Verlauf „Seiten im Bing-Index“. <b>Neu in 2.6:</b> 7-Tage-Schnitt, Position bei Google je Webseite (Seite 1 grün hinterlegt), Webseiten im Vergleich, 🎯 Chancen (Suchbegriffe auf Platz 8–20), farbige Positionen; alle Grafiken am Handy gut lesbar. Dein Token (Classic, Recht repo) liest dt-daten schon. Exporte als CSV oder ZIP laden geht weiter als Ersatzweg.</li>
-        <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten</li>
+        <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten – <b>seit 2.7</b> sichert der tägliche Abruf in dt-daten die Historie, damit Handy und Tablet dasselbe zeigen (Lese-Token als Secret nötig)</li>
         <li><b>YouTube</b> (neu in 2.4): Aufrufe pro Tag, alle Videos und Shorts, Herkunft der Zuschauer, Entwicklung – die Zahlen legt Claude bei jeder Auswertung ab, du musst nichts hineinladen</li>
-        <li><b>Lighthouse:</b> ZIP laden, dann siehst du den Verlauf je Seite</li>
+        <li><b>Lighthouse:</b> Verlauf je Seite – <b>seit 2.7</b> automatisch aus dt-daten; die ZIP von Hand nur noch als Ersatzweg</li>
+        <li><b>Neu in 2.7:</b> Knopf „7 T“ bei Suche und GitHub; die Karte „📡 Aktuell aus dem Monitor“ hier unter Zahlen füllt sich von selbst</li>
         <li><b>Mehr:</b> Token, Sicherung, Speicherbelegung, „Daten zurücksetzen“ und Erklärungen zum Aufklappen</li>
       </ul>
     </div></details>
@@ -428,6 +439,15 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 <!-- ============ ZAHLEN ============ -->
 <section class="tab" id="t-zahlen">
+  <!-- Füllt sich selbst aus der Kurzfassung des Monitors (Gerätespeicher „dtMonKurz“, seit Monitor 2.7;
+       gleiche Adresse dt-profidreieck.de → gleicher Speicher). Von den Chats NICHT pflegen; ohne Monitor bleibt die Karte unsichtbar. -->
+  <div class="card" id="monKurz" hidden>
+    <h2>📡 Aktuell aus dem Monitor</h2>
+    <p class="s muted" id="monKurzStand"></p>
+    <div class="grid" id="monKurzGrid"></div>
+    <p class="s"><a href="../m-1cd737239a/">Monitor öffnen</a> <span class="muted">· aktualisiert sich jedes Mal, wenn du den Monitor auf diesem Gerät öffnest</span></p>
+  </div>
+
   <div class="card">
     <h2>📊 Entwicklung auf einen Blick</h2>
     <p class="s muted">Google, jeweils die letzten 28 Tage. Alle Einzelheiten darunter zum Aufklappen, neueste zuerst.</p>
@@ -1242,6 +1262,7 @@ document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
+  ["ghtok","★ Heute gegen 23 Uhr: Lese-Token für GitHub-Zahlen und Lighthouse (mit Claude)","Im SEO-Chat Schritt für Schritt: bei GitHub einen Fine-grained-Token „dt-daten-lesen“ nur zum Lesen anlegen (die 5 Webseiten-Repos, „Administration“ und „Actions“ read-only) und als Secret GH_TRAFFIC_TOKEN in dt-daten eintragen. Danach im Monitor unter „Mehr“ auf „Sichern“ tippen und die Datei nach dt-austausch/eingang hochladen – Claude übernimmt die ältere GitHub-Historie. Den Token nie in den Chat."],
   ["li","LinkedIn: Reaktionen abwarten, um den 4.1. L03–L05","✓ L01 (15.12.) und L02 (17.12.) erschienen, Links eingetragen. Kommentare auf LinkedIn: Text an Claude im Chat „Linkedin“ schicken, Claude entwirft die Antwort. Um den 4.1. die Texte für L03 Schraube, L04 Knotenblech und L05 Dreieck prüfen."]
 ];
 let done={}; try{done=JSON.parse(localStorage.getItem("dtProjektTodos")||"{}");}catch(e){}
@@ -1301,6 +1322,26 @@ function filter(q){
   });
 }
 let tmr; suche.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>filter(suche.value),180);});
+/* Karte „Aktuell aus dem Monitor“: liest nur die Kurzfassung, die der Monitor (ab 2.7) auf diesem Gerät ablegt. */
+(function(){
+  let k=null; try{ k=JSON.parse(localStorage.getItem("dtMonKurz")||"null"); }catch(e){}
+  if(!k||k.v!==1) return;
+  const f=n=>(n==null||isNaN(n))?"–":Math.round(+n).toLocaleString("de-DE");
+  const tag=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8,10)+"."+d.slice(5,7)+".":"–";
+  const kachel=(t,v,u)=>{ const d=document.createElement("div"); d.className="kpi"; const a=document.createElement("small"); a.textContent=t;
+    const b=document.createElement("b"); b.textContent=v; const c=document.createElement("small"); c.textContent=u; d.append(a,b,c); return d; };
+  const g=document.getElementById("monKurzGrid"), list=[];
+  if(k.google) list.push(kachel("Google-Klicks (28 T)",f(k.google.c),f(k.google.i)+" Impressionen · bis "+tag(k.google.bis)));
+  if(k.bing) list.push(kachel("Bing-Klicks (28 T)",f(k.bing.c),f(k.bing.i)+" Impressionen · bis "+tag(k.bing.bis)));
+  if(k.github14!=null) list.push(kachel("GitHub-Code-Aufrufe (14 T)",f(k.github14),"keine Webseiten-Besucher"));
+  if(k.lh) list.push(kachel("Lighthouse Ø Leistung",f(k.lh.perf),"Messung vom "+tag(k.lh.at)));
+  if(k.yt) list.push(kachel("YouTube-Aufrufe",f(k.yt.aufrufe),f(k.yt.abos)+" Abos · Stand "+tag(k.yt.stand)));
+  if(!list.length) return;
+  g.append(...list);
+  const at=new Date(+k.at), alt=Date.now()-at>3*864e5;
+  document.getElementById("monKurzStand").textContent="Stand im Monitor: "+at.toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr"+(alt?" – älter als 3 Tage, Monitor einmal öffnen":"");
+  document.getElementById("monKurz").hidden=false;
+})();
 </script>
 </body>
 </html>
