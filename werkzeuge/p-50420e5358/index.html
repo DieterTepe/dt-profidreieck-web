@@ -294,10 +294,10 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
-    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet (fast fertig)</summary><div class="in">
+    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
       <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
       <ul class="s">
-        <li><b>GitHub-Historie und Lighthouse kommen jetzt auch in den täglichen Abruf</b> (privates Repo dt-daten). Die Code-Aufrufe reichen damit weiter zurück als GitHubs 14 Tage, die Lighthouse-ZIP brauchst du nicht mehr von Hand. <b>Es fehlt nur dein Lese-Token</b> (Aufgabe auf der Startseite).</li>
+        <li><b>GitHub-Historie und Lighthouse kommen jetzt auch in den täglichen Abruf</b> (privates Repo dt-daten). Die Code-Aufrufe reichen damit weiter zurück als GitHubs 14 Tage, die Lighthouse-ZIP brauchst du nicht mehr von Hand. <b>Läuft seit 17:30 Uhr:</b> du hast den Lese-Token „dt-daten-lesen“ angelegt und als Secret eingetragen; deine GitHub-Zahlen seit 31.08. und 4 ältere Lighthouse-Messungen hat Claude aus deiner Monitor-Sicherung übernommen.</li>
         <li><b>Monitor 2.7:</b> neuer Knopf <b>„7 T“</b> bei Suche und GitHub; der Trend „1. Hälfte → 2. Hälfte“ rechnet jetzt bis zum letzten Datentag (Google hängt ~2 Tage hinterher).</li>
         <li><b>Hier unter Zahlen:</b> neue Karte „📡 Aktuell aus dem Monitor“ – füllt sich von selbst, sobald du den Monitor auf dem Gerät öffnest.</li>
         <li>Bewusst weggelassen: „24 Stunden“ (bei uns meist 0–1 Klick) und YouTube automatisch (nicht nötig).</li>
@@ -416,7 +416,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <ul>
         <li><b>Übersicht:</b> Besuche aller 5 Repos mit Verlauf</li>
         <li><b>Suche:</b> Google- und Bing-Zahlen kommen <b>jeden Morgen von selbst</b> aus dem privaten Repo dt-daten (seit 2.5) – mit dem <b>Indexstatus jeder Seite</b>, Bing-Crawl-Problemen und dem Verlauf „Seiten im Bing-Index“. <b>Neu in 2.6:</b> 7-Tage-Schnitt, Position bei Google je Webseite (Seite 1 grün hinterlegt), Webseiten im Vergleich, 🎯 Chancen (Suchbegriffe auf Platz 8–20), farbige Positionen; alle Grafiken am Handy gut lesbar. Dein Token (Classic, Recht repo) liest dt-daten schon. Exporte als CSV oder ZIP laden geht weiter als Ersatzweg.</li>
-        <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten – <b>seit 2.7</b> sichert der tägliche Abruf in dt-daten die Historie, damit Handy und Tablet dasselbe zeigen (Lese-Token als Secret nötig)</li>
+        <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten – <b>seit 2.7</b> sichert der tägliche Abruf in dt-daten die Historie (seit 31.08.), damit Handy und Tablet dasselbe zeigen</li>
         <li><b>YouTube</b> (neu in 2.4): Aufrufe pro Tag, alle Videos und Shorts, Herkunft der Zuschauer, Entwicklung – die Zahlen legt Claude bei jeder Auswertung ab, du musst nichts hineinladen</li>
         <li><b>Lighthouse:</b> Verlauf je Seite – <b>seit 2.7</b> automatisch aus dt-daten; die ZIP von Hand nur noch als Ersatzweg</li>
         <li><b>Neu in 2.7:</b> Knopf „7 T“ bei Suche und GitHub; die Karte „📡 Aktuell aus dem Monitor“ hier unter Zahlen füllt sich von selbst</li>
@@ -1262,7 +1262,6 @@ document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
-  ["ghtok","★ Heute gegen 23 Uhr: Lese-Token für GitHub-Zahlen und Lighthouse (mit Claude)","Im SEO-Chat Schritt für Schritt: bei GitHub einen Fine-grained-Token „dt-daten-lesen“ nur zum Lesen anlegen (die 5 Webseiten-Repos, „Administration“ und „Actions“ read-only) und als Secret GH_TRAFFIC_TOKEN in dt-daten eintragen. Danach im Monitor unter „Mehr“ auf „Sichern“ tippen und die Datei nach dt-austausch/eingang hochladen – Claude übernimmt die ältere GitHub-Historie. Den Token nie in den Chat."],
   ["li","LinkedIn: Reaktionen abwarten, um den 4.1. L03–L05","✓ L01 (15.12.) und L02 (17.12.) erschienen, Links eingetragen. Kommentare auf LinkedIn: Text an Claude im Chat „Linkedin“ schicken, Claude entwirft die Antwort. Um den 4.1. die Texte für L03 Schraube, L04 Knotenblech und L05 Dreieck prüfen."]
 ];
 let done={}; try{done=JSON.parse(localStorage.getItem("dtProjektTodos")||"{}");}catch(e){}
