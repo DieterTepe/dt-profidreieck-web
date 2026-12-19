@@ -292,6 +292,17 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Projekt.md gekürzt</summary><div class="in">
+      <p>Auf deinen Wunsch hat Claude Doppeltes aus <b>Projekt.md</b> entfernt – nichts ist verloren, alles steht an genau einer Stelle:</p>
+      <ul class="s">
+        <li>Die lange Stand-Zeile und die Liste früherer Dashboard-Änderungen stehen in <b>Erledigt.md</b>.</li>
+        <li>YouTube-Einzelregeln (Titel, Tags, Keywords, Kacheln) stehen in <code>_youtube/README.md</code>.</li>
+        <li>Die Prüfliste für die nächste Auswertung steht nur noch einmal (Abschnitt 4).</li>
+        <li>Neue Regel: Stand-Zeile und „Zuletzt aktualisiert“ nennen nur die letzte Änderung – damit Projekt.md nicht wieder wächst.</li>
+      </ul>
+      <p class="s">Am Inhalt dieses Dashboards ändert sich nichts.</p>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>17.12. – Windsor.ai: nur noch Pinterest, ab 19.12. gratis</summary><div class="in">
       <p>Der Windsor-Testzugang endet am 19.12. Danach gilt der <b>Gratis-Tarif (0 €, 1 Verbindung)</b>. Du hast bei Windsor deshalb Google Search Console, Bing, YouTube und das ungenutzte Facebook-Werbekonto entfernt – verbunden ist nur noch <b>Pinterest</b>. Nichts zu kaufen, nichts mehr zu tun.</p>
       <ul class="s"><li><b>Google und Bing:</b> deine Exporte bei jeder Auswertung, wie bisher.</li>
@@ -306,6 +317,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Start frühestens Anfang 2027. Alles übersichtlich unter Werkzeuge → Pläne für später → 🎬 Große Videos.</p>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
+         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">4</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>17.12. – Zweiter LinkedIn-Beitrag online, Kacheln Y01 und Y04 nachgesichert</summary><div class="in">
       <p><b>L02 „H7/g6 oder H7/s6 – Spiel oder Pressverband?“</b> ist um 8:01 Uhr (deutsche Zeit) erschienen – mit Pin-Bild und dem Link zum Passungs-Video im ersten Kommentar. <a href="https://www.linkedin.com/feed/update/urn:li:share:7539223128162369537" target="_blank" rel="noopener">Beitrag auf LinkedIn öffnen</a></p>
       <p class="s">Deine am 16.12. noch einmal angepassten Vorschaubilder für <b>Y01 Dreieck</b> und <b>Y04 Passung</b> liegen jetzt in <code>_youtube/kacheln/</code>. Die ursprünglichen Kacheln in <code>urspruenglich/</code> bleiben unverändert. Damit sind die Kacheln vorerst fertig.</p>
@@ -314,11 +330,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 
 
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
-         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">3</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>16.12. – Alle 5 Shorts online, erste Kommentare überall</summary><div class="in">
       <ul class="s"><li><b>S05 „3-4-5-Trick“</b> ist online – damit laufen alle 5 Videos und 5 Shorts.</li>
       <li>Unter <b>allen 10</b> steht jetzt dein angepinnter erster Kommentar mit Frage und Abo-Bitte, in Deutsch, Englisch und Portugiesisch (von Claude geprüft). Die Text-Datei in der Ablage ist gelöscht.</li>
@@ -1080,7 +1091,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 <script>
 "use strict";
-const STAND = "17.12.2026";
+const STAND = "19.12.2026";
 document.getElementById("stand").textContent = "Stand " + STAND;
 
 /* ---------- Wörterbuch ---------- */
