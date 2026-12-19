@@ -789,7 +789,9 @@ function renderDaten(){
   if (!$('datenStand')) return;
   const ok = d => d && !daten?.err;
   const zr = m => { const b = Object.values(m.seiten || {}).map(e => e.zeitraum?.bis).filter(Boolean).sort().pop(); return b ? ' · Zahlen bis ' + dm(b) : ''; };
-  const zeile = (name, m) => m ? `<div>✅ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)}${zr(m)}${m.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : ''}</div>`
+  // Abruf lief, aber noch keine Webseite freigegeben (z. B. Google-Dienstkonto noch nicht in der Search Console) → nicht als ✅ zeigen
+  const zeile = (name, m) => m && !Object.keys(m.seiten || {}).length ? `<div>⏳ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)} – aber noch <b>keine Webseite freigegeben</b>${name === 'Google' ? ' (Search Console → Einstellungen → Nutzer und Berechtigungen)' : ''}. Bis dahin zeigen die Grafiken deine Exporte.</div>`
+    : m ? `<div>✅ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)}${zr(m)}${m.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : ''}</div>`
     : `<div class="muted">⏳ <b>${name}</b>: noch keine Zahlen (Zugang in dt-daten fehlt noch)</div>`;
   if (!daten) { $('datenStand').innerHTML = '<span class="muted">Noch nicht geladen.' + (token() ? ' Oben auf „Jetzt laden“ tippen.' : ' Zuerst unter „Mehr“ den Token eintragen.') + '</span>'; }
   else { const f = [...(daten.google?.fehler || []), ...(daten.bing?.fehler || [])];
