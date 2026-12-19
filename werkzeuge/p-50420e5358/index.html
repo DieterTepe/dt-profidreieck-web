@@ -294,6 +294,17 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Google-Zahlen kommen jetzt auch automatisch (alle 5 Seiten)</summary><div class="in">
+      <p>Das Eintragen des Dienstkontos scheiterte auch um 14:15 Uhr noch an „E-Mail nicht gefunden“. Darum <b>Plan B</b> (ca. 14:15–14:30 Uhr): Du hast unterwegs die „Site Verification API“ eingeschaltet, den Rest hat Claude gemacht.</p>
+      <ul class="s">
+        <li>In jeder der 5 Webseiten liegt eine kleine neue Datei <code>google419bde95f2f5c003.html</code>. Damit hat sich das Dienstkonto selbst als <b>Inhaber</b> bestätigt. <b>Diese Datei nie löschen</b> – genauso wie deine eigene <code>google46cfd5bd28a2b73c.html</code>.</li>
+        <li>Du bleibst Inhaber wie bisher. In der Search Console steht „gsc-abruf“ jetzt als zweiter Inhaber. Google schickt dir dazu vielleicht E-Mails „neuer Inhaber“ – die kommen von uns, nichts tun.</li>
+        <li>Der Abruf liest trotzdem nur (Leserecht im Abruf-Skript). Erster Google-Abruf: alle 5 Seiten, Tageswerte seit August/September, Suchbegriffe, Indexstatus.</li>
+        <li><b>Schraube-Videoseite (Y03) ist indexiert</b> (Google war am 18.12. dort) – alle Seiten aus den Sitemaps sind bei Google.</li>
+        <li>Exporte von Hand sind nicht mehr nötig. Der Monitor zeigt die Google-Zahlen von selbst (Bereich „Suche“).</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Bing-Zahlen laufen, Google fast fertig, Monitor 2.6 mit neuen Grafiken</summary><div class="in">
       <p>Gemeinsam Schritt für Schritt eingerichtet (ca. 8:30–9:45 Uhr):</p>
       <ul class="s">
@@ -315,6 +326,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s"><b>Dein Teil (Aufgaben auf der Startseite):</b> Bing-Schlüssel und Google-Zugang als Secrets in dt-daten eintragen, Monitor-Token ergänzen – Schritt für Schritt in der README von dt-daten.</p>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
+         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">7</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Projekt.md gekürzt</summary><div class="in">
       <p>Auf deinen Wunsch hat Claude Doppeltes aus <b>Projekt.md</b> entfernt – nichts ist verloren, alles steht an genau einer Stelle:</p>
       <ul class="s">
@@ -325,12 +341,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
       <p class="s">Am Inhalt dieses Dashboards ändert sich nichts.</p>
     </div></details></div>
-
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
-         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">6</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>17.12. – Windsor.ai: nur noch Pinterest, ab 19.12. gratis</summary><div class="in">
       <p>Der Windsor-Testzugang endet am 19.12. Danach gilt der <b>Gratis-Tarif (0 €, 1 Verbindung)</b>. Du hast bei Windsor deshalb Google Search Console, Bing, YouTube und das ungenutzte Facebook-Werbekonto entfernt – verbunden ist nur noch <b>Pinterest</b>. Nichts zu kaufen, nichts mehr zu tun.</p>
       <ul class="s"><li><b>Google und Bing:</b> deine Exporte bei jeder Auswertung, wie bisher.</li>
@@ -692,7 +702,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <thead><tr><th>Dienst</th><th>Über</th><th>Was Claude kann</th></tr></thead>
       <tbody>
         <tr><td>GitHub (5 Repos)</td><td>direkt</td><td>lesen, ändern, Pull Requests, mergen, Actions starten</td></tr>
-        <tr><td>Google Search Console</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Eine GitHub-Automatik holt jeden Morgen Klicks, Impressionen, Position, Suchbegriffe, Seiten, Länder, Sitemaps und den Indexstatus jeder Seite – über ein Google-Dienstkonto mit Berechtigung „Eingeschränkt“. Claude und der Monitor lesen die Datei. <b>Stand 19.12.:</b> Dienstkonto und Secret fertig, das Eintragen in die 5 Seiten folgt (Google kennt neue Dienstkonten erst nach ein paar Stunden) – bis dahin deine Exporte. Indexierung beantragst du weiter selbst.</td></tr>
+        <tr><td>Google Search Console</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Eine GitHub-Automatik holt jeden Morgen Klicks, Impressionen, Position, Suchbegriffe, Seiten, Länder, Sitemaps und den Indexstatus jeder Seite – über das Google-Dienstkonto „gsc-abruf“. Claude und der Monitor lesen die Datei. <b>Läuft seit 19.12.</b> für alle 5 Seiten (das Dienstkonto ist bestätigter Inhaber über die Datei <code>google419bde95f2f5c003.html</code> – nie löschen; der Abruf liest trotzdem nur). Indexierung beantragst du weiter selbst.</td></tr>
         <tr><td>Bing Webmaster Tools</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Dieselbe Automatik holt jeden Morgen Klicks, Impressionen, Suchbegriffe, Seiten, Crawl-Probleme und Sitemaps – mit deinem Bing-API-Schlüssel (als Secret in dt-daten). <b>Läuft seit 19.12.</b> (erster Abruf stimmt mit der Bing-Seite überein). Neue Seiten meldet weiter IndexNow.</td></tr>
         <tr><td>Windsor.ai for Social Media</td><td>Konnektor</td><td>Beiträge auf LinkedIn-/Facebook-Seite – keine Seite verbunden (gleiches Windsor-Konto, Gratis-Tarif: nur 1 Verbindung, die ist Pinterest)</td></tr>
         <tr><td>Ubersuggest (Gratis)</td><td>Konnektor</td><td>Suchvolumen DE/EN/PT, Google-Vorschläge, Platzierung verfolgen</td></tr>
@@ -839,7 +849,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <details><summary>Google Search Console</summary><div class="in">
       <p>Googles kostenloses Werkzeug für Webseitenbetreiber: zeigt, wie oft deine Seiten bei Google erscheinen und angeklickt werden, und nimmt Sitemaps und Indexierungsanträge an.</p>
       <p><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Öffnen</a>. Wichtig: Oben links die richtige Property wählen. Sitemaps findest du links unter „Sitemaps“.</p>
-      <p><b>Automatischer Abruf (seit 19.12.):</b> Ein Google-Dienstkonto („gsc-abruf“, Berechtigung „Eingeschränkt“ = nur lesen) holt jeden Morgen die Zahlen und den Indexstatus ins private Repo dt-daten. Einrichten einmalig in der Google Cloud – Schritt für Schritt in der README von <a href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener">dt-daten</a>. Google-Cloud-Projekt „dt-daten“ und Dienstkonto sind seit 19.12. angelegt. <b>Tipp:</b> Meldet die Search Console beim Hinzufügen „E-Mail nicht gefunden“, ist das Dienstkonto für Google noch zu neu – ein paar Stunden später nochmal versuchen.</p>
+      <p><b>Automatischer Abruf (seit 19.12.):</b> Ein Google-Dienstkonto („gsc-abruf“) holt jeden Morgen die Zahlen und den Indexstatus ins private Repo <a href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener">dt-daten</a>. Weil das Eintragen als Nutzer („E-Mail nicht gefunden“) nicht klappte, hat es sich selbst als <b>Inhaber</b> bestätigt – über die Datei <code>google419bde95f2f5c003.html</code> in allen 5 Webseiten. <b>Nie löschen</b>, ebenso wenig deine eigene <code>google46cfd5bd28a2b73c.html</code> und den Meta-Tag. In der Nutzerliste steht „gsc-abruf“ deshalb als Inhaber; bitte nicht entfernen. Der Abruf liest trotzdem nur.</p>
     </div></details>
     <details><summary>Bing Webmaster Tools</summary><div class="in">
       <p>Dasselbe für Bing, und damit auch für DuckDuckGo und viele KI-Suchen, die Bing nutzen.</p>
@@ -1232,8 +1242,6 @@ document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
-  ["ddgoogle2","★ Heute Abend: Dienstkonto in den 5 Search-Console-Seiten eintragen (sonst Plan B)","Plan A: Search Console → Einstellungen → Nutzer und Berechtigungen → „Nutzer hinzufügen“: gsc-abruf@dt-daten.iam.gserviceaccount.com, Berechtigung „Eingeschränkt“ – für dt-profidreieck.de, test-dreieck, Schraube, Passung, Schweißnaht; danach in der Nutzerliste nachsehen. Kommt wieder „E-Mail nicht gefunden“: Plan B – in Google Cloud die „Site Verification API“ einschalten (Link steht im SEO-Chat, einmal „Aktivieren“), den Rest macht Claude. Plan A zuerst, weil das Dienstkonto dann nur lesen darf. Danach „fertig“ an Claude – Claude startet den Abruf."],
-  ["gscy03","Warten: Schraube-Videoseite bei Google","Indexierung am 15./16.12. beantragt (Live-Test ohne Fehler). Google braucht dafür oft 1–2 Wochen. Claude schaut bei der Auswertung um den 21.12. nach; erst wenn sie dann noch fehlt, nochmal beantragen."],
   ["li","LinkedIn: Reaktionen abwarten, um den 4.1. L03–L05","✓ L01 (15.12.) und L02 (17.12.) erschienen, Links eingetragen. Kommentare auf LinkedIn: Text an Claude im Chat „Linkedin“ schicken, Claude entwirft die Antwort. Um den 4.1. die Texte für L03 Schraube, L04 Knotenblech und L05 Dreieck prüfen."]
 ];
 let done={}; try{done=JSON.parse(localStorage.getItem("dtProjektTodos")||"{}");}catch(e){}
