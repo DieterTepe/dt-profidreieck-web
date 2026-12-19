@@ -14,6 +14,8 @@
   DT-ProfiTools Projekt-Dashboard – nur fuer Dieter. Nicht verlinken.
   Quellen (Claude-Projekt "Ueberarbeiten", Stand siehe STAND unten; jede Angabe steht nur an einer Stelle):
     Start, Seiten, Verlauf  -> Projekt.md (Verlauf ausfuehrlich: Erledigt.md)
+    Entscheidungen (Karte)  -> Entscheidungen.md (seit 19.12., Kurzliste in Projekt.md Abschnitt 5)
+    Konnektoren-Tabelle     -> Zugaenge.md (seit 19.12., Kurzfassung in Projekt.md Abschnitt 3)
     Zahlen, Begriffs-Tabelle -> Auswertung-SEO.md
     Werkzeuge, Woerterbuch   -> Anleitung.md
     Pins (Liste PINS)        -> _pinterest/pins.json, Pflege: _pinterest/README.md (Repo)
@@ -202,7 +204,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>🔗 Schnellzugriff</h2>
     <ul>
       <li><a href="https://dt-profidreieck.de/" target="_blank" rel="noopener">Hauptseite dt-profidreieck.de</a></li>
-      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.7</a> <span class="muted s">(deine Besucherzahlen)</span></li>
+      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.7.1</a> <span class="muted s">(deine Besucherzahlen)</span></li>
       <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
       <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
       <li><a href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener">Deine Repos auf GitHub</a></li>
@@ -294,6 +296,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Projekt.md ein Drittel schlanker, Monitor zeigt das Laden</summary><div class="in">
+      <p>Auf deinen Wunsch („damit alles super von den Tokens läuft“):</p>
+      <ul class="s">
+        <li><b>Projekt.md</b>, die jeder Chat vor jeder Arbeit liest, ist von rund 64.000 auf 43.500 Zeichen geschrumpft (−32 %). Die ausführlichen Zugänge stehen jetzt in <b>Zugaenge.md</b>, alle Entscheidungen mit Begründung in <b>Entscheidungen.md</b>. Beides wird nur gelesen, wenn eine Aufgabe es braucht. In Projekt.md bleiben eine Kurzfassung und die Kurzliste. Wörtlich verschoben, nichts weggelassen (Zeile für Zeile geprüft).</li>
+        <li><b>Monitor 2.7.1:</b> oben steht „⏳ Lade Zahlen aus dt-daten …“, solange er beim Öffnen lädt. Schließen in dem Moment schadet nicht – gespeichert wird erst, wenn alles da ist.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
       <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
       <ul class="s">
@@ -304,16 +314,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
-    <div class="tl"><span class="dot"></span><details><summary>19.12. – Google-Zahlen kommen jetzt auch automatisch (alle 5 Seiten)</summary><div class="in">
-      <p>Das Eintragen des Dienstkontos scheiterte auch um 14:15 Uhr noch an „E-Mail nicht gefunden“. Darum <b>Plan B</b> (ca. 14:15–14:30 Uhr): Du hast unterwegs die „Site Verification API“ eingeschaltet, den Rest hat Claude gemacht.</p>
-      <ul class="s">
-        <li>In jeder der 5 Webseiten liegt eine kleine neue Datei <code>google419bde95f2f5c003.html</code>. Damit hat sich das Dienstkonto selbst als <b>Inhaber</b> bestätigt. <b>Diese Datei nie löschen</b> – genauso wie deine eigene <code>google46cfd5bd28a2b73c.html</code>.</li>
-        <li>Du bleibst Inhaber wie bisher. In der Search Console steht „gsc-abruf“ jetzt als zweiter Inhaber. Google schickt dir dazu vielleicht E-Mails „neuer Inhaber“ – die kommen von uns, nichts tun.</li>
-        <li>Der Abruf liest trotzdem nur (Leserecht im Abruf-Skript). Erster Google-Abruf: alle 5 Seiten, Tageswerte seit August/September, Suchbegriffe, Indexstatus.</li>
-        <li><b>Schraube-Videoseite (Y03) ist indexiert</b> (Google war am 18.12. dort) – alle Seiten aus den Sitemaps sind bei Google.</li>
-        <li>Exporte von Hand sind nicht mehr nötig. Der Monitor zeigt die Google-Zahlen von selbst (Bereich „Suche“).</li>
-      </ul>
-    </div></details></div>
 
 
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Google- und Bing-Zahlen kommen jetzt automatisch</summary><div class="in">
@@ -331,7 +331,17 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
          das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
          Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
          der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">8</span></summary><div class="in">
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">9</span></summary><div class="in">
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Google-Zahlen kommen jetzt auch automatisch (alle 5 Seiten)</summary><div class="in">
+      <p>Das Eintragen des Dienstkontos scheiterte auch um 14:15 Uhr noch an „E-Mail nicht gefunden“. Darum <b>Plan B</b> (ca. 14:15–14:30 Uhr): Du hast unterwegs die „Site Verification API“ eingeschaltet, den Rest hat Claude gemacht.</p>
+      <ul class="s">
+        <li>In jeder der 5 Webseiten liegt eine kleine neue Datei <code>google419bde95f2f5c003.html</code>. Damit hat sich das Dienstkonto selbst als <b>Inhaber</b> bestätigt. <b>Diese Datei nie löschen</b> – genauso wie deine eigene <code>google46cfd5bd28a2b73c.html</code>.</li>
+        <li>Du bleibst Inhaber wie bisher. In der Search Console steht „gsc-abruf“ jetzt als zweiter Inhaber. Google schickt dir dazu vielleicht E-Mails „neuer Inhaber“ – die kommen von uns, nichts tun.</li>
+        <li>Der Abruf liest trotzdem nur (Leserecht im Abruf-Skript). Erster Google-Abruf: alle 5 Seiten, Tageswerte seit August/September, Suchbegriffe, Indexstatus.</li>
+        <li><b>Schraube-Videoseite (Y03) ist indexiert</b> (Google war am 18.12. dort) – alle Seiten aus den Sitemaps sind bei Google.</li>
+        <li>Exporte von Hand sind nicht mehr nötig. Der Monitor zeigt die Google-Zahlen von selbst (Bereich „Suche“).</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Bing-Zahlen laufen, Google fast fertig, Monitor 2.6 mit neuen Grafiken</summary><div class="in">
       <p>Gemeinsam Schritt für Schritt eingerichtet (ca. 8:30–9:45 Uhr):</p>
       <ul class="s">
@@ -410,7 +420,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 
   <div class="card">
-    <h2>📈 Traffic-Monitor 2.7</h2>
+    <h2>📈 Traffic-Monitor 2.7.1</h2>
     <p><a href="../m-1cd737239a/">Monitor öffnen</a> <span class="pill warn">versteckt – nicht weitergeben</span></p>
     <details><summary>Was kann der Monitor?</summary><div class="in">
       <ul>
@@ -419,6 +429,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten – <b>seit 2.7</b> sichert der tägliche Abruf in dt-daten die Historie (seit 31.08.), damit Handy und Tablet dasselbe zeigen</li>
         <li><b>YouTube</b> (neu in 2.4): Aufrufe pro Tag, alle Videos und Shorts, Herkunft der Zuschauer, Entwicklung – die Zahlen legt Claude bei jeder Auswertung ab, du musst nichts hineinladen</li>
         <li><b>Lighthouse:</b> Verlauf je Seite – <b>seit 2.7</b> automatisch aus dt-daten; die ZIP von Hand nur noch als Ersatzweg</li>
+        <li><b>2.7.1:</b> oben erscheint „⏳ Lade Zahlen …“, solange der Monitor beim Öffnen die Zahlen holt – Schließen in dem Moment schadet nicht, gespeichert wird erst am Ende</li>
         <li><b>Neu in 2.7:</b> Knopf „7 T“ bei Suche und GitHub; die Karte „📡 Aktuell aus dem Monitor“ hier unter Zahlen füllt sich von selbst</li>
         <li><b>Mehr:</b> Token, Sicherung, Speicherbelegung, „Daten zurücksetzen“ und Erklärungen zum Aufklappen</li>
       </ul>
@@ -745,7 +756,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <div class="erkl"><b>Bewusst nicht dabei:</b> kein Meta-Pixel und kein Google Analytics (DSGVO, keine fremden Skripte). Der Konnektor „Gemini“ im Verzeichnis ist eine Krypto-Börse und nicht Googles KI, er wurde entfernt.</div>
   </div>
 
-  <!-- WINDSOR ab 19.12.2026 (Chat für allgemeine Fragen, 17.12.). Quelle: Projekt.md Abschnitt 3.
+  <!-- WINDSOR ab 19.12.2026 (Chat für allgemeine Fragen, 17.12.). Quelle: Zugaenge.md (bis 19.12. Projekt.md Abschnitt 3).
        Preise und Tarif-Angaben Stand 17.12.: Windsor-Seite (EUR) und windsor.ai/pricing. -->
   <div class="card">
     <h2>🔌 Windsor.ai ab 19.12. – nur noch Pinterest</h2>
@@ -828,7 +839,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
     <h3>Claude</h3>
     <details><summary>Claude-Projekt „Überarbeiten“</summary><div class="in">
-      <p>Ein Ordner in Claude mit fünf Dokumenten: <b>Projekt.md</b> (aktueller Stand, Regeln, Aufgaben, Entscheidungen – wird immer gelesen), <b>Auswertung-SEO.md</b> (alle Zahlen, Ausgangswerte, Suchbegriffe, Text-Entwürfe), <b>Erledigt.md</b> (Verlauf und erledigte Aufgaben – die 3 neuesten Einträge; Älteres seit 12.12. in den Archiven <b>Erledigt-alt-1.md</b> usw., die nicht mehr geändert werden) und <b>Anleitung.md</b> (seit 7.12.: alle Werkzeuge einfach erklärt und das Wörterbuch) und <b>PlanTube.md</b> (seit 9.12.: Plan für die YouTube-Kommentare, Start ab Februar 2027). Jeder neue Chat im Projekt kann alle lesen; welches wann gelesen wird, steht oben in Projekt.md. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
+      <p>Ein Ordner in Claude mit den Projekt-Dokumenten: <b>Projekt.md</b> (aktueller Stand, Regeln, Aufgaben, Kurzliste der Entscheidungen – wird immer gelesen; seit 19.12. schlanker), <b>Zugaenge.md</b> und <b>Entscheidungen.md</b> (seit 19.12.: Zugänge im Einzelnen bzw. alle Entscheidungen mit Begründung – nur bei Bedarf gelesen), <b>Auswertung-SEO.md</b> (alle Zahlen, Ausgangswerte, Suchbegriffe, Text-Entwürfe), <b>Erledigt.md</b> (Verlauf und erledigte Aufgaben – die 3 neuesten Einträge; Älteres seit 12.12. in den Archiven <b>Erledigt-alt-1.md</b> usw., die nicht mehr geändert werden) und <b>Anleitung.md</b> (seit 7.12.: alle Werkzeuge einfach erklärt und das Wörterbuch) und <b>PlanTube.md</b> (seit 9.12.: Plan für die YouTube-Kommentare, Start ab Februar 2027). Jeder neue Chat im Projekt kann alle lesen; welches wann gelesen wird, steht oben in Projekt.md. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
       <p><b>Verwalten:</b> claude.ai → links „Projekte“ → „Überarbeiten“</p>
     </div></details>
     <details><summary>Konnektoren in Claude</summary><div class="in">

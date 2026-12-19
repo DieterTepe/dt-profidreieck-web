@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.7</title>
+<title>DT-ProfiTools Monitor 2.7.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -72,7 +72,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.1</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -801,7 +801,8 @@ function datenMeta(d){
 }
 async function loadDaten(force){
   if (!token()) { if (force) { status('Bitte unter „Mehr“ zuerst den GitHub-Token eintragen.', 'bad'); showTab('t-set'); } return; }
-  if (force) status('Lade Zahlen aus dt-daten …', 'busy');
+  // Auch beim stillen Laden beim Öffnen sichtbar (seit 2.7.1) – gespeichert wird erst, wenn alle Dateien da sind; Abbrechen schadet nicht
+  status('⏳ Lade Zahlen aus dt-daten …', 'busy');
   try {
     try { await gh('/repos/' + OWNER + '/' + DATEN_REPO); }
     catch(e) { throw new Error(/nicht gefunden|Berechtigung/.test(e.message) ? 'Der Token darf dt-daten noch nicht lesen – unter „Mehr“ → „Sicheren Token anlegen“ steht, wie du ihn ergänzt.' : e.message); }
@@ -815,8 +816,8 @@ async function loadDaten(force){
     save(K_DATEN, daten); save(K_SEARCH, search); if (gj) { compact(); save(K_HIST, hist); } if (lj) save(K_LH, lh);
     log('dt-daten: ' + (g ? 'Google vom ' + dtAt(g.abgerufen) : 'Google noch leer') + ', ' + (b ? 'Bing vom ' + dtAt(b.abgerufen) : 'Bing noch leer') + ' – ' + n + ' Tageswerte übernommen' +
       (gj ? '; GitHub ' + nGh + ' Tageswerte' : '; GitHub noch nicht in dt-daten') + (lj ? ', Lighthouse ' + (lj.runs || []).length + ' Messungen (' + nLh + ' neu)' : '') + '.');
-    if (force) status(g || b ? '✅ Zahlen aus dt-daten geladen' : 'dt-daten ist erreichbar, enthält aber noch keine Zahlen (Secrets fehlen noch).', g || b ? 'ok' : 'bad');
-  } catch(e) { daten = Object.assign({}, daten || {}, {err: e.message, at: Date.now()}); save(K_DATEN, daten); log('dt-daten: ' + e.message); if (force) status('❌ ' + e.message, 'bad'); }
+    status(g || b ? '✅ Zahlen aus dt-daten geladen' : 'dt-daten ist erreichbar, enthält aber noch keine Zahlen (Secrets fehlen noch).', g || b ? 'ok' : 'bad');
+  } catch(e) { daten = Object.assign({}, daten || {}, {err: e.message, at: Date.now()}); save(K_DATEN, daten); log('dt-daten: ' + e.message); status('❌ dt-daten: ' + e.message, 'bad'); }
   renderAll();
 }
 $('btnDaten').onclick = () => loadDaten(true);
@@ -988,7 +989,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.7 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.7.1 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
