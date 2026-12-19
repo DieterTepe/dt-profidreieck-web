@@ -872,6 +872,7 @@ function renderStart(){
   if (!token()) todo.push('🔑 Unter „Mehr“ einen GitHub-Token eintragen, dann oben „Abrufen“.');
   const autoAt = Math.max(Date.parse(daten?.google?.abgerufen || '') || 0, Date.parse(daten?.bing?.abgerufen || '') || 0);
   if (daten?.err) todo.push('🤖 Automatischer Abruf (dt-daten): ' + esc(daten.err));
+  if (daten?.google && !Object.keys(daten.google.seiten || {}).length) todo.push('🔑 Google: Dienstkonto <b>gsc-abruf@dt-daten.iam.gserviceaccount.com</b> in der Search Console bei allen 5 Webseiten als Nutzer „Eingeschränkt“ eintragen (Einstellungen → Nutzer und Berechtigungen). Bis dahin kommen die Google-Zahlen nur aus Exporten.');
   if (autoAt) { if (Date.now() - autoAt > 3 * 864e5) todo.push('🤖 Der automatische Abruf (dt-daten) hat seit über 3 Tagen nichts Neues geliefert – bei GitHub unter dt-daten → Actions nachsehen oder Claude fragen.'); }
   else if (!lastImp) todo.push('🔍 Google/Bing: automatischen Abruf einrichten (Anleitung im Repo dt-daten) oder einen Export hineinladen (Reiter „Suche“).');
   else if (Date.now() - new Date(lastImp.at) > 14 * 864e5) todo.push('🔍 Letzter Suchmaschinen-Export ist älter als 2 Wochen – neuen hineinladen (oder den automatischen Abruf einrichten).');
