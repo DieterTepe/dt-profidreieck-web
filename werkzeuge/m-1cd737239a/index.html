@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.5</title>
+<title>DT-ProfiTools Monitor 2.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -64,13 +64,15 @@ svg.chart text{fill:var(--muted);font:11px system-ui}
 .bar{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 #chartTip{position:fixed;z-index:9;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.8rem;display:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .err{color:var(--bad)}.empty{color:var(--muted);font-style:italic;padding:8px 0}
+.mbar{height:3px;border-radius:99px;background:var(--line);margin-top:4px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--accent);opacity:.7}
+.cmp{margin:10px 0}.cmp .bar{height:12px}.cmp small{color:var(--muted)}
 a{color:var(--accent)}
 </style>
 </head>
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.5</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.6</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -100,10 +102,11 @@ a{color:var(--accent)}
 <section class="tab" id="t-search">
   <div class="card">
     <h2>🤖 Automatisch aus dt-daten <button class="info" data-tip="tipDaten">i</button></h2>
-    <div class="tip" id="tipDaten">Jeden Morgen gegen 6 Uhr holt eine Automatik bei GitHub (privates Repo <b>dt-daten</b>) die Zahlen aus der Google Search Console und den Bing Webmaster Tools. Der Monitor lädt sie beim Öffnen von selbst (höchstens alle 3 Stunden) und übernimmt sie in die Diagramme und Tabellen unten – Exporte von Hand sind nicht mehr nötig. Dafür braucht dein Token zusätzlich das Recht <i>Contents: Read-only</i> für dt-daten (siehe „Mehr“ → „Sicheren Token anlegen“). Der Import von Hand unten bleibt als Ersatzweg.</div>
+    <div class="tip" id="tipDaten">Jeden Morgen gegen 6 Uhr holt eine Automatik bei GitHub (privates Repo <b>dt-daten</b>) die Zahlen aus der Google Search Console und den Bing Webmaster Tools. Der Monitor lädt sie beim Öffnen von selbst (höchstens alle 3 Stunden) und übernimmt sie in die Diagramme und Tabellen unten – Exporte von Hand sind nicht mehr nötig. Ein Classic-Token mit dem Recht <code>repo</code> kann dt-daten schon lesen; ein Fine-grained-Token braucht zusätzlich <i>Contents: Read-only</i> für dt-daten (siehe „Mehr“ → „Sicheren Token anlegen“). Der Import von Hand unten bleibt als Ersatzweg.</div>
     <div id="datenStand" class="s"></div>
     <div class="row"><button class="btn" id="btnDaten">🔄 Jetzt laden</button></div>
     <details data-id="idxGoogle"><summary>Indexstatus bei Google – jede Seite</summary><div class="scroll" id="idxTable"></div></details>
+    <details data-id="bingCrawl" id="dBingCrawl"><summary>Bing – Seiten im Index (Verlauf)</summary><div id="chartBingIdx"></div></details>
     <details data-id="bingTech"><summary>Bing – Crawl-Probleme und Sitemaps</summary><div class="scroll" id="bingTech"></div></details>
   </div>
   <div class="card">
@@ -118,13 +121,35 @@ a{color:var(--accent)}
     <div id="chartSearch"></div>
   </div>
   <div class="card">
+    <h2>📈 Entwicklung geglättet <button class="info" data-tip="tipSmooth">i</button></h2>
+    <div class="tip" id="tipSmooth">Jeder Punkt ist der <b>Durchschnitt der letzten 7 Tage</b>. So sieht man den Trend, ohne dass einzelne Tage (Wochenende, Ausreißer) stören. Es gilt die Auswahl oben (Quelle, Webseite, Zeitraum).</div>
+    <div id="chartSmooth"></div>
+  </div>
+  <div class="card">
+    <h2>🏁 Position bei Google <button class="info" data-tip="tipPos">i</button></h2>
+    <div class="tip" id="tipPos">Durchschnittlicher Platz in der Google-Trefferliste je Webseite (7-Tage-Schnitt, gewichtet nach Impressionen). <b>Oben ist besser:</b> 1 = ganz oben, 1–10 = Seite 1 (grün hinterlegt). Bing liefert die Position nicht pro Tag – Bing-Positionen stehen bei den Suchbegriffen.</div>
+    <div id="chartPos"></div>
+  </div>
+  <div class="card">
+    <h2>🏆 Webseiten im Vergleich <button class="info" data-tip="tipCmp">i</button></h2>
+    <div class="tip" id="tipCmp">Alle 5 Webseiten nebeneinander für den Zeitraum oben (Quelle nach Auswahl oben). Der Balken zeigt die Impressionen, dahinter Klicks und Ø Position.</div>
+    <div id="cmpSites"></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Chancen – fast auf Seite 1 <button class="info" data-tip="tipChance">i</button></h2>
+    <div class="tip" id="tipChance">Suchbegriffe, bei denen eine deiner Seiten auf <b>Platz 8 bis 20</b> steht – also knapp vor oder hinter Seite 1. Hier bringen kleine Verbesserungen am meisten: den Begriff in Titel, Überschrift oder FAQ der passenden Seite aufnehmen. Sortiert nach Impressionen; Grundlage sind die Suchbegriffe der letzten 28 Tage.</div>
+    <div class="scroll" id="tblChancen"></div>
+  </div>
+  <div class="card">
     <h2>Nach Sprache &amp; Programm <button class="info" data-tip="tipLang">i</button></h2>
     <div class="tip" id="tipLang">Aus der Seiten-Liste des Exports erkannt: Adressen mit <code>/en/</code> = Englisch, <code>/pt/</code> = Portugiesisch, sonst Deutsch. So siehst du, ob die neuen Sprachseiten gefunden werden.</div>
     <div id="byLang"></div>
   </div>
   <div class="card">
-    <h2>Suchbegriffe</h2>
+    <h2>Suchbegriffe <button class="info" data-tip="tipQ">i</button></h2>
+    <div class="tip" id="tipQ">Die Suchbegriffe der letzten 28 Tage. Farbe der Position: <span class="pill ok">grün</span> = Seite 1 (Platz 1–10), <span class="pill warn">gelb</span> = Seite 2 (11–20), grau = weiter hinten. Der dünne Balken zeigt die Impressionen im Vergleich.</div>
     <div class="scroll" id="tblQueries"></div>
+    <div class="row"><button class="btn" id="btnQAll">Alle zeigen</button></div>
   </div>
   <div class="card">
     <h2>Seiten</h2>
@@ -340,19 +365,24 @@ function segInit(id, key, cb){
 
 /* ================= Diagramm (SVG, ohne fremde Bibliothek) ================= */
 function chart(el, labels, series, opt = {}){
-  if (!labels.length || !series.some(s => s.data.some(v => v))) { el.innerHTML = '<div class="empty">Noch keine Daten für dieses Diagramm.</div>'; return; }
-  const W = 640, H = opt.h || 220, L = 38, R = opt.right ? 38 : 10, T = 10, B = 26, iw = W - L - R, ih = H - T - B;
+  if (!labels.length || !series.some(s => s.data.some(v => v))) { el.innerHTML = `<div class="empty">${opt.empty || 'Noch keine Daten für dieses Diagramm.'}</div>`; return; }
+  // Breite = echte Breite auf dem Bildschirm → Schrift bleibt am Handy lesbar (seit 2.6)
+  const cw = el.clientWidth || 0, W = cw > 240 ? Math.round(cw) : 640, H = opt.h || Math.round(Math.max(190, Math.min(280, W * .45)));
+  const L = 38, R = opt.right ? 38 : 10, T = 10, B = 26, iw = W - L - R, ih = H - T - B;
   const n = labels.length, xs = i => L + (n === 1 ? iw/2 : i * iw / (n - 1));
   const left = series.filter(s => !s.right), right = series.filter(s => s.right);
   const nice = m => { if (m <= 0) return 4; const raw = m / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].find(f => f * p >= raw) * p; return Math.max(st, 1) * 4; };
   const minL = opt.min || 0, maxL = opt.max || nice(Math.max(...left.flatMap(s => s.data.map(v => v || 0)))), maxR = right.length ? nice(Math.max(...right.flatMap(s => s.data.map(v => v || 0)))) : 1;
+  const inv = !!opt.invert; // Position: 1 (oben) ist besser
   let g = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
-  for (let i = 0; i <= 4; i++) { const y = T + ih - i * ih / 4; g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${L-5}" y="${y+4}" text-anchor="end">${fmt1(minL + (maxL-minL)*i/4)}</text>`;
+  if (opt.band) { const b0 = Math.max(minL, opt.band.from), b1 = Math.min(maxL, opt.band.to); if (b1 > b0) { const yb = v => inv ? T + (v - minL) / (maxL - minL) * ih : T + ih - (v - minL) / (maxL - minL) * ih;
+    g += `<rect x="${L}" y="${Math.min(yb(b0), yb(b1))}" width="${iw}" height="${Math.abs(yb(b1) - yb(b0))}" fill="var(--ok)" opacity=".12"/>`; } }
+  for (let i = 0; i <= 4; i++) { const y = inv ? T + i * ih / 4 : T + ih - i * ih / 4; g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${L-5}" y="${y+4}" text-anchor="end">${fmt1(minL + (maxL-minL)*i/4)}</text>`;
     if (right.length) g += `<text x="${W-R+5}" y="${y+4}">${fmt1(maxR*i/4)}</text>`; }
-  const step = Math.max(1, Math.ceil(n / 7));
-  labels.forEach((l, i) => { if (i % step === 0 || i === n-1) g += `<text x="${xs(i)}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`; });
+  const step = Math.max(1, Math.ceil(n / Math.max(3, Math.floor(iw / 70))));
+  labels.forEach((l, i) => { if ((i % step === 0 && (n - 1 - i >= step * .6 || i === n - 1)) || i === n-1) g += `<text x="${xs(i)}" y="${H-8}" text-anchor="${i === n-1 && n > 1 ? 'end' : i === 0 && n > 1 ? 'start' : 'middle'}">${esc(l)}</text>`; });
   series.forEach(s => {
-    const max = s.right ? maxR : maxL, mn = s.right ? 0 : minL, y = v => T + ih - (Math.max(mn, v || 0) - mn) / (max - mn) * ih;
+    const max = s.right ? maxR : maxL, mn = s.right ? 0 : minL, y = v => inv && !s.right ? T + (Math.min(max, Math.max(mn, v || 0)) - mn) / (max - mn) * ih : T + ih - (Math.max(mn, v || 0) - mn) / (max - mn) * ih;
     if (s.bar && s.stack) { const bw = Math.max(2, iw / n * .6); s.data.forEach((v, i) => { let acc = 0; s.stack.forEach(p => { const pv = p.data[i] || 0; if (!pv) return; const y0 = y(acc), y1 = y(acc + pv); g += `<rect x="${xs(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0, y0 - y1)}" fill="${p.color}" opacity=".75"/>`; acc += pv; }); }); }
     else if (s.bar) { const bw = Math.max(2, iw / n * .6); s.data.forEach((v, i) => { if (v) g += `<rect x="${xs(i)-bw/2}" y="${y(v)}" width="${bw}" height="${T+ih-y(v)}" fill="${s.color}" opacity=".55" rx="2"/>`; }); }
     else { const pts = s.data.map((v, i) => v == null ? null : `${xs(i)},${y(v)}`).filter(Boolean);
@@ -360,17 +390,18 @@ function chart(el, labels, series, opt = {}){
       if (n <= 40) s.data.forEach((v, i) => { if (v != null) g += `<circle cx="${xs(i)}" cy="${y(v)}" r="2.6" fill="${s.color}"/>`; }); }
   });
   g += `<rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></svg>`;
-  g += '<div class="legend">' + series.map(s => s.stack ? `<span><b>${esc(s.name)}${s.right ? ' (rechte Achse)' : ''}:</b></span>` + s.stack.map(p => `<span><i style="background:${p.color};height:10px"></i>${esc(p.name)}</span>`).join('') : `<span><i style="background:${s.color}"></i>${esc(s.name)}${s.right ? ' (rechte Achse)' : ''}</span>`).join('') + '</div>';
+  g += '<div class="legend">' + (opt.band && opt.band.label ? `<span><i style="background:var(--ok);opacity:.3;height:10px"></i>${esc(opt.band.label)}</span>` : '') + series.map(s => s.stack ? `<span><b>${esc(s.name)}${s.right ? ' (rechte Achse)' : ''}:</b></span>` + s.stack.map(p => `<span><i style="background:${p.color};height:10px"></i>${esc(p.name)}</span>`).join('') : `<span><i style="${s.dash ? `background:none;height:0;border-top:2px dashed ${s.color};width:16px` : `background:${s.color}`}"></i>${esc(s.name)}${s.right ? ' (rechte Achse)' : ''}</span>`).join('') + '</div>';
   el.innerHTML = g;
   const svg = el.querySelector('svg'), tip = $('chartTip');
   const show = ev => { const r = svg.getBoundingClientRect(), p = ev.touches ? ev.touches[0] : ev;
     const x = (p.clientX - r.left) / r.width * W; const i = Math.max(0, Math.min(n-1, Math.round((x - L) / (iw / Math.max(1, n-1)))));
-    tip.innerHTML = `<b>${esc(labels[i])}</b><br>` + series.map(s => `<span style="color:${s.color}">●</span> ${esc(s.name)}: ${s.right && !s.stack ? fmt1(s.data[i]) : fmt(s.data[i])}` + (s.stack && s.data[i] ? s.stack.filter(p => p.data[i]).map(p => `<br>&nbsp;&nbsp;<span style="color:${p.color}">■</span> ${esc(p.name)}: ${fmt(p.data[i])} (${Math.round(p.data[i] / s.data[i] * 100)} %)`).join('') : '')).join('<br>');
+    tip.innerHTML = `<b>${esc(labels[i])}</b><br>` + series.map(s => `<span style="color:${s.color}">●</span> ${esc(s.name)}: ${(s.right && !s.stack) || s.dec ? fmt1(s.data[i]) : fmt(s.data[i])}` + (s.stack && s.data[i] ? s.stack.filter(p => p.data[i]).map(p => `<br>&nbsp;&nbsp;<span style="color:${p.color}">■</span> ${esc(p.name)}: ${fmt(p.data[i])} (${Math.round(p.data[i] / s.data[i] * 100)} %)`).join('') : '')).join('<br>');
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 190, p.clientX + 12) + 'px'; tip.style.top = (p.clientY - 70) + 'px'; };
   svg.addEventListener('mousemove', show); svg.addEventListener('touchstart', show, {passive:true}); svg.addEventListener('touchmove', show, {passive:true});
   svg.addEventListener('mouseleave', hideTip); svg.addEventListener('touchend', () => { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 1800); });
 }
-let tipTimer = null;
+let tipTimer = null, rzTimer = null, rzW = innerWidth;
+addEventListener('resize', () => { clearTimeout(rzTimer); rzTimer = setTimeout(() => { if (Math.abs(innerWidth - rzW) > 40) { rzW = innerWidth; renderAll(); } }, 300); });
 function hideTip(){ clearTimeout(tipTimer); const t = $('chartTip'); if (t) t.style.display = 'none'; }
 addEventListener('scroll', hideTip, {passive:true});
 document.addEventListener('touchstart', e => { if (!e.target.closest('svg.chart')) hideTip(); }, {passive:true});
@@ -577,12 +608,18 @@ function renderSearch(){
     siteSel.value = ui.site; $('fSrc').value = ui.src;
     siteSel.onchange = () => { ui.site = siteSel.value; save(K_UI, ui); renderAll(); }; $('fSrc').onchange = () => { ui.src = $('fSrc').value; save(K_UI, ui); renderAll(); }; }
   const keys = searchSelection(), from = addDays(today(), -ui.range), days = searchDaily(keys, from), ds = Object.keys(days).sort();
-  const half = addDays(today(), -Math.min(ui.range, 3650) / 2);
+  // Hälfte = Mitte zwischen erstem Datentag und heute (bei „Alles“ sonst sinnlos)
+  const start0 = ds.length ? (ds[0] > from ? ds[0] : from) : from, half = addDays(start0, Math.round((Date.parse(today()) - Date.parse(start0)) / 864e5 / 2));
   const tot = f => ds.reduce((a, d) => a + f(days[d]), 0), totP = (f, cond) => ds.filter(cond).reduce((a, d) => a + f(days[d]), 0);
   const clicks = tot(x => x.gc + x.bc), impr = tot(x => x.gi + x.bi), pw = tot(x => x.pw), pn = tot(x => x.pn);
-  const c1 = totP(x => x.gc + x.bc, d => d < half), c2 = totP(x => x.gc + x.bc, d => d >= half);
-  const trend = c1 ? Math.round((c2 - c1) / c1 * 100) : null;
-  $('kpiSearch').innerHTML = kpi('Klicks', fmt(clicks), 'echte Besucher aus der Suche', trend) + kpi('Impressionen', fmt(impr), 'in Suchergebnissen angezeigt') + kpi('CTR', impr ? fmt1(clicks / impr * 100) + ' %' : '–', 'Klicks ÷ Impressionen') + kpi('Ø Position', pn ? fmt1(pw / pn) : '–', 'kleiner ist besser');
+  // Bei kleinen Zahlen keine Prozente (2 → 1 wären „−50 %“), sondern beide Hälften nennen
+  const trendOf = f => { const a = totP(f, d => d < half), b = totP(f, d => d >= half); if (!a && !b) return null;
+    return a + b < 20 ? {txt: `1. Hälfte ${fmt(a)} → 2. Hälfte ${fmt(b)}`, up: b >= a} : a ? {txt: `${b >= a ? '▲' : '▼'} ${Math.abs(Math.round((b - a) / a * 100))} % ggü. erster Hälfte`, up: b >= a} : {txt: '▲ neu', up: true}; };
+  const normT = t => { t = String(t).trim(); if (/^https?:\/\//i.test(t)) { t = t.replace(/^https?:\/\/(www\.)?/i, ''); if (!t.includes('/')) t += '/'; return t; } return t.toLowerCase(); };
+  const agg = (store, ks = keys) => { const m = {}; ks.forEach(k => (store[k]?.rows || []).forEach(r => { const t = normT(r.t); m[t] = m[t] || {c:0, i:0, pw:0, pi:0}; m[t].c += r.c; m[t].i += r.i; if (r.p > 0) { m[t].pw += r.p * r.i; m[t].pi += r.i; } })); return Object.entries(m).sort((a, b) => b[1].c - a[1].c || b[1].i - a[1].i); };
+  const queries = agg(search.queries), qPos = (() => { let w = 0, n = 0; queries.forEach(([, v]) => { w += v.pw; n += v.pi; }); return n ? w / n : null; })();
+  $('kpiSearch').innerHTML = kpi('Klicks', fmt(clicks), 'echte Besucher aus der Suche', trendOf(x => x.gc + x.bc)) + kpi('Impressionen', fmt(impr), 'in Suchergebnissen angezeigt', trendOf(x => x.gi + x.bi)) + kpi('CTR', impr ? fmt1(clicks / impr * 100) + ' %' : '–', 'Klicks ÷ Impressionen') +
+    kpi('Ø Position', pn ? fmt1(pw / pn) : qPos ? fmt1(qPos) : '–', pn ? 'kleiner ist besser' : qPos ? 'aus den Suchbegriffen (28 T) · kleiner ist besser' : 'kleiner ist besser');
   let lab = ds.map(d => d.slice(8,10) + '.' + d.slice(5,7)), cd = ds.map(d => days[d]);
   if (ds.length > 60) { const wk = {}; ds.forEach(d => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); const k = x.toISOString().slice(0,10); wk[k] = wk[k] || {gc:0, gi:0, bc:0, bi:0}; ['gc','gi','bc','bi'].forEach(f => wk[k][f] += days[d][f]); });
     const ks = Object.keys(wk).sort(); lab = ks.map(d => 'KW ' + d.slice(8,10) + '.' + d.slice(5,7)); cd = ks.map(k => wk[k]); }
@@ -601,13 +638,49 @@ function renderSearch(){
   ser.push(imp);
   if (ds.length > 60) $('chartSearch').dataset.w = '1';
   chart($('chartSearch'), lab, ser, {right:true}); if (ds.length > 60) $('chartSearch').insertAdjacentHTML('afterbegin', '<p class="s muted">Wochensummen (Woche ab Montag)</p>');
-  // Tabellen
-  // gleiche Seite/Suche zusammenfassen (Bing schreibt z. B. „https://dt-profidreieck.de“ ohne Schrägstrich); Position nur aus Zeilen, die eine haben
-  const normT = t => { t = String(t).trim(); if (/^https?:\/\//i.test(t)) { t = t.replace(/^https?:\/\/(www\.)?/i, ''); if (!t.includes('/')) t += '/'; return t; } return t.toLowerCase(); };
-  const agg = store => { const m = {}; keys.forEach(k => (store[k]?.rows || []).forEach(r => { const t = normT(r.t); m[t] = m[t] || {c:0, i:0, pw:0, pi:0}; m[t].c += r.c; m[t].i += r.i; if (r.p > 0) { m[t].pw += r.p * r.i; m[t].pi += r.i; } })); return Object.entries(m).sort((a, b) => b[1].c - a[1].c || b[1].i - a[1].i); };
-  const tbl = (list, label, f = x => esc(x)) => list.length ? `<table><tr><th>${label}</th><th class="n">Klicks</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>` + list.slice(0, 25).map(([t, v]) => `<tr><td>${f(t)}</td><td class="n">${fmt(v.c)}</td><td class="n">${fmt(v.i)}</td><td class="n">${v.pi ? fmt1(v.pw / v.pi) : '–'}</td></tr>`).join('') + '</table>' : '<div class="empty">Noch keine Daten – kommen mit dem automatischen Abruf (oben) oder einem Export.</div>';
+  const dLab = d => d.slice(8,10) + '.' + d.slice(5,7);
+  // ---- Entwicklung geglättet: 7-Tage-Schnitt (seit 2.6). Fehlende Tage = 0, nach dem letzten Datentag abgeschnitten ----
+  const dl = []; if (ds.length) for (let d = ds[0]; d <= ds[ds.length - 1]; d = addDays(d, 1)) dl.push(d);
+  const roll = f => dl.map((d, i) => { let s = 0; for (let j = Math.max(0, i - 6); j <= i; j++) s += days[dl[j]] ? f(days[dl[j]]) : 0; return Math.round(s / Math.min(7, i + 1) * 10) / 10; }).slice(6);
+  const sm = [];
+  if (dl.length >= 10) {
+    const hasG = ds.some(d => days[d].gi), hasB = ds.some(d => days[d].bi);
+    if (ui.src !== 'bing' && hasG) sm.push({name:'Google Impressionen', data: roll(x => x.gi), color:'#4285f4', dec:true});
+    if (ui.src !== 'google' && hasB) sm.push({name:'Bing Impressionen', data: roll(x => x.bi), color:'#14b8a6', dec:true});
+    sm.push({name:'Klicks', data: roll(x => x.gc + x.bc), color:'currentColor', dash:true, right:true, dec:true});
+  }
+  chart($('chartSmooth'), dl.slice(6).map(dLab), sm, {right:true, empty: 'Dafür braucht es mindestens 10 Tage mit Zahlen im gewählten Zeitraum.'});
+  // ---- Position bei Google je Webseite (7-Tage-Schnitt, nach Impressionen gewichtet; Achse umgedreht) ----
+  const posSites = ui.site === 'all' ? SITES : SITES.filter(s => s.id === ui.site);
+  const gDays = ui.src === 'bing' ? [] : [...new Set(posSites.flatMap(s => Object.entries(search.rows['google|' + s.id] || {}).filter(([d, v]) => d >= from && v.p).map(([d]) => d)))].sort();
+  const pl = []; if (gDays.length) for (let d = gDays[0]; d <= gDays[gDays.length - 1]; d = addDays(d, 1)) pl.push(d);
+  const posSer = posSites.map(st => { const r = search.rows['google|' + st.id] || {}, j = SITES.findIndex(x => x.id === st.id);
+    return {name: st.name.replace(' (Testversion)', ''), color: REPOS[j].color, dec: true, data: pl.map((d, i) => { let w = 0, n = 0; for (let k = Math.max(0, i - 6); k <= i; k++) { const v = r[pl[k]]; if (v && v.p && v.i) { w += v.p * v.i; n += v.i; } } return n ? Math.round(w / n * 10) / 10 : null; })}; })
+    .filter(s => s.data.some(v => v != null));
+  const maxPos = Math.max(0, ...posSer.flatMap(s => s.data.filter(v => v != null)));
+  chart($('chartPos'), pl.map(dLab), posSer, {invert:true, min:0, max: maxPos <= 11 ? 12 : maxPos <= 19 ? 20 : maxPos <= 39 ? 40 : maxPos <= 59 ? 60 : 100, band:{from:1, to:10, label:'grün = Seite 1 (Platz 1–10)'},
+    empty: ui.src === 'bing' ? 'Bing liefert keine Tageswerte zur Position – oben „Google + Bing“ oder „nur Google“ wählen.' : 'Kommt mit den ersten Google-Zahlen (Bing liefert die Position nicht pro Tag).'});
+  // ---- Webseiten im Vergleich (Quelle nach Auswahl, alle 5 Seiten) ----
+  const srcsSel = ui.src === 'all' ? ['google','bing'] : [ui.src];
+  const cmp = SITES.map((st, j) => { let c = 0, i = 0, w = 0, n = 0; srcsSel.forEach(sr => Object.entries(search.rows[sr + '|' + st.id] || {}).forEach(([d, v]) => { if (d < from) return; c += v.c; i += v.i; if (v.p && v.i) { w += v.p * v.i; n += v.i; } }));
+    if (!n) agg(search.queries, srcsSel.map(sr => sr + '|' + st.id)).forEach(([, v]) => { w += v.pw; n += v.pi; });
+    return {st, j, c, i, pos: n ? w / n : null}; }).sort((a, b) => b.i - a.i || b.c - a.c);
+  const mxI = Math.max(1, ...cmp.map(x => x.i));
+  $('cmpSites').innerHTML = cmp.some(x => x.i) ? cmp.map(x => `<div class="cmp s"><div class="hrow"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${REPOS[x.j].color};margin-right:6px"></i>${esc(x.st.name.replace(' (Testversion)', ''))}</span><b>${fmt(x.i)} <small>Impr.</small></b></div>` +
+    `<div class="bar"><i style="width:${x.i ? Math.max(2, x.i / mxI * 100) : 0}%;background:${REPOS[x.j].color}"></i></div><small>${fmt(x.c)} Klick${x.c === 1 ? '' : 's'} · CTR ${x.i ? fmt1(x.c / x.i * 100) + ' %' : '–'} · Ø Position ${x.pos ? fmt1(x.pos) : '–'}</small></div>`).join('') : '<div class="empty">Noch keine Zahlen im gewählten Zeitraum.</div>';
+  // ---- Tabellen ----
+  const pp = p => p == null ? '–' : `<span class="pill${p <= 10 ? ' ok' : p <= 20 ? ' warn' : ''}">${fmt1(p)}</span>`;
+  const tbl = (list, label, f = x => esc(x), bars = false, lim = 25) => { if (!list.length) return '<div class="empty">Noch keine Daten – kommen mit dem automatischen Abruf (oben) oder einem Export.</div>';
+    const mx = Math.max(1, ...list.map(([, v]) => v.i));
+    return `<table><tr><th>${label}</th><th class="n">Klicks</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>` + list.slice(0, lim).map(([t, v]) => `<tr><td>${f(t)}${bars ? `<div class="mbar"><i style="width:${v.i / mx * 100}%"></i></div>` : ''}</td><td class="n">${fmt(v.c)}</td><td class="n">${fmt(v.i)}</td><td class="n">${v.pi ? pp(v.pw / v.pi) : '–'}</td></tr>`).join('') + '</table>'; };
+  // Chancen: Platz 8–20 je Suchbegriff und Webseite
+  const chM = {}; keys.forEach(k => { const [src, id] = k.split('|'); (search.queries[k]?.rows || []).forEach(r => { if (!(r.p >= 8 && r.p <= 20)) return; const t = normT(r.t), m = chM[t + '|' + id] = chM[t + '|' + id] || {t, id, i:0, c:0, pw:0, src:{}}; m.i += r.i; m.c += r.c; m.pw += r.p * r.i; m.src[src] = 1; }); });
+  const ch = Object.values(chM).filter(m => m.i).sort((a, b) => b.i - a.i).slice(0, 15);
+  $('tblChancen').innerHTML = ch.length ? '<table><tr><th>Suchbegriff · Webseite</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>' + ch.map(m => `<tr><td>${esc(m.t)}<br><small class="muted">${esc((SITES.find(s => s.id === m.id)?.name || m.id).replace(' (Testversion)', ''))} · ${Object.keys(m.src).map(s => s === 'google' ? 'Google' : 'Bing').join(' + ')}</small></td><td class="n">${fmt(m.i)}</td><td class="n">${pp(m.pw / m.i)}</td></tr>`).join('') + '</table>'
+    : '<div class="empty">Gerade kein Suchbegriff auf Platz 8–20 in der Auswahl.</div>';
   const pages = agg(search.pages);
-  $('tblQueries').innerHTML = tbl(agg(search.queries), 'Suchbegriff');
+  $('tblQueries').innerHTML = tbl(queries, 'Suchbegriff', undefined, true, ui.qAll ? 300 : 25);
+  $('btnQAll').style.display = queries.length > 25 ? '' : 'none'; $('btnQAll').textContent = ui.qAll ? 'Nur die ersten 25 zeigen' : `Alle zeigen (${queries.length})`;
   $('tblPages').innerHTML = tbl(pages, 'Seite', u => esc(String(u).replace(/^https?:\/\//, '').replace('dietertepe.github.io/', '')));
   const langOf = u => /\/en\//.test(u) ? 'EN' : /\/pt\//.test(u) ? 'PT' : 'DE';
   const progOf = u => /schraube/.test(u) ? 'Schraube' : /passung/.test(u) ? 'Passung' : /schweiss/.test(u) ? 'Schweißnaht' : /test-dreieck/.test(u) ? 'Dreieck' : /videos\//.test(u) ? 'Videos' : 'Hauptseite';
@@ -615,7 +688,9 @@ function renderSearch(){
   const progs = ['Hauptseite','Dreieck','Schraube','Passung','Schweißnaht','Videos'];
   $('byLang').innerHTML = pages.length ? '<div class="scroll"><table><tr><th>Bereich</th><th class="n">🇩🇪 Klicks / Impr.</th><th class="n">🇬🇧 Klicks / Impr.</th><th class="n">🇧🇷 Klicks / Impr.</th></tr>' + progs.map(p => `<tr><td>${p}</td>` + ['DE','EN','PT'].map(l => { const v = lm[p + '|' + l]; return `<td class="n">${v ? fmt(v.c) + ' / ' + fmt(v.i) : '–'}</td>`; }).join('') + '</tr>').join('') + '</table></div>' : '<div class="empty">Sobald ein Export mit der Tabelle „Seiten“ hineingeladen ist, steht hier die Aufteilung nach Sprache.</div>';
 }
-function kpi(t, v, s, trend){ return `<div class="kpi"><small>${t}</small><b>${v}</b>${trend != null ? `<span class="d ${trend >= 0 ? 'up' : 'down'}">${trend >= 0 ? '▲' : '▼'} ${Math.abs(trend)} % ggü. erster Hälfte</span>` : ''}<small>${s}</small></div>`; }
+function kpi(t, v, s, trend){
+  if (typeof trend === 'number') trend = {txt: `${trend >= 0 ? '▲' : '▼'} ${Math.abs(trend)} % ggü. erster Hälfte`, up: trend >= 0};
+  return `<div class="kpi"><small>${t}</small><b>${v}</b>${trend ? `<span class="d ${trend.up ? 'up' : 'down'}">${trend.txt}</span>` : ''}<small>${s}</small></div>`; }
 
 /* ================= Lighthouse ================= */
 $('fileLh').onchange = async e => {
@@ -687,7 +762,10 @@ function applyDaten(src, d){
 }
 function datenMeta(d){
   const m = {abgerufen: d.abgerufen, fehler: (d.fehler || []).slice(0, 20), seiten: {}};
-  for (const [url, e] of Object.entries(d.seiten || {})) m.seiten[url] = {id: e.id, name: e.name, zeitraum: e.zeitraum, index: e.index, sitemaps: e.sitemaps, crawlprobleme: (e.crawlprobleme || []).slice(0, 30)};
+  for (const [url, e] of Object.entries(d.seiten || {})) {
+    // Bing-Crawl knapp gespeichert: Tag → [im Index, abgerufene Seiten, Crawl-Fehler] (seit 2.6)
+    const crawl = e.crawl && typeof e.crawl === 'object' ? Object.fromEntries(Object.entries(e.crawl).filter(([dd, v]) => /^\d{4}-\d{2}-\d{2}$/.test(dd) && v).sort().slice(-120).map(([dd, v]) => [dd, [+v.InIndex || 0, +v.CrawledPages || 0, +v.CrawlErrors || 0]])) : undefined;
+    m.seiten[url] = {id: e.id, name: e.name, zeitraum: e.zeitraum, index: e.index, sitemaps: e.sitemaps, crawlprobleme: (e.crawlprobleme || []).slice(0, 30), crawl}; }
   return m;
 }
 async function loadDaten(force){
@@ -722,12 +800,21 @@ function renderDaten(){
   for (const e of Object.values(daten?.google?.seiten || {})) for (const [u, v] of Object.entries(e.index || {})) rows.push([u, v || {}]);
   rows.sort((a, b) => (a[1].verdict === 'PASS') - (b[1].verdict === 'PASS') || (lbl(a[0]) < lbl(b[0]) ? -1 : 1));
   const nOk = rows.filter(r => r[1].verdict === 'PASS').length;
-  $('idxTable').innerHTML = rows.length ? `<p class="s muted">${nOk} von ${rows.length} Seiten indexiert. Fehlt eine, in der Search Console „Indexierung beantragen“ (geht nur von Hand).</p><table><tr><th>Seite</th><th>Status</th><th class="n">zuletzt besucht</th></tr>` +
+  $('idxTable').innerHTML = rows.length ? `<p class="s"><b>${nOk} von ${rows.length}</b> Seiten indexiert<span class="muted"> – fehlt eine, in der Search Console „Indexierung beantragen“ (geht nur von Hand).</span></p><div class="bar" style="margin-bottom:10px"><i style="width:${nOk / rows.length * 100}%"></i></div><table><tr><th>Seite</th><th>Status</th><th class="n">zuletzt besucht</th></tr>` +
     rows.map(([u, v]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(lbl(u))}</a></td><td><span class="pill ${v.verdict === 'PASS' ? 'ok' : v.verdict === 'FAIL' ? 'bad' : 'warn'}">${v.verdict === 'PASS' ? 'indexiert' : v.verdict === 'FAIL' ? 'Fehler' : 'nicht indexiert'}</span> <small class="muted">${esc(v.coverageState || '')}</small></td><td class="n">${v.lastCrawlTime ? dm(v.lastCrawlTime.slice(0, 10)) : '–'}</td></tr>`).join('') + '</table>'
     : '<div class="empty">Kommt mit dem ersten Google-Abruf.</div>';
   const bs = Object.values(daten?.bing?.seiten || {});
-  $('bingTech').innerHTML = bs.length ? '<table><tr><th>Webseite</th><th class="n">Crawl-Probleme</th><th>Sitemaps</th></tr>' + bs.map(e => `<tr><td>${esc(e.name || e.id || '?')}</td><td class="n">${(e.crawlprobleme || []).length ? '<span class="pill warn">' + e.crawlprobleme.length + '</span>' : '<span class="pill ok">0</span>'}</td><td class="s">${(e.sitemaps || []).map(m => esc(String(m.Url || '').replace(/^https?:\/\/(www\.)?/, '')) + ' – ' + esc(m.Status || '?') + (m.UrlCount != null ? ' (' + fmt(m.UrlCount) + ' Adressen)' : '')).join('<br>') || '–'}</td></tr>`).join('') + '</table>'
+  $('bingTech').innerHTML = bs.length ? '<table><tr><th>Webseite</th><th class="n">Crawl-Probleme</th><th>Sitemaps</th></tr>' + bs.map(e => `<tr><td>${esc(e.name || e.id || '?')}</td><td class="n">${(e.crawlprobleme || []).length ? '<span class="pill warn">' + e.crawlprobleme.length + '</span>' : '<span class="pill ok">0</span>'}</td><td class="s" style="overflow-wrap:anywhere">${(e.sitemaps || []).map(m => esc(String(m.Url || '').split('/').filter(Boolean).pop() || '?') + ' – ' + esc(m.Status === 'Success' ? 'OK' : m.Status || '?') + (m.UrlCount != null ? ' (' + fmt(m.UrlCount) + ' Adressen)' : '')).join('<br>') || '–'}</td></tr>`).join('') + '</table>'
     : '<div class="empty">Kommt mit dem ersten Bing-Abruf.</div>';
+  // Bing: Seiten im Index (gestapelt je Webseite) und abgerufene Seiten pro Tag – nur zeichnen, wenn aufgeklappt (sonst stimmt die Breite nicht)
+  if ($('dBingCrawl').open) {
+    const bc = bs.filter(e => e.crawl && Object.keys(e.crawl).length), allD = [...new Set(bc.flatMap(e => Object.keys(e.crawl)))].sort();
+    const parts = bc.map(e => { const j = SITES.findIndex(s => s.id === e.id); return {name: e.name || e.id, color: j >= 0 ? REPOS[j].color : '#94a3b8', data: allD.map(dd => e.crawl[dd] ? e.crawl[dd][0] : 0)}; });
+    const ser = bc.length ? [{name:'Im Bing-Index', bar:true, stack: parts, data: allD.map((dd, i) => parts.reduce((a, p) => a + p.data[i], 0))},
+      {name:'Von Bing abgerufen', right:true, dash:true, color:'currentColor', data: allD.map(dd => bc.reduce((a, e) => a + (e.crawl[dd] ? e.crawl[dd][1] : 0), 0))}] : [];
+    chart($('chartBingIdx'), allD.map(dd => dd.slice(8,10) + '.' + dd.slice(5,7)), ser, {right:true, empty:'Kommt beim nächsten Laden aus dt-daten (oben „🔄 Jetzt laden“ tippen).'});
+    if (bc.length) $('chartBingIdx').insertAdjacentHTML('afterbegin', '<p class="s muted">Balken: Seiten im Bing-Index (je Webseite gestapelt) · gestrichelt: an dem Tag von Bing abgerufene Seiten.</p>');
+  }
   document.querySelectorAll('#datenStand details[data-id]').forEach(d => { if (ui.open[d.dataset.id]) d.open = true; d.addEventListener('toggle', () => { ui.open[d.dataset.id] = d.open; save(K_UI, ui); }); });
 }
 
@@ -844,11 +931,13 @@ $('auto').value = String(load(K_UI, {}).autoMin || 0);
 let timer = null; const setAuto = () => { clearInterval(timer); const m = +$('auto').value; ui.autoMin = m; save(K_UI, ui); if (m) timer = setInterval(fetchAll, m * 60000); };
 $('auto').onchange = setAuto; setAuto();
 segInit('segRange', 'range', renderAll); segInit('segGh', 'ghRange', renderAll);
+$('btnQAll').onclick = () => { ui.qAll = !ui.qAll; save(K_UI, ui); renderAll(); };
+$('dBingCrawl').addEventListener('toggle', e => { if (e.target.open) renderDaten(); });
 autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.5 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.6 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
