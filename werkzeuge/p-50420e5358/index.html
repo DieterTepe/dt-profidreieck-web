@@ -202,7 +202,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>🔗 Schnellzugriff</h2>
     <ul>
       <li><a href="https://dt-profidreieck.de/" target="_blank" rel="noopener">Hauptseite dt-profidreieck.de</a></li>
-      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.5</a> <span class="muted s">(deine Besucherzahlen)</span></li>
+      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.6</a> <span class="muted s">(deine Besucherzahlen)</span></li>
       <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
       <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
       <li><a href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener">Deine Repos auf GitHub</a></li>
@@ -294,6 +294,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Bing-Zahlen laufen, Google fast fertig, Monitor 2.6 mit neuen Grafiken</summary><div class="in">
+      <p>Gemeinsam Schritt für Schritt eingerichtet (ca. 8:30–9:45 Uhr):</p>
+      <ul class="s">
+        <li><b>Bing ✓</b> – Schlüssel als Secret in dt-daten. Der erste Abruf stimmt genau mit deiner Bing-Seite überein (Hauptseite 2 Klicks / 17 Impressionen). Schweißnaht hat 25 Suchbegriffe, alle Sitemaps OK, keine Crawl-Probleme.</li>
+        <li><b>Monitor-Token ✓</b> – dein Token „dieterhandy“ (Classic, Recht repo) liest dt-daten schon; nichts zu ändern.</li>
+        <li><b>Google fast fertig</b> – Projekt „dt-daten“ in der Google Cloud, Search-Console-Schnittstelle an, Dienstkonto „gsc-abruf“, Schlüssel als Secret (Datei gelöscht). Google nimmt die Anmeldung an. Nur das Eintragen in die 5 Seiten scheitert noch mit „E-Mail nicht gefunden“ – ein bekanntes Google-Problem bei ganz neuen Dienstkonten (meist ein paar Stunden). Nochmal versuchen heute ab 14 Uhr.</li>
+        <li><b>Monitor 2.6</b> (Bereich „Suche“): Grafiken passen sich der Bildschirmbreite an (am Handy lesbar), neu: <b>7-Tage-Schnitt</b>, <b>Position bei Google</b> je Webseite (Seite 1 grün), <b>Webseiten im Vergleich</b>, <b>🎯 Chancen</b> (Suchbegriffe auf Platz 8–20), <b>Bing – Seiten im Index</b>; Positionen farbig, alle Suchbegriffe aufklappbar, bei kleinen Zahlen keine irreführenden Prozente mehr.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Google- und Bing-Zahlen kommen jetzt automatisch</summary><div class="in">
       <p>Nach deinen zwei Vorlagen gemeinsam geplant und gebaut: Ein neues <b>privates Repo dt-daten</b> holt <b>jeden Morgen um 6 Uhr</b> die Zahlen aus der Google Search Console und den Bing Webmaster Tools – kostenlos, ohne Windsor.</p>
       <ul class="s">
@@ -316,6 +326,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Am Inhalt dieses Dashboards ändert sich nichts.</p>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
+         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">6</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>17.12. – Windsor.ai: nur noch Pinterest, ab 19.12. gratis</summary><div class="in">
       <p>Der Windsor-Testzugang endet am 19.12. Danach gilt der <b>Gratis-Tarif (0 €, 1 Verbindung)</b>. Du hast bei Windsor deshalb Google Search Console, Bing, YouTube und das ungenutzte Facebook-Werbekonto entfernt – verbunden ist nur noch <b>Pinterest</b>. Nichts zu kaufen, nichts mehr zu tun.</p>
       <ul class="s"><li><b>Google und Bing:</b> deine Exporte bei jeder Auswertung, wie bisher.</li>
@@ -325,11 +340,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p class="s">Alles ausführlich mit Vor- und Nachteilen und dem Link für einen Bezahl-Monat: Werkzeuge → „🔌 Windsor.ai ab 19.12.“</p>
     </div></details></div>
 
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
-         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">5</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>17.12. – Große Videos: eigener Chat, erster Plan steht</summary><div class="in">
       <p>Neuer Chat <b>„Große Videos“</b> mit eigenem Dokument <code>GrosseVideo.md</code>. Erstes Ergebnis: Das erste große Video wird ein <b>Startvideo</b> über alle 4 Programme mit dir als Avatar, 7–10 Minuten, 3 Tonspuren DE/EN/PT. Deine Geschichte und deine Station je Programm sind gesammelt.</p>
       <p class="s">Start frühestens Anfang 2027. Alles übersichtlich unter Werkzeuge → Pläne für später → 🎬 Große Videos.</p>
@@ -380,12 +390,12 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 
   <div class="card">
-    <h2>📈 Traffic-Monitor 2.5</h2>
+    <h2>📈 Traffic-Monitor 2.6</h2>
     <p><a href="../m-1cd737239a/">Monitor öffnen</a> <span class="pill warn">versteckt – nicht weitergeben</span></p>
     <details><summary>Was kann der Monitor?</summary><div class="in">
       <ul>
         <li><b>Übersicht:</b> Besuche aller 5 Repos mit Verlauf</li>
-        <li><b>Suche</b> (neu in 2.5): Google- und Bing-Zahlen kommen <b>jeden Morgen von selbst</b> aus dem privaten Repo dt-daten – mit dem <b>Indexstatus jeder Seite</b> und Bing-Crawl-Problemen. Dafür braucht dein Token einmal das Recht „Contents: Read-only“ für dt-daten. Exporte als CSV oder ZIP laden geht weiter als Ersatzweg.</li>
+        <li><b>Suche:</b> Google- und Bing-Zahlen kommen <b>jeden Morgen von selbst</b> aus dem privaten Repo dt-daten (seit 2.5) – mit dem <b>Indexstatus jeder Seite</b>, Bing-Crawl-Problemen und dem Verlauf „Seiten im Bing-Index“. <b>Neu in 2.6:</b> 7-Tage-Schnitt, Position bei Google je Webseite (Seite 1 grün hinterlegt), Webseiten im Vergleich, 🎯 Chancen (Suchbegriffe auf Platz 8–20), farbige Positionen; alle Grafiken am Handy gut lesbar. Dein Token (Classic, Recht repo) liest dt-daten schon. Exporte als CSV oder ZIP laden geht weiter als Ersatzweg.</li>
         <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten</li>
         <li><b>YouTube</b> (neu in 2.4): Aufrufe pro Tag, alle Videos und Shorts, Herkunft der Zuschauer, Entwicklung – die Zahlen legt Claude bei jeder Auswertung ab, du musst nichts hineinladen</li>
         <li><b>Lighthouse:</b> ZIP laden, dann siehst du den Verlauf je Seite</li>
@@ -394,7 +404,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     </div></details>
     <details><summary>Datenschutz und Token</summary><div class="in">
       <p>Daten und GitHub-Token bleiben nur im Browser des jeweiligen Geräts (<span class="w" data-w="localStorage">localStorage</span>). Nichts geht an Dritte. Absichtlich ohne Digistore-Verkäufe und ohne fremde Zähler.</p>
-      <p><b>Token anlegen:</b> GitHub → Settings → Developer settings → Fine-grained token, nur Lesen „Administration“ für die 5 Repos.</p>
+      <p><b>Dein Token:</b> „dieterhandy“ (Classic-Token, Recht <code>repo</code>, ohne Ablaufdatum) – liest die 5 Repos und dt-daten. Sicherer wäre später ein Fine-grained-Token nur zum Lesen („Administration“ und „Actions“ für die 5 Repos, „Contents“ für dt-daten) – nicht eilig, Anleitung im Monitor unter „Mehr“.</p>
       <div class="erkl warn"><b>Wichtig:</b> Den Token nie im Chat senden.</div>
     </div></details>
     <details><summary>Als App auf den Startbildschirm</summary><div class="in">
@@ -681,8 +691,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <thead><tr><th>Dienst</th><th>Über</th><th>Was Claude kann</th></tr></thead>
       <tbody>
         <tr><td>GitHub (5 Repos)</td><td>direkt</td><td>lesen, ändern, Pull Requests, mergen, Actions starten</td></tr>
-        <tr><td>Google Search Console</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Eine GitHub-Automatik holt jeden Morgen Klicks, Impressionen, Position, Suchbegriffe, Seiten, Länder, Sitemaps und den Indexstatus jeder Seite – über ein Google-Dienstkonto mit Berechtigung „Eingeschränkt“. Claude und der Monitor lesen die Datei. Bis der Zugang eingetragen ist: deine Exporte. Indexierung beantragst du weiter selbst.</td></tr>
-        <tr><td>Bing Webmaster Tools</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Dieselbe Automatik holt jeden Morgen Klicks, Impressionen, Suchbegriffe, Seiten, Crawl-Probleme und Sitemaps – mit deinem Bing-API-Schlüssel (als Secret in dt-daten). Bis der Schlüssel eingetragen ist: deine CSVs. Neue Seiten meldet weiter IndexNow.</td></tr>
+        <tr><td>Google Search Console</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Eine GitHub-Automatik holt jeden Morgen Klicks, Impressionen, Position, Suchbegriffe, Seiten, Länder, Sitemaps und den Indexstatus jeder Seite – über ein Google-Dienstkonto mit Berechtigung „Eingeschränkt“. Claude und der Monitor lesen die Datei. <b>Stand 19.12.:</b> Dienstkonto und Secret fertig, das Eintragen in die 5 Seiten folgt (Google kennt neue Dienstkonten erst nach ein paar Stunden) – bis dahin deine Exporte. Indexierung beantragst du weiter selbst.</td></tr>
+        <tr><td>Bing Webmaster Tools</td><td>eigener täglicher Abruf (dt-daten) <span class="pill">seit 19.12.</span></td><td><span class="pill ok">nur lesen</span> Dieselbe Automatik holt jeden Morgen Klicks, Impressionen, Suchbegriffe, Seiten, Crawl-Probleme und Sitemaps – mit deinem Bing-API-Schlüssel (als Secret in dt-daten). <b>Läuft seit 19.12.</b> (erster Abruf stimmt mit der Bing-Seite überein). Neue Seiten meldet weiter IndexNow.</td></tr>
         <tr><td>Windsor.ai for Social Media</td><td>Konnektor</td><td>Beiträge auf LinkedIn-/Facebook-Seite – keine Seite verbunden (gleiches Windsor-Konto, Gratis-Tarif: nur 1 Verbindung, die ist Pinterest)</td></tr>
         <tr><td>Ubersuggest (Gratis)</td><td>Konnektor</td><td>Suchvolumen DE/EN/PT, Google-Vorschläge, Platzierung verfolgen</td></tr>
         <tr><td>Pinterest (Konto „dieter2136“, seit 17.12. Unternehmenskonto „DT-ProfiTools“)</td><td>Windsor.ai <span class="pill ok">gratis ab 19.12.</span></td><td><span class="pill ok">lesen</span> Pin-Zahlen (ab 17.12.) · <span class="pill warn">nur nach Freigabe</span> Pinnwände anlegen, Pins veröffentlichen – Pinnwand „Berechnungen für Werkstatt &amp; Konstruktion“ (ID 696369229823029992) mit 16 Pins seit 7.12. (DE, EN, Video, PT)</td></tr>
@@ -828,7 +838,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <details><summary>Google Search Console</summary><div class="in">
       <p>Googles kostenloses Werkzeug für Webseitenbetreiber: zeigt, wie oft deine Seiten bei Google erscheinen und angeklickt werden, und nimmt Sitemaps und Indexierungsanträge an.</p>
       <p><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Öffnen</a>. Wichtig: Oben links die richtige Property wählen. Sitemaps findest du links unter „Sitemaps“.</p>
-      <p><b>Automatischer Abruf (seit 19.12.):</b> Ein Google-Dienstkonto („gsc-abruf“, Berechtigung „Eingeschränkt“ = nur lesen) holt jeden Morgen die Zahlen und den Indexstatus ins private Repo dt-daten. Einrichten einmalig in der Google Cloud – Schritt für Schritt in der README von <a href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener">dt-daten</a>.</p>
+      <p><b>Automatischer Abruf (seit 19.12.):</b> Ein Google-Dienstkonto („gsc-abruf“, Berechtigung „Eingeschränkt“ = nur lesen) holt jeden Morgen die Zahlen und den Indexstatus ins private Repo dt-daten. Einrichten einmalig in der Google Cloud – Schritt für Schritt in der README von <a href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener">dt-daten</a>. Google-Cloud-Projekt „dt-daten“ und Dienstkonto sind seit 19.12. angelegt. <b>Tipp:</b> Meldet die Search Console beim Hinzufügen „E-Mail nicht gefunden“, ist das Dienstkonto für Google noch zu neu – ein paar Stunden später nochmal versuchen.</p>
     </div></details>
     <details><summary>Bing Webmaster Tools</summary><div class="in">
       <p>Dasselbe für Bing, und damit auch für DuckDuckGo und viele KI-Suchen, die Bing nutzen.</p>
@@ -1221,9 +1231,7 @@ document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
 const TODOS=[
-  ["ddbing","★ dt-daten: Bing-Schlüssel als Secret eintragen (5 Min.)","Bing Webmaster → Zahnrad → „API-Zugriff“ → Schlüssel kopieren → github.com/DieterTepe/dt-daten → Settings → Secrets and variables → Actions → „New repository secret“: Name BING_WEBMASTER_API_KEY, Wert einfügen. Dann Claude Bescheid sagen – Claude startet den Probelauf. Anleitung: README in dt-daten."],
-  ["ddgoogle","★ dt-daten: Google-Dienstkonto einrichten (einmalig, ca. 20 Min.)","Google Cloud: Projekt „dt-daten“, Search-Console-Schnittstelle aktivieren, Dienstkonto „gsc-abruf“ mit JSON-Schlüssel, dessen E-Mail in allen 5 Properties als „Eingeschränkt“ hinzufügen, JSON-Inhalt als Secret GSC_SERVICE_ACCOUNT_JSON in dt-daten, Datei danach löschen. Claude hilft mit Screenshots. Anleitung: README in dt-daten."],
-  ["ddtoken","dt-daten: Monitor-Token ergänzen (3 Min.)","github.com/settings/personal-access-tokens → Token des Monitors → Edit → Repository access: dt-daten dazu → Permissions: Contents Read-only → Update. Dann im Monitor unter „Suche“ → „Jetzt laden“."],
+  ["ddgoogle2","★ Heute ab 14 Uhr: Dienstkonto in den 5 Search-Console-Seiten eintragen","Search Console → Einstellungen → Nutzer und Berechtigungen → „Nutzer hinzufügen“: gsc-abruf@dt-daten.iam.gserviceaccount.com, Berechtigung „Eingeschränkt“ – für dt-profidreieck.de, test-dreieck, Schraube, Passung, Schweißnaht. Heute früh kam „E-Mail nicht gefunden“: Google kennt neue Dienstkonten oft erst nach ein paar Stunden. Danach „fertig“ an Claude – Claude startet den Abruf. Alles andere (Projekt, Schlüssel, Secret) ist schon fertig. Claude erinnert dich um 14 Uhr im Chat."],
   ["gscy03","Warten: Schraube-Videoseite bei Google","Indexierung am 15./16.12. beantragt (Live-Test ohne Fehler). Google braucht dafür oft 1–2 Wochen. Claude schaut bei der Auswertung um den 21.12. nach; erst wenn sie dann noch fehlt, nochmal beantragen."],
   ["li","LinkedIn: Reaktionen abwarten, um den 4.1. L03–L05","✓ L01 (15.12.) und L02 (17.12.) erschienen, Links eingetragen. Kommentare auf LinkedIn: Text an Claude im Chat „Linkedin“ schicken, Claude entwirft die Antwort. Um den 4.1. die Texte für L03 Schraube, L04 Knotenblech und L05 Dreieck prüfen."]
 ];
