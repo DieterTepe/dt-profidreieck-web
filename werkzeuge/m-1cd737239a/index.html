@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.4</title>
+<title>DT-ProfiTools Monitor 2.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.4</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.5</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -98,6 +98,14 @@ a{color:var(--accent)}
 
 <!-- ====================== SUCHMASCHINEN ====================== -->
 <section class="tab" id="t-search">
+  <div class="card">
+    <h2>🤖 Automatisch aus dt-daten <button class="info" data-tip="tipDaten">i</button></h2>
+    <div class="tip" id="tipDaten">Jeden Morgen gegen 6 Uhr holt eine Automatik bei GitHub (privates Repo <b>dt-daten</b>) die Zahlen aus der Google Search Console und den Bing Webmaster Tools. Der Monitor lädt sie beim Öffnen von selbst (höchstens alle 3 Stunden) und übernimmt sie in die Diagramme und Tabellen unten – Exporte von Hand sind nicht mehr nötig. Dafür braucht dein Token zusätzlich das Recht <i>Contents: Read-only</i> für dt-daten (siehe „Mehr“ → „Sicheren Token anlegen“). Der Import von Hand unten bleibt als Ersatzweg.</div>
+    <div id="datenStand" class="s"></div>
+    <div class="row"><button class="btn" id="btnDaten">🔄 Jetzt laden</button></div>
+    <details data-id="idxGoogle"><summary>Indexstatus bei Google – jede Seite</summary><div class="scroll" id="idxTable"></div></details>
+    <details data-id="bingTech"><summary>Bing – Crawl-Probleme und Sitemaps</summary><div class="scroll" id="bingTech"></div></details>
+  </div>
   <div class="card">
     <h2>Google &amp; Bing <button class="info" data-tip="tipSearch">i</button></h2>
     <div class="tip" id="tipSearch"><b>Impressionen</b> = wie oft eine deiner Seiten in den Suchergebnissen <i>angezeigt</i> wurde. <b>Klicks</b> = wie oft jemand darauf getippt hat – das sind echte Besucher. <b>Position</b> = durchschnittlicher Platz in der Trefferliste (1 = ganz oben; kleiner ist besser). <b>CTR</b> = Klicks geteilt durch Impressionen.</div>
@@ -211,9 +219,10 @@ a{color:var(--accent)}
     <details data-id="howTok"><summary>Sicheren Token anlegen (empfohlen)</summary><div class="s"><ol>
       <li>github.com → Profilbild → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
       <li>Name z. B. „Monitor“, Ablauf z. B. 1 Jahr.</li>
-      <li><b>Repository access:</b> „Only select repositories“ → die 5 Repos wählen.</li>
-      <li><b>Permissions → Repository:</b> <i>Administration: Read-only</i> (für die Aufrufzahlen) und <i>Actions: Read-only</i> (für den Status der Automatiken). Alles andere aus lassen.</li>
+      <li><b>Repository access:</b> „Only select repositories“ → die 5 Repos und <b>dt-daten</b> wählen.</li>
+      <li><b>Permissions → Repository:</b> <i>Administration: Read-only</i> (für die Aufrufzahlen), <i>Actions: Read-only</i> (für den Status der Automatiken) und <i>Contents: Read-only</i> (für die Google-/Bing-Zahlen aus dt-daten). Alles andere aus lassen.</li>
       <li>Erzeugen, kopieren, hier einfügen, „Token prüfen“.</li></ol>
+      <p class="muted"><b>Vorhandenen Token ergänzen:</b> github.com/settings/personal-access-tokens → Token „Monitor“ → <b>Edit</b> → bei „Repository access“ zusätzlich dt-daten wählen → bei „Permissions“ <i>Contents: Read-only</i> hinzufügen → <b>Update</b>. Der Token bleibt derselbe.</p>
       <p class="muted">Ein alter „Classic“-Token mit <code>repo</code>-Recht funktioniert auch, darf aber viel mehr (auch ändern und löschen). Wenn du den neuen nutzt, den alten bei GitHub löschen.</p></div></details>
   </div>
   <div class="card">
@@ -285,7 +294,7 @@ const SITES = [
   {id:'passung', name:'Passung (Testversion)', url:'https://dietertepe.github.io/dt-profipassung-web/'},
   {id:'schweiss', name:'Schweißnaht (Testversion)', url:'https://dietertepe.github.io/dt-profischweissnaht-web/'}];
 const WF_NAMES = {'pages build and deployment':'Veröffentlichung','Links pruefen':'Linkprüfung','IndexNow':'IndexNow','Lighthouse':'Lighthouse'};
-const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto', K_YT='dtMon2Yt';
+const K_TOK='dtTrafficToken', K_HIST='dtTrafficHistory', K_SEARCH='dtMon2Search', K_LH='dtMon2Lh', K_UI='dtMon2Ui', K_AUTO='dtMon2Auto', K_YT='dtMon2Yt', K_DATEN='dtMon2Daten', DATEN_REPO='dt-daten';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = n => (n == null || isNaN(n)) ? '–' : Math.round(n).toLocaleString('de-DE');
@@ -302,6 +311,7 @@ let search = load(K_SEARCH, {rows:{}, queries:{}, pages:{}, imports:[]});
 let lh = load(K_LH, {runs:[]});
 let ui = load(K_UI, {open:{}, tab:'t-start', range:90, ghRange:'14', src:'all', site:'all', ghRepo:'all', lastFetch:0});
 let yt = load(K_YT, null);
+let daten = load(K_DATEN, null);   // Stand und Hinweise des automatischen Abrufs (dt-daten)
 let autoRuns = {}; let busy = false;
 
 /* Alte Schluessel (Tippfehler-Version) uebernehmen */
@@ -560,6 +570,7 @@ function searchDaily(keys, from){
   return days;
 }
 function renderSearch(){
+  renderDaten();
   const siteSel = $('fSite'); if (!siteSel.options.length) {
     siteSel.innerHTML = '<option value="all">Alle 5 Webseiten</option>' + SITES.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
     $('impSite').innerHTML = SITES.map(s => `<option value="${s.id}">Webseite: ${s.name}</option>`).join('');
@@ -594,7 +605,7 @@ function renderSearch(){
   // gleiche Seite/Suche zusammenfassen (Bing schreibt z. B. „https://dt-profidreieck.de“ ohne Schrägstrich); Position nur aus Zeilen, die eine haben
   const normT = t => { t = String(t).trim(); if (/^https?:\/\//i.test(t)) { t = t.replace(/^https?:\/\/(www\.)?/i, ''); if (!t.includes('/')) t += '/'; return t; } return t.toLowerCase(); };
   const agg = store => { const m = {}; keys.forEach(k => (store[k]?.rows || []).forEach(r => { const t = normT(r.t); m[t] = m[t] || {c:0, i:0, pw:0, pi:0}; m[t].c += r.c; m[t].i += r.i; if (r.p > 0) { m[t].pw += r.p * r.i; m[t].pi += r.i; } })); return Object.entries(m).sort((a, b) => b[1].c - a[1].c || b[1].i - a[1].i); };
-  const tbl = (list, label, f = x => esc(x)) => list.length ? `<table><tr><th>${label}</th><th class="n">Klicks</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>` + list.slice(0, 25).map(([t, v]) => `<tr><td>${f(t)}</td><td class="n">${fmt(v.c)}</td><td class="n">${fmt(v.i)}</td><td class="n">${v.pi ? fmt1(v.pw / v.pi) : '–'}</td></tr>`).join('') + '</table>' : '<div class="empty">Noch kein Export mit dieser Tabelle hineingeladen.</div>';
+  const tbl = (list, label, f = x => esc(x)) => list.length ? `<table><tr><th>${label}</th><th class="n">Klicks</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>` + list.slice(0, 25).map(([t, v]) => `<tr><td>${f(t)}</td><td class="n">${fmt(v.c)}</td><td class="n">${fmt(v.i)}</td><td class="n">${v.pi ? fmt1(v.pw / v.pi) : '–'}</td></tr>`).join('') + '</table>' : '<div class="empty">Noch keine Daten – kommen mit dem automatischen Abruf (oben) oder einem Export.</div>';
   const pages = agg(search.pages);
   $('tblQueries').innerHTML = tbl(agg(search.queries), 'Suchbegriff');
   $('tblPages').innerHTML = tbl(pages, 'Seite', u => esc(String(u).replace(/^https?:\/\//, '').replace('dietertepe.github.io/', '')));
@@ -648,6 +659,78 @@ function renderLh(){
   else $('lhChart').innerHTML = '<p class="s muted">Ab der zweiten Messung erscheint hier der Verlauf.</p>';
 }
 
+/* ================= Automatisch: Zahlen aus dt-daten (täglicher Abruf Google/Bing) =================
+   Das private Repo dt-daten enthält daten/google.json und daten/bing.json (GitHub-Automatik, jeden Morgen).
+   Gelesen wird über die GitHub-Schnittstelle mit dem Token (Recht „Contents: Read-only“ für dt-daten).
+   Die Zahlen landen im selben Speicher wie ein Export von Hand (search.rows / queries / pages). */
+const SITE_IDS = Object.fromEntries(SITES.map(s => [s.id, true]));
+const dtAt = s => s ? new Date(s).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '–';
+async function ghRaw(path){
+  const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + DATEN_REPO + '/contents/' + path, {cache:'no-store', headers: {'Accept':'application/vnd.github.raw+json', 'Authorization':'Bearer ' + token(), 'X-GitHub-Api-Version':'2022-11-28'}});
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status === 401 ? 'Token ungültig oder abgelaufen' : r.status === 403 ? 'Token darf dt-daten nicht lesen' : r.status + ' ' + r.statusText);
+  return r.json();
+}
+function applyDaten(src, d){
+  let n = 0;
+  const liste = a => a.slice(0, 300).map(r => ({t: String(r.t ?? ''), c: +r.c || 0, i: +r.i || 0, p: r.p > 0 ? +r.p : null})).filter(x => x.t);
+  for (const e of Object.values(d?.seiten || {})) {
+    const id = e && e.id; if (!id || !SITE_IDS[id] || !safeKey(id)) continue;
+    const k = src + '|' + id; search.rows[k] = search.rows[k] || {};
+    for (const [day, v] of Object.entries(e.tage || {})) { if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(v)) continue;
+      search.rows[k][day] = {c: +v[0] || 0, i: +v[1] || 0, p: src === 'google' && v[3] > 0 ? +v[3] : null}; n++; }
+    const at = e.zeitraum?.bis || today();
+    if (Array.isArray(e.suchbegriffe)) search.queries[k] = {at, auto: true, rows: liste(e.suchbegriffe)};
+    if (Array.isArray(e.seiten)) search.pages[k] = {at, auto: true, rows: liste(e.seiten)};
+  }
+  return n;
+}
+function datenMeta(d){
+  const m = {abgerufen: d.abgerufen, fehler: (d.fehler || []).slice(0, 20), seiten: {}};
+  for (const [url, e] of Object.entries(d.seiten || {})) m.seiten[url] = {id: e.id, name: e.name, zeitraum: e.zeitraum, index: e.index, sitemaps: e.sitemaps, crawlprobleme: (e.crawlprobleme || []).slice(0, 30)};
+  return m;
+}
+async function loadDaten(force){
+  if (!token()) { if (force) { status('Bitte unter „Mehr“ zuerst den GitHub-Token eintragen.', 'bad'); showTab('t-set'); } return; }
+  if (force) status('Lade Zahlen aus dt-daten …', 'busy');
+  try {
+    try { await gh('/repos/' + OWNER + '/' + DATEN_REPO); }
+    catch(e) { throw new Error(/nicht gefunden|Berechtigung/.test(e.message) ? 'Der Token darf dt-daten noch nicht lesen – unter „Mehr“ → „Sicheren Token anlegen“ steht, wie du ihn ergänzt.' : e.message); }
+    const [g, b] = await Promise.all([ghRaw('daten/google.json'), ghRaw('daten/bing.json')]);
+    let n = 0; if (g) n += applyDaten('google', g); if (b) n += applyDaten('bing', b);
+    daten = {at: Date.now(), google: g ? datenMeta(g) : null, bing: b ? datenMeta(b) : null};
+    save(K_DATEN, daten); save(K_SEARCH, search);
+    log('dt-daten: ' + (g ? 'Google vom ' + dtAt(g.abgerufen) : 'Google noch leer') + ', ' + (b ? 'Bing vom ' + dtAt(b.abgerufen) : 'Bing noch leer') + ' – ' + n + ' Tageswerte übernommen.');
+    if (force) status(g || b ? '✅ Zahlen aus dt-daten geladen' : 'dt-daten ist erreichbar, enthält aber noch keine Zahlen (Secrets fehlen noch).', g || b ? 'ok' : 'bad');
+  } catch(e) { daten = Object.assign({}, daten || {}, {err: e.message, at: Date.now()}); save(K_DATEN, daten); log('dt-daten: ' + e.message); if (force) status('❌ ' + e.message, 'bad'); }
+  renderAll();
+}
+$('btnDaten').onclick = () => loadDaten(true);
+const lbl = u => /videos\//.test(u) ? 'Video ' + String(u).split('/').pop().replace(/\.html$/, '') : short(u);
+function renderDaten(){
+  if (!$('datenStand')) return;
+  const ok = d => d && !daten?.err;
+  const zr = m => { const b = Object.values(m.seiten || {}).map(e => e.zeitraum?.bis).filter(Boolean).sort().pop(); return b ? ' · Zahlen bis ' + dm(b) : ''; };
+  const zeile = (name, m) => m ? `<div>✅ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)}${zr(m)}${m.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : ''}</div>`
+    : `<div class="muted">⏳ <b>${name}</b>: noch keine Zahlen (Zugang in dt-daten fehlt noch)</div>`;
+  if (!daten) { $('datenStand').innerHTML = '<span class="muted">Noch nicht geladen.' + (token() ? ' Oben auf „Jetzt laden“ tippen.' : ' Zuerst unter „Mehr“ den Token eintragen.') + '</span>'; }
+  else { const f = [...(daten.google?.fehler || []), ...(daten.bing?.fehler || [])];
+    $('datenStand').innerHTML = (daten.err ? `<div class="err">⚠️ ${esc(daten.err)}</div>` : '') + zeile('Google', daten.google) + zeile('Bing', daten.bing) +
+      (f.length ? `<details data-id="datenFehler"><summary>Hinweise vom Abruf (${f.length})</summary><ul class="s">${f.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></details>` : '') +
+      `<p class="s muted">Zuletzt geladen: ${dtAt(daten.at)}</p>`; }
+  const rows = [];
+  for (const e of Object.values(daten?.google?.seiten || {})) for (const [u, v] of Object.entries(e.index || {})) rows.push([u, v || {}]);
+  rows.sort((a, b) => (a[1].verdict === 'PASS') - (b[1].verdict === 'PASS') || (lbl(a[0]) < lbl(b[0]) ? -1 : 1));
+  const nOk = rows.filter(r => r[1].verdict === 'PASS').length;
+  $('idxTable').innerHTML = rows.length ? `<p class="s muted">${nOk} von ${rows.length} Seiten indexiert. Fehlt eine, in der Search Console „Indexierung beantragen“ (geht nur von Hand).</p><table><tr><th>Seite</th><th>Status</th><th class="n">zuletzt besucht</th></tr>` +
+    rows.map(([u, v]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(lbl(u))}</a></td><td><span class="pill ${v.verdict === 'PASS' ? 'ok' : v.verdict === 'FAIL' ? 'bad' : 'warn'}">${v.verdict === 'PASS' ? 'indexiert' : v.verdict === 'FAIL' ? 'Fehler' : 'nicht indexiert'}</span> <small class="muted">${esc(v.coverageState || '')}</small></td><td class="n">${v.lastCrawlTime ? dm(v.lastCrawlTime.slice(0, 10)) : '–'}</td></tr>`).join('') + '</table>'
+    : '<div class="empty">Kommt mit dem ersten Google-Abruf.</div>';
+  const bs = Object.values(daten?.bing?.seiten || {});
+  $('bingTech').innerHTML = bs.length ? '<table><tr><th>Webseite</th><th class="n">Crawl-Probleme</th><th>Sitemaps</th></tr>' + bs.map(e => `<tr><td>${esc(e.name || e.id || '?')}</td><td class="n">${(e.crawlprobleme || []).length ? '<span class="pill warn">' + e.crawlprobleme.length + '</span>' : '<span class="pill ok">0</span>'}</td><td class="s">${(e.sitemaps || []).map(m => esc(String(m.Url || '').replace(/^https?:\/\/(www\.)?/, '')) + ' – ' + esc(m.Status || '?') + (m.UrlCount != null ? ' (' + fmt(m.UrlCount) + ' Adressen)' : '')).join('<br>') || '–'}</td></tr>`).join('') + '</table>'
+    : '<div class="empty">Kommt mit dem ersten Bing-Abruf.</div>';
+  document.querySelectorAll('#datenStand details[data-id]').forEach(d => { if (ui.open[d.dataset.id]) d.open = true; d.addEventListener('toggle', () => { ui.open[d.dataset.id] = d.open; save(K_UI, ui); }); });
+}
+
 /* ================= YouTube (youtube.json, von Claude gepflegt) ================= */
 const dm = d => d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' : '–';
 async function loadYt(force){
@@ -698,8 +781,11 @@ function renderStart(){
   }
   const todo = [];
   if (!token()) todo.push('🔑 Unter „Mehr“ einen GitHub-Token eintragen, dann oben „Abrufen“.');
-  if (!lastImp) todo.push('🔍 Ersten Google-Export hineinladen (Reiter „Suche“ → „Daten hineinladen“).');
-  else if (Date.now() - new Date(lastImp.at) > 14 * 864e5) todo.push('🔍 Letzter Suchmaschinen-Export ist älter als 2 Wochen – neuen hineinladen.');
+  const autoAt = Math.max(Date.parse(daten?.google?.abgerufen || '') || 0, Date.parse(daten?.bing?.abgerufen || '') || 0);
+  if (daten?.err) todo.push('🤖 Automatischer Abruf (dt-daten): ' + esc(daten.err));
+  if (autoAt) { if (Date.now() - autoAt > 3 * 864e5) todo.push('🤖 Der automatische Abruf (dt-daten) hat seit über 3 Tagen nichts Neues geliefert – bei GitHub unter dt-daten → Actions nachsehen oder Claude fragen.'); }
+  else if (!lastImp) todo.push('🔍 Google/Bing: automatischen Abruf einrichten (Anleitung im Repo dt-daten) oder einen Export hineinladen (Reiter „Suche“).');
+  else if (Date.now() - new Date(lastImp.at) > 14 * 864e5) todo.push('🔍 Letzter Suchmaschinen-Export ist älter als 2 Wochen – neuen hineinladen (oder den automatischen Abruf einrichten).');
   if (!last || Date.now() - new Date(last.at) > 8 * 864e5) todo.push('⚡ Neue Lighthouse-Messung (montags) hineinladen.');
   Object.values(ar).flat().filter(x => x.status === 'completed' && x.conclusion !== 'success').forEach(x => todo.push(`❗ ${WF_NAMES[x.name] || x.name} hatte einen Fehler – <a href="${x.url}" target="_blank" rel="noopener">ansehen</a>.`));
   if (yt && Date.now() - new Date(yt.stand) > 21 * 864e5) todo.push('▶️ YouTube-Zahlen sind älter als 3 Wochen – Claude bei der nächsten Auswertung neu holen lassen.');
@@ -762,10 +848,11 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.4 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.5 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
+if (token() && Date.now() - (daten?.at || 0) > 3 * 3600e3) loadDaten(false);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
