@@ -296,6 +296,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>20.12. – Neuer Hauptchat übernimmt, SEO-Chat archiviert</summary><div class="in">
+      <p>Der Verlauf des SEO-Chats war zu groß geworden. Seit 20.12. ist der <b>Hauptchat</b> zuständig: Auswertungen, SEO, Monitor, Dashboard und die Abstimmung mit den anderen Chats (YouTube, LinkedIn, PlanTube, Pinterest, Große Videos, allgemeine Fragen).</p>
+      <ul class="s">
+        <li>Die geplante Nachkontrolle der Abrufe (21.12., ca. 17 Uhr) läuft jetzt im Hauptchat; die alte im SEO-Chat ist gelöscht.</li>
+        <li>Du kannst den alten SEO-Chat archivieren.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>20.12. – Alle Seiten bei Google, Monitor 2.7.2 zeigt die Sitemaps</summary><div class="in">
       <p>Auf deinen Wunsch „weitermachen, bis es perfekt ist“ hat Claude den Abruf und den Monitor durchgesehen:</p>
       <ul class="s">
@@ -314,6 +322,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
+    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
+         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
+         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
+         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">12</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Projekt.md ein Drittel schlanker, Monitor zeigt das Laden</summary><div class="in">
       <p>Auf deinen Wunsch („damit alles super von den Tokens läuft“):</p>
       <ul class="s">
@@ -321,12 +334,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <li><b>Monitor 2.7.1:</b> oben steht „⏳ Lade Zahlen aus dt-daten …“, solange er beim Öffnen lädt. Schließen in dem Moment schadet nicht – gespeichert wird erst, wenn alles da ist.</li>
       </ul>
     </div></details></div>
-
-    <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
-         das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
-         Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
-         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">11</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
       <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
       <ul class="s">
@@ -1123,6 +1130,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   <div class="card">
     <h2>🤝 Entscheidungen</h2>
     <ul class="s">
+      <li><b>20.12.: Hauptchat statt SEO-Chat.</b> Der SEO-Chat ist archiviert (Verlauf zu groß). Der Hauptchat hat den Überblick über alles und stimmt die anderen Chats ab; er darf nach deiner Freigabe mergen und schreibt in dt-austausch und dt-daten direkt.</li>
       <li>Portugiesisch = Brasilien (pt-BR), Ordner <code>/pt/</code>, <code>hreflang="pt"</code>, das gilt für alle Portugiesisch-Sprecher.</li>
       <li>Englisch = international, Ordner <code>/en/</code>.</li>
       <li><code>x-default</code> = Deutsch.</li>
