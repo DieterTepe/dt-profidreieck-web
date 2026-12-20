@@ -296,6 +296,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>20.12. – Täglicher Abruf startet jetzt um 5:23 Uhr</summary><div class="in">
+      <p>Claude hat wie geplant nachgesehen: Der Abruf in dt-daten sollte jeden Morgen um 6 Uhr laufen. GitHub hat ihn am 19.12. aber erst um 11:41 Uhr gestartet und heute bis 9 Uhr gar nicht. Zur vollen Stunde ist GitHub stark überlastet.</p>
+      <ul class="s">
+        <li>Neue Zeiten: <b>5:23 Uhr</b> (in Deutschland 6:23) und als Ersatz <b>14:47 Uhr</b>. Ein zweiter Lauf schadet nicht.</li>
+        <li>Heute einmal von Hand gestartet, damit die Zahlen frisch sind. Bei der Auswertung um den 21.12. prüft Claude, ob die neuen Zeiten pünktlich kommen. Für dich ist nichts zu tun.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Projekt.md ein Drittel schlanker, Monitor zeigt das Laden</summary><div class="in">
       <p>Auf deinen Wunsch („damit alles super von den Tokens läuft“):</p>
       <ul class="s">
@@ -304,15 +312,6 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
-    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
-      <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
-      <ul class="s">
-        <li><b>GitHub-Historie und Lighthouse kommen jetzt auch in den täglichen Abruf</b> (privates Repo dt-daten). Die Code-Aufrufe reichen damit weiter zurück als GitHubs 14 Tage, die Lighthouse-ZIP brauchst du nicht mehr von Hand. <b>Läuft seit 17:30 Uhr:</b> du hast den Lese-Token „dt-daten-lesen“ angelegt und als Secret eingetragen; deine GitHub-Zahlen seit 31.08. und 4 ältere Lighthouse-Messungen hat Claude aus deiner Monitor-Sicherung übernommen.</li>
-        <li><b>Monitor 2.7:</b> neuer Knopf <b>„7 T“</b> bei Suche und GitHub; der Trend „1. Hälfte → 2. Hälfte“ rechnet jetzt bis zum letzten Datentag (Google hängt ~2 Tage hinterher).</li>
-        <li><b>Hier unter Zahlen:</b> neue Karte „📡 Aktuell aus dem Monitor“ – füllt sich von selbst, sobald du den Monitor auf dem Gerät öffnest.</li>
-        <li>Bewusst weggelassen: „24 Stunden“ (bei uns meist 0–1 Klick) und YouTube automatisch (nicht nötig).</li>
-      </ul>
-    </div></details></div>
 
 
 
@@ -331,7 +330,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
          das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
          Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
          der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">9</span></summary><div class="in">
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">10</span></summary><div class="in">
+    <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
+      <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
+      <ul class="s">
+        <li><b>GitHub-Historie und Lighthouse kommen jetzt auch in den täglichen Abruf</b> (privates Repo dt-daten). Die Code-Aufrufe reichen damit weiter zurück als GitHubs 14 Tage, die Lighthouse-ZIP brauchst du nicht mehr von Hand. <b>Läuft seit 17:30 Uhr:</b> du hast den Lese-Token „dt-daten-lesen“ angelegt und als Secret eingetragen; deine GitHub-Zahlen seit 31.08. und 4 ältere Lighthouse-Messungen hat Claude aus deiner Monitor-Sicherung übernommen.</li>
+        <li><b>Monitor 2.7:</b> neuer Knopf <b>„7 T“</b> bei Suche und GitHub; der Trend „1. Hälfte → 2. Hälfte“ rechnet jetzt bis zum letzten Datentag (Google hängt ~2 Tage hinterher).</li>
+        <li><b>Hier unter Zahlen:</b> neue Karte „📡 Aktuell aus dem Monitor“ – füllt sich von selbst, sobald du den Monitor auf dem Gerät öffnest.</li>
+        <li>Bewusst weggelassen: „24 Stunden“ (bei uns meist 0–1 Klick) und YouTube automatisch (nicht nötig).</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Google-Zahlen kommen jetzt auch automatisch (alle 5 Seiten)</summary><div class="in">
       <p>Das Eintragen des Dienstkontos scheiterte auch um 14:15 Uhr noch an „E-Mail nicht gefunden“. Darum <b>Plan B</b> (ca. 14:15–14:30 Uhr): Du hast unterwegs die „Site Verification API“ eingeschaltet, den Rest hat Claude gemacht.</p>
       <ul class="s">
