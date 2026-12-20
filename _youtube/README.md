@@ -115,8 +115,10 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   einmal) „Rundrohr auf Torsion: Schweißnaht korrekt nach EN 1993-1-8 berechnen“. Y03 hatte er am 14.12.
   in „DT-ProfiSchraube: M16 10.9 Berechnung in der Praxis“ geändert – dabei fiel „VDI 2230“ (wichtigster
   Suchbegriff) weg → nach Absprache von Claude **zurückgestellt** auf den ursprünglichen Titel.
-  Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen. **Titeländerungen macht nur noch
-  Claude im YouTube-Chat** (Dieters Wunsch 14.12.) und trägt sie hier ein (vidIQ
+  Regel: Titel möglichst nur einmal ändern und dann 1–2 Wochen messen. **Titeländerungen macht nur
+  Claude, nicht Dieter von Hand in der App** (Dieters Wunsch 14.12.) – meist im YouTube-Chat; seit 20.12.
+  darf auch der Hauptchat nach Dieters Freigabe direkt ändern (er macht die große Auswertung inkl.
+  YouTube), notfalls jeder Chat im Projekt. Wer ändert, trägt es hier ein (vidIQ
   `vidiq_video_change_history` zeigt den Verlauf).
 - **Tags der Shorts** (16.12.): Dieter hat bei S01–S05 mit vidIQ („Optimieren“) Tags ergänzt (z. B. shorts,
   einfach erklärt, Geometrie/Mathe, mechanik, ingenieur, studium, englische wie mathematics/welding).
