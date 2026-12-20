@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.7.1</title>
+<title>DT-ProfiTools Monitor 2.7.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -72,7 +72,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.1</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.2</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -254,7 +254,7 @@ a{color:var(--accent)}
   <div class="card">
     <h2>Automatisch abrufen</h2>
     <div class="row"><select id="auto"><option value="0">Aus</option><option value="30">Alle 30 Minuten (solange geöffnet)</option><option value="60">Jede Stunde (solange geöffnet)</option></select></div>
-    <p class="s muted">Beim Öffnen wird automatisch abgerufen, wenn der letzte Abruf älter als 6 Stunden ist.</p>
+    <p class="s muted">Beim Öffnen wird automatisch geladen: die Zahlen aus dt-daten, wenn sie älter als 3 Stunden sind, die GitHub-Abrufe direkt, wenn sie älter als 6 Stunden sind.</p>
   </div>
   <div class="card">
     <h2>Datensicherung <button class="info" data-tip="tipBak">i</button></h2>
@@ -335,7 +335,8 @@ function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e
 let hist = load(K_HIST, {});      // GitHub-Historie, Format wie Monitor v1.3.4
 let search = load(K_SEARCH, {rows:{}, queries:{}, pages:{}, imports:[]});
 let lh = load(K_LH, {runs:[]});
-let ui = load(K_UI, {open:{}, tab:'t-start', range:90, ghRange:'14', src:'all', site:'all', ghRepo:'all', lastFetch:0});
+// Grundwerte immer ergänzen (seit 2.7.2) – fehlt in einem gespeicherten Stand ein Feld, gibt es sonst einen Fehler beim Start
+let ui = Object.assign({open:{}, tab:'t-start', range:90, ghRange:'14', src:'all', site:'all', ghRepo:'all', lastFetch:0}, load(K_UI, {}));
 let yt = load(K_YT, null);
 let daten = load(K_DATEN, null);   // Stand und Hinweise des automatischen Abrufs (dt-daten)
 let autoRuns = {}; let busy = false;
@@ -827,7 +828,7 @@ function renderDaten(){
   const ok = d => d && !daten?.err;
   const zr = m => { const b = Object.values(m.seiten || {}).map(e => e.zeitraum?.bis).filter(Boolean).sort().pop(); return b ? ' · Zahlen bis ' + dm(b) : ''; };
   // Abruf lief, aber noch keine Webseite freigegeben (z. B. Google-Dienstkonto noch nicht in der Search Console) → nicht als ✅ zeigen
-  const zeile = (name, m) => m && !Object.keys(m.seiten || {}).length ? `<div>⏳ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)} – aber noch <b>keine Webseite freigegeben</b>${name === 'Google' ? ' (Search Console → Einstellungen → Nutzer und Berechtigungen)' : ''}. Bis dahin zeigen die Grafiken deine Exporte.</div>`
+  const zeile = (name, m) => m && !Object.keys(m.seiten || {}).length ? `<div>⏳ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)} – aber <b>keine Webseite geliefert</b>${name === 'Google' ? ' (Zugang des Dienstkontos prüfen – Claude fragen, Plan B in dt-daten)' : ''}. Bis dahin zeigen die Grafiken deine Exporte.</div>`
     : m ? `<div>✅ <b>${name}</b>: abgerufen ${dtAt(m.abgerufen)}${zr(m)}${m.fehler?.length ? ` · <span class="pill warn">${m.fehler.length} Hinweis${m.fehler.length > 1 ? 'e' : ''}</span>` : ''}</div>`
     : `<div class="muted">⏳ <b>${name}</b>: noch keine Zahlen (Zugang in dt-daten fehlt noch)</div>`;
   if (!daten) { $('datenStand').innerHTML = '<span class="muted">Noch nicht geladen.' + (token() ? ' Oben auf „Jetzt laden“ tippen.' : ' Zuerst unter „Mehr“ den Token eintragen.') + '</span>'; }
@@ -846,6 +847,12 @@ function renderDaten(){
   $('idxTable').innerHTML = rows.length ? `<p class="s"><b>${nOk} von ${rows.length}</b> Seiten indexiert<span class="muted"> – fehlt eine, in der Search Console „Indexierung beantragen“ (geht nur von Hand).</span></p><div class="bar" style="margin-bottom:10px"><i style="width:${nOk / rows.length * 100}%"></i></div><table><tr><th>Seite</th><th>Status</th><th class="n">zuletzt besucht</th></tr>` +
     rows.map(([u, v]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(lbl(u))}</a></td><td><span class="pill ${v.verdict === 'PASS' ? 'ok' : v.verdict === 'FAIL' ? 'bad' : 'warn'}">${v.verdict === 'PASS' ? 'indexiert' : v.verdict === 'FAIL' ? 'Fehler' : 'nicht indexiert'}</span> <small class="muted">${esc(v.coverageState || '')}</small></td><td class="n">${v.lastCrawlTime ? dm(v.lastCrawlTime.slice(0, 10)) : '–'}</td></tr>`).join('') + '</table>'
     : '<div class="empty">Kommt mit dem ersten Google-Abruf.</div>';
+  // Sitemaps bei Google: wann zuletzt gelesen. „wartet“ kommt bei den github.io-Seiten oft vor und ist unkritisch, solange die Seiten indexiert sind.
+  const gsm = Object.values(daten?.google?.seiten || {}).flatMap(e => (e.sitemaps || []).map(m => [e.name || e.id || '?', m]));
+  if (gsm.length) $('idxTable').insertAdjacentHTML('beforeend', '<p class="s" style="margin-top:10px"><b>Sitemaps bei Google</b></p><table><tr><th>Sitemap</th><th>Status</th><th class="n">gelesen</th></tr>' +
+    gsm.map(([n, m]) => { const f = +m.errors || 0, w = +m.warnings || 0, st = f ? `<span class="pill bad">${f} Fehler</span>` : m.lastDownloaded ? `<span class="pill ok">OK</span>${w ? ` <span class="pill warn">${w} Warnung${w > 1 ? 'en' : ''}</span>` : ''}` : m.isPending ? '<span class="pill warn">wartet</span>' : '–';
+      return `<tr><td style="overflow-wrap:anywhere">${esc(String(m.path || '').split('/').filter(Boolean).pop() || n)}</td><td>${st}</td><td class="n">${m.lastDownloaded ? dm(m.lastDownloaded.slice(0, 10)) : '–'}</td></tr>`; }).join('') +
+    '</table><p class="s muted">„wartet“: Google hat die Sitemap noch nicht neu gelesen. Unkritisch, solange die Seiten oben indexiert sind – die Seiten findet Google auch über die Links.</p>');
   const bs = Object.values(daten?.bing?.seiten || {});
   $('bingTech').innerHTML = bs.length ? '<table><tr><th>Webseite</th><th class="n">Crawl-Probleme</th><th>Sitemaps</th></tr>' + bs.map(e => `<tr><td>${esc(e.name || e.id || '?')}</td><td class="n">${(e.crawlprobleme || []).length ? '<span class="pill warn">' + e.crawlprobleme.length + '</span>' : '<span class="pill ok">0</span>'}</td><td class="s" style="overflow-wrap:anywhere">${(e.sitemaps || []).map(m => esc(String(m.Url || '').split('/').filter(Boolean).pop() || '?') + ' – ' + esc(m.Status === 'Success' ? 'OK' : m.Status || '?') + (m.UrlCount != null ? ' (' + fmt(m.UrlCount) + ' Adressen)' : '')).join('<br>') || '–'}</td></tr>`).join('') + '</table>'
     : '<div class="empty">Kommt mit dem ersten Bing-Abruf.</div>';
@@ -921,11 +928,12 @@ function renderStart(){
   const autoAt = Math.max(Date.parse(daten?.google?.abgerufen || '') || 0, Date.parse(daten?.bing?.abgerufen || '') || 0);
   if (daten?.err) todo.push('🤖 Automatischer Abruf (dt-daten): ' + esc(daten.err));
   if (daten && !daten.err && 'github' in daten && !daten.github) todo.push('🔑 GitHub-Historie und Lighthouse automatisch: in dt-daten den Lese-Token <b>GH_TRAFFIC_TOKEN</b> eintragen (README in dt-daten, Schritt 4). Dann zeigen Handy und Tablet dieselben Zahlen.');
-  if (daten?.google && !Object.keys(daten.google.seiten || {}).length) todo.push('🔑 Google: Dienstkonto <b>gsc-abruf@dt-daten.iam.gserviceaccount.com</b> in der Search Console bei allen 5 Webseiten als Nutzer „Eingeschränkt“ eintragen (Einstellungen → Nutzer und Berechtigungen). Bis dahin kommen die Google-Zahlen nur aus Exporten.');
-  if (autoAt) { if (Date.now() - autoAt > 3 * 864e5) todo.push('🤖 Der automatische Abruf (dt-daten) hat seit über 3 Tagen nichts Neues geliefert – bei GitHub unter dt-daten → Actions nachsehen oder Claude fragen.'); }
+  if (daten?.google && !Object.keys(daten.google.seiten || {}).length) todo.push('🔑 Google liefert keine Webseite – das Dienstkonto <b>gsc-abruf</b> ist dort wohl nicht mehr Inhaber. Claude fragen (Plan B in dt-daten, Werkzeug „Google-Inhaber bestätigen“). Bis dahin kommen die Google-Zahlen nur aus Exporten.');
+  if (autoAt) { if (Date.now() - autoAt > 2 * 864e5) todo.push('🤖 Der automatische Abruf (dt-daten) hat seit über 2 Tagen nichts Neues geliefert (geplant 2× täglich) – bei GitHub unter dt-daten → Actions nachsehen oder Claude fragen.'); }
   else if (!lastImp) todo.push('🔍 Google/Bing: automatischen Abruf einrichten (Anleitung im Repo dt-daten) oder einen Export hineinladen (Reiter „Suche“).');
   else if (Date.now() - new Date(lastImp.at) > 14 * 864e5) todo.push('🔍 Letzter Suchmaschinen-Export ist älter als 2 Wochen – neuen hineinladen (oder den automatischen Abruf einrichten).');
-  if (!last || Date.now() - new Date(last.at) > 8 * 864e5) todo.push('⚡ Neue Lighthouse-Messung (montags) hineinladen.');
+  if (daten?.lighthouse) { if (!last || Date.now() - new Date(last.at) > 10 * 864e5) todo.push('⚡ Seit über 10 Tagen keine neue Lighthouse-Messung – der Montagslauf kam nicht. Claude fragen oder bei GitHub dt-profidreieck-web → Actions → Lighthouse → Run workflow.'); }
+  else if (!last || Date.now() - new Date(last.at) > 8 * 864e5) todo.push('⚡ Neue Lighthouse-Messung (montags) hineinladen.');
   Object.values(ar).flat().filter(x => x.status === 'completed' && x.conclusion !== 'success').forEach(x => todo.push(`❗ ${WF_NAMES[x.name] || x.name} hatte einen Fehler – <a href="${x.url}" target="_blank" rel="noopener">ansehen</a>.`));
   if (yt && Date.now() - new Date(yt.stand) > 21 * 864e5) todo.push('▶️ YouTube-Zahlen sind älter als 3 Wochen – Claude bei der nächsten Auswertung neu holen lassen.');
   if (!ui.lastBackup || Date.now() - ui.lastBackup > 30 * 864e5) todo.push('💾 Daten sichern (unter „Mehr“) – letzte Sicherung ' + (ui.lastBackup ? 'vor über 30 Tagen' : 'noch nie') + '.');
@@ -989,7 +997,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.7.1 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.7.2 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
