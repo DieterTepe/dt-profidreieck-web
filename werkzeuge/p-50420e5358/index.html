@@ -204,7 +204,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>🔗 Schnellzugriff</h2>
     <ul>
       <li><a href="https://dt-profidreieck.de/" target="_blank" rel="noopener">Hauptseite dt-profidreieck.de</a></li>
-      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.7.1</a> <span class="muted s">(deine Besucherzahlen)</span></li>
+      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.7.2</a> <span class="muted s">(deine Besucherzahlen)</span></li>
       <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
       <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
       <li><a href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener">Deine Repos auf GitHub</a></li>
@@ -296,6 +296,16 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>20.12. – Alle Seiten bei Google, Monitor 2.7.2 zeigt die Sitemaps</summary><div class="in">
+      <p>Auf deinen Wunsch „weitermachen, bis es perfekt ist“ hat Claude den Abruf und den Monitor durchgesehen:</p>
+      <ul class="s">
+        <li><b>Alle 25 Seiten aus den Sitemaps sind bei Google indexiert</b> (Abruf vom 20.12.), auch info.html. Die Sitemap der Hauptseite hat Google am 17.12. gelesen – „Sitemap noch einmal senden“ ist <b>nicht mehr nötig</b>, diese Aufgabe ist erledigt.</li>
+        <li><b>Monitor 2.7.2:</b> unter „Suche → Indexstatus bei Google“ stehen jetzt auch die Sitemaps. Die 4 Startseiten-Sitemaps zeigen „wartet“ (Google hat sie seit dem 6.12. nicht neu gelesen) – unkritisch, die Seiten sind trotzdem alle indexiert.</li>
+        <li>Die Hinweise auf der Startseite passen jetzt zum automatischen Abruf: Warnung schon nach 2 Tagen ohne neue Zahlen, Lighthouse-Hinweis nur, wenn die Montagsmessung ausbleibt, alte Texte von vor Plan B entfernt.</li>
+        <li>Gesehen: GitHub startet geplante Läufe bei dir oft viele Stunden später (die Montags-Messungen kamen 12–20 Stunden zu spät). Für die Zahlen egal – Google liefert sie ohnehin 2–3 Tage später. Deshalb läuft der Abruf zweimal am Tag. Für dich ist nichts zu tun.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>20.12. – Täglicher Abruf startet jetzt um 5:23 Uhr</summary><div class="in">
       <p>Claude hat wie geplant nachgesehen: Der Abruf in dt-daten sollte jeden Morgen um 6 Uhr laufen. GitHub hat ihn am 19.12. aber erst um 11:41 Uhr gestartet und heute bis 9 Uhr gar nicht. Zur vollen Stunde ist GitHub stark überlastet.</p>
       <ul class="s">
@@ -312,25 +322,11 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
-
-
-
-    <div class="tl"><span class="dot"></span><details><summary>19.12. – Google- und Bing-Zahlen kommen jetzt automatisch</summary><div class="in">
-      <p>Nach deinen zwei Vorlagen gemeinsam geplant und gebaut: Ein neues <b>privates Repo dt-daten</b> holt <b>jeden Morgen um 6 Uhr</b> die Zahlen aus der Google Search Console und den Bing Webmaster Tools – kostenlos, ohne Windsor.</p>
-      <ul class="s">
-        <li><b>Google:</b> Klicks, Impressionen, Position je Tag (beim ersten Mal 16 Monate zurück), Suchbegriffe, Seiten, Länder, Geräte, Video-Treffer, Sitemaps und der <b>Indexstatus jeder Seite</b>.</li>
-        <li><b>Bing:</b> Klicks und Impressionen je Tag, Suchbegriffe, Seiten, Crawl-Probleme, Sitemaps.</li>
-        <li><b>Monitor 2.5</b> lädt die Zahlen von selbst (Bereich „Suche“). Claude liest sie für die Auswertungen – Exporte von Hand nicht mehr nötig.</li>
-        <li>IndexNow lief schon vorher und bleibt. „Indexierung beantragen“ geht bei Google nur von Hand.</li>
-      </ul>
-      <p class="s"><b>Dein Teil (Aufgaben auf der Startseite):</b> Bing-Schlüssel und Google-Zugang als Secrets in dt-daten eintragen, Monitor-Token ergänzen – Schritt für Schritt in der README von dt-daten.</p>
-    </div></details></div>
-
     <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
          das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
          Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
          der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">10</span></summary><div class="in">
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">11</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>19.12. abends – Monitor 2.7: gleiche Zahlen auf Handy und Tablet</summary><div class="in">
       <p>Deine Idee vom Weihnachtsmarkt 🎄: Handy und Tablet sollen dieselben Zahlen zeigen, und das Dashboard die aktuellen. Claude hat entschieden und gebaut:</p>
       <ul class="s">
@@ -359,6 +355,17 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <li><b>Monitor 2.6</b> (Bereich „Suche“): Grafiken passen sich der Bildschirmbreite an (am Handy lesbar), neu: <b>7-Tage-Schnitt</b>, <b>Position bei Google</b> je Webseite (Seite 1 grün), <b>Webseiten im Vergleich</b>, <b>🎯 Chancen</b> (Suchbegriffe auf Platz 8–20), <b>Bing – Seiten im Index</b>; Positionen farbig, alle Suchbegriffe aufklappbar, bei kleinen Zahlen keine irreführenden Prozente mehr.</li>
       </ul>
     </div></details></div>
+    <div class="tl"><span class="dot"></span><details><summary>19.12. – Google- und Bing-Zahlen kommen jetzt automatisch</summary><div class="in">
+      <p>Nach deinen zwei Vorlagen gemeinsam geplant und gebaut: Ein neues <b>privates Repo dt-daten</b> holt <b>jeden Morgen um 6 Uhr</b> die Zahlen aus der Google Search Console und den Bing Webmaster Tools – kostenlos, ohne Windsor.</p>
+      <ul class="s">
+        <li><b>Google:</b> Klicks, Impressionen, Position je Tag (beim ersten Mal 16 Monate zurück), Suchbegriffe, Seiten, Länder, Geräte, Video-Treffer, Sitemaps und der <b>Indexstatus jeder Seite</b>.</li>
+        <li><b>Bing:</b> Klicks und Impressionen je Tag, Suchbegriffe, Seiten, Crawl-Probleme, Sitemaps.</li>
+        <li><b>Monitor 2.5</b> lädt die Zahlen von selbst (Bereich „Suche“). Claude liest sie für die Auswertungen – Exporte von Hand nicht mehr nötig.</li>
+        <li>IndexNow lief schon vorher und bleibt. „Indexierung beantragen“ geht bei Google nur von Hand.</li>
+      </ul>
+      <p class="s"><b>Dein Teil (Aufgaben auf der Startseite):</b> Bing-Schlüssel und Google-Zugang als Secrets in dt-daten eintragen, Monitor-Token ergänzen – Schritt für Schritt in der README von dt-daten.</p>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>19.12. – Projekt.md gekürzt</summary><div class="in">
       <p>Auf deinen Wunsch hat Claude Doppeltes aus <b>Projekt.md</b> entfernt – nichts ist verloren, alles steht an genau einer Stelle:</p>
       <ul class="s">
@@ -428,7 +435,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 
   <div class="card">
-    <h2>📈 Traffic-Monitor 2.7.1</h2>
+    <h2>📈 Traffic-Monitor 2.7.2</h2>
     <p><a href="../m-1cd737239a/">Monitor öffnen</a> <span class="pill warn">versteckt – nicht weitergeben</span></p>
     <details><summary>Was kann der Monitor?</summary><div class="in">
       <ul>
@@ -437,6 +444,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <li><b>GitHub:</b> Aufrufe, Herkunft, beliebte Seiten – <b>seit 2.7</b> sichert der tägliche Abruf in dt-daten die Historie (seit 31.08.), damit Handy und Tablet dasselbe zeigen</li>
         <li><b>YouTube</b> (neu in 2.4): Aufrufe pro Tag, alle Videos und Shorts, Herkunft der Zuschauer, Entwicklung – die Zahlen legt Claude bei jeder Auswertung ab, du musst nichts hineinladen</li>
         <li><b>Lighthouse:</b> Verlauf je Seite – <b>seit 2.7</b> automatisch aus dt-daten; die ZIP von Hand nur noch als Ersatzweg</li>
+        <li><b>2.7.2:</b> unter „Suche → Indexstatus“ stehen auch die <b>Sitemaps bei Google</b> (wann zuletzt gelesen); die Hinweise auf der Startseite passen zum automatischen Abruf (Warnung, wenn 2 Tage nichts Neues kam; Lighthouse-Hinweis nur, wenn die Montagsmessung ausbleibt)</li>
         <li><b>2.7.1:</b> oben erscheint „⏳ Lade Zahlen …“, solange der Monitor beim Öffnen die Zahlen holt – Schließen in dem Moment schadet nicht, gespeichert wird erst am Ende</li>
         <li><b>Neu in 2.7:</b> Knopf „7 T“ bei Suche und GitHub; die Karte „📡 Aktuell aus dem Monitor“ hier unter Zahlen füllt sich von selbst</li>
         <li><b>Mehr:</b> Token, Sicherung, Speicherbelegung, „Daten zurücksetzen“ und Erklärungen zum Aufklappen</li>
@@ -1166,7 +1174,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 <script>
 "use strict";
-const STAND = "19.12.2026";
+const STAND = "20.12.2026";
 document.getElementById("stand").textContent = "Stand " + STAND;
 
 /* ---------- Wörterbuch ---------- */
