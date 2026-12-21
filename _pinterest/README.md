@@ -4,7 +4,7 @@ Stand: 07.12.2026 (neu geordnet) · Besitzer: Dieter Tepe
 
 **Dies ist die einzige Stelle für die ausführlichen Pinterest-Angaben und -Regeln.** `Projekt.md`
 im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher. Zahlen der Pins
-(Impressionen, Klicks, Speicherungen) stehen in `Auswertung-SEO.md`, der Verlauf in `Erledigt.md`.
+(Impressionen, Klicks, Speicherungen) stehen in `Auswertung-SEO.md`, der Verlauf in `Verlauf.md`.
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
@@ -73,6 +73,6 @@ Im Projekt-Dashboard (`werkzeuge/p-50420e5358/index.html`) die Liste `PINS` im S
   `/pt/`-Startseite, gleicher Stil, Bilder mit `?lang=pt`; Plan, Bilder und Anlegen in einem
   Schritt freigegeben („komplett frei“), ohne Test-Pin. **Keine PT-Video-Pins**, weil die
   Videoseiten nur Deutsch sind.
-- **9.12. – Videos vorerst nur auf Deutsch** (Dieters Entscheidung, Gründe in `Projekt.md` →
-  Entscheidungen): keine EN/PT-Fassungen der Videos, deshalb auch **keine EN/PT-Video-Pins**.
+- **9.12. – Videos vorerst nur auf Deutsch** (Dieters Entscheidung, Gründe in
+  `Entscheidungen.md`): keine EN/PT-Fassungen der Videos, deshalb auch **keine EN/PT-Video-Pins**.
   Neu prüfen frühestens nach der Auswertung im März 2027.
