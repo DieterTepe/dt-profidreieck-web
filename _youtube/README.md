@@ -8,10 +8,10 @@ im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist
 
 **Was woanders steht (nicht hier doppeln):**
 - Videoseiten-Adressen, YouTube-Links und Veröffentlichungs-Status je Video, Kanal-Adresse,
-  Windsor-Konten und alle Konnektoren: `Projekt.md` (Abschnitte 1 und 3).
+  Windsor-Konten und alle Konnektoren: `Webseiten.md` und `Zugaenge.md`.
 - Zahlen (Aufrufe, Abonnenten, Google-Treffer der Videoseiten) und Begriffs-Tabelle für Titel
   und Beschreibungen: `Auswertung-SEO.md`.
-- Was wann erledigt wurde: `Erledigt.md`.
+- Was wann erledigt wurde: `Verlauf.md` (bis 21.12.2026 `Erledigt.md` und Archive).
 
 **Der Ordner ist nicht öffentlich.** Weil sein Name mit `_` beginnt, veröffentlicht
 GitHub Pages ihn nicht (wie `_sprachen/`). Er taucht also weder auf dt-profidreieck.de
@@ -56,8 +56,8 @@ noch in Suchmaschinen auf.
   Beispiel auf der Videoseite.
 - **Nach dem Einbau:** Videoseite in der Search Console zur Indexierung beantragen (Bing läuft
   automatisch über IndexNow).
-- **Sprachen:** **Vorerst nur Deutsch** (Dieters Entscheidung 9.12., Gründe in `Projekt.md` →
-  Entscheidungen): keine EN/PT-Fassungen der vorhandenen Videos. Technisch ginge es (Programm per
+- **Sprachen:** **Vorerst nur Deutsch** (Dieters Entscheidung 9.12., Gründe in
+  `Entscheidungen.md`): keine EN/PT-Fassungen der vorhandenen Videos. Technisch ginge es (Programm per
   `?lang=` umstellen, dann auch Datenschutz-Hinweis auf Englisch). Später eher längere Videos mit
   gesprochener Erklärung, dann mit eigener Sprachfassung; neu prüfen frühestens März 2027.
   Shorts nur Deutsch oder möglichst ohne Text (Aufgabe, Zahlen, Ergebnis).
@@ -81,7 +81,7 @@ noch in Suchmaschinen auf.
 
 ## Dateien je Video
 
-Videoseite, YouTube-Link und Status stehen in `Projekt.md` (Abschnitt 1). Inhalt, Ziel-Suchbegriffe
+Videoseite, YouTube-Link und Status stehen in `Webseiten.md` (Abschnitt 1). Inhalt, Ziel-Suchbegriffe
 und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 
 | Nr. | Video | Ersetzt | Datei auf der Webseite | Werkzeuge |
@@ -151,7 +151,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   umbenennt. Claude legt per `vidiq_social_post_draft_create` den YouTube-Beitrag an (Titel,
   Beschreibung, Schlagwörter, Kategorie, Sichtbarkeit) und veröffentlicht nach Freigabe
   (`vidiq_social_post_publish`). Seit 12.12.2026 vidIQ-Tarif **Max** (6.000 Credits/Monat, neu am 12.); Upload-Tageslimit: siehe oben (Max: keine Grenze gemeldet; gratis waren es 3 pro Tag, Neustart 8 Uhr Lissabon). Claudes
-  Umgebung erreicht den vidIQ-Speicher nicht direkt. Vorschaubild austauschen
+  Umgebung erreicht den vidIQ-Speicher nicht direkt (`storage.googleapis.com` gesperrt, geprüft
+  21.12.) → Videos in `dt-austausch/videos/` legen, Dieter lädt sie herunter und wählt sie im
+  vidIQ-Fenster (geht auch am Handy). Playlists und Kategorie trägt Dieter in der App ein. Vorschaubild austauschen
   (`update_video_thumbnail`) noch nicht getestet.
 - **Ausweichweg:** Dieter lädt die MP4 in der Studio-App als „Privat“ hoch → kopiert den Link →
   Claude setzt per vidIQ (`vidiq_update_video`) Titel, Beschreibung, Tags und Sichtbarkeit; die
@@ -161,7 +163,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   Sichtbarkeit: `vidiq_update_video`; Vorschaubild: `vidiq_update_video_thumbnail`; Antworten auf
   Kommentare: `vidiq_reply_to_comment`) – jeweils nur nach Dieters ausdrücklicher Freigabe.
   **Windsor ist für YouTube nicht mehr verbunden** (Windsor ab 19.12. im Gratis-Tarif, nur
-  Pinterest; Stand und Gründe: `Projekt.md` Abschnitt 3).
+  Pinterest; Stand und Gründe: `Zugaenge.md`).
 - **Beschreibungs-Schema:** Aufgabe · Ergebnis · Kapitel · Testversion-Link · Preis Vollversion ·
   „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ · Impressum/Datenschutz.
 - **Kapitel:** erster Zeitstempel 0:00, jedes Kapitel ≥ 10 s.

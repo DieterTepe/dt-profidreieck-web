@@ -4,7 +4,7 @@ Stand: 17.12.2026 (L01 erschienen 15.12., L02 erschienen 17.12., je 8:01 Uhr DE)
 
 **Dies ist die einzige Stelle für die ausführlichen LinkedIn-Regeln und die Beitragsliste.**
 `Projekt.md` im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher.
-Zahlen (Impressionen, Reaktionen, Klicks) stehen später in `Auswertung-SEO.md`, der Verlauf in `Erledigt.md`.
+Zahlen (Impressionen, Reaktionen, Klicks) stehen später in `Auswertung-SEO.md`, der Verlauf in `Verlauf.md`.
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
@@ -22,7 +22,7 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 ## Regeln
 
 - **Claude legt nur Entwürfe an.** Veröffentlichen oder Planen (`publish_at`) erst nach Dieters
-  ausdrücklicher Freigabe je Beitrag. Kein automatisches Posten (Entscheidung 3.12. in `Projekt.md`).
+  ausdrücklicher Freigabe je Beitrag. Kein automatisches Posten (Entscheidung 3.12. in `Entscheidungen.md`).
 - **Nur echte Rechenbeispiele** aus den Programmen bzw. von den Startseiten/Videos (Zahlen wie in
   `_pinterest/pins.json` und `_youtube/videoliste.md`). Keine erfundenen Zahlen, keine KI-Fantasie-Formeln.
 - **Link in den ersten Kommentar** (Typefully `settings.first_comment`), im Text nur „Video mit Rechenweg: Link im ersten Kommentar.“ (LinkedIn zeigt Beiträge mit Link im Text seltener).

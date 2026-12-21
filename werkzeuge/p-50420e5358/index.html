@@ -13,9 +13,11 @@
 <!--
   DT-ProfiTools Projekt-Dashboard – nur fuer Dieter. Nicht verlinken.
   Quellen (Claude-Projekt "Ueberarbeiten", Stand siehe STAND unten; jede Angabe steht nur an einer Stelle):
-    Start, Seiten, Verlauf  -> Projekt.md (Verlauf ausfuehrlich: Erledigt.md)
-    Entscheidungen (Karte)  -> Entscheidungen.md (seit 19.12., Kurzliste in Projekt.md Abschnitt 5)
-    Konnektoren-Tabelle     -> Zugaenge.md (seit 19.12., Kurzfassung in Projekt.md Abschnitt 3)
+    PFLEGE NUR MIT _dashboard/pflege.py (--help) - diese Datei nie ganz lesen, sie ist sehr gross.
+    Start, Verlauf          -> Projekt.md, Plaene.md, Verlauf.md
+    Seiten                  -> Webseiten.md
+    Entscheidungen (Karte)  -> Entscheidungen.md
+    Konnektoren-Tabelle     -> Zugaenge.md
     Zahlen, Begriffs-Tabelle -> Auswertung-SEO.md
     Werkzeuge, Woerterbuch   -> Anleitung.md
     Pins (Liste PINS)        -> _pinterest/pins.json, Pflege: _pinterest/README.md (Repo)
@@ -299,6 +301,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>21.12. nachts – Projekt aufgeräumt: jeder Chat braucht weniger Tokens</summary><div class="in">
+      <ul class="s">
+        <li>Jeder Chat liest vor jeder Arbeit <b>Projekt.md</b>. Sie enthält jetzt nur noch, was immer gebraucht wird. Der Rest liegt in eigenen Dokumenten, die nur bei Bedarf gelesen werden. Es ging nichts verloren.</li>
+        <li>Für dieses Dashboard gibt es ein kleines Werkzeug. Die Chats tragen Ereignisse, Termine und deine Aufgaben damit ein, ohne die ganze große Datei zu lesen.</li>
+        <li>Neue Regel für alle Chats: erst alles erledigen, dann einmal gesammelt eintragen.</li>
+        <li><b>Zeitliche Aufgaben</b> laufen jetzt nacheinander, damit sich zwei Chats nicht in die Quere kommen.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>21.12. spät – YouTube-Grafiken, farbiges Aufklappen, deine Aufgaben mit Datum</summary><div class="in">
       <ul class="s">
         <li><b>YouTube</b> (Zahlen → „▶️ YouTube“): woher die Zuschauer kommen, Rangliste aller Videos und Shorts, und wie lange die Leute dranbleiben.</li>
@@ -314,15 +324,15 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <p>Geplante Prüfung: Am 20.12. und 21.12. kam jeden Tag mindestens ein automatischer Abruf, alle erfolgreich – nur ein paar Stunden später als geplant (bei GitHub normal). Die Zahlen sind damit jeden Tag frisch, es braucht keinen Ersatz.</p>
     </div></details></div>
 
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">8</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. – Zwei neue Shorts eingeplant (23. und 26.12.)</summary><div class="in">
       <ul class="s"><li><b>S06 Diagonalstrebe</b> (Dreieck): Pfosten 900, Riegel 1600 → Strebe 1835,76 mm, Sägewinkel 29,36° – online Mi 23.12., 17 Uhr.</li>
       <li><b>S07 Konsole – welches a-Maß?</b> (Schweißnaht): I 100 × 200, S355, 35 kNm + 40 kN → a = 3 mm – online Sa 26.12., 17 Uhr.</li>
       <li>In der Art der bestlaufenden Shorts S01/S04 (Vorschlag der Auswertung). Zielgruppe und Playlists hast du gesetzt. Die Kommentare (DE + 🇬🇧 + 🇧🇷) schickt dir Claude jeweils um 17:05 Uhr im YouTube-Chat.</li></ul>
     </div></details></div>
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">7</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. – Neue Grafik im Dashboard, Termine für alle Chats</summary><div class="in">
       <ul class="s">
         <li><b>Grafik:</b> unter Zahlen → „📈 Entwicklung als Grafik“ siehst du jetzt Balken pro Woche – Google (farbig je Webseite) und YouTube. Seit dem Abend auch <b>Pinterest</b> (pro Tag, farbig je Sprache) und <b>LinkedIn</b> (je Beitrag, L03–L05 schon als „geplant“). Claude füllt alles bei jeder Auswertung neu.</li>
@@ -348,7 +358,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <!-- Pflege-Regel: Neues Ereignis oben einfügen. Sichtbar bleiben die 3 neuesten;
          das 4. wandert in „Ältere Ereignisse“ (ganz oben einfügen, Zähler anpassen).
          Wachsen die älteren Ereignisse auf etwa 15, auf die neuesten 3 kürzen (Dieters Entscheidung 17.12.) –
-         der Rest steht ausführlich in Erledigt.md und den Archiven Erledigt-alt-N.md im Claude-Projekt. -->
+         macht _dashboard/pflege.py von selbst. -->
     <div class="tl"><span class="dot"></span><details><summary>20.12. – YouTube: wer was macht</summary><div class="in">
       <ul class="s"><li>Die <b>große Auswertung</b> macht der Hauptchat komplett, auch YouTube. Schlägt er YouTube-Änderungen vor, darf er sie nach deiner Freigabe gleich umsetzen.</li>
       <li>YouTube <b>planen und ändern</b> machst du meist im YouTube-Chat – jeder Chat kennt aber alles und darf es notfalls auch erledigen.</li>
@@ -377,9 +387,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <li>Heute einmal von Hand gestartet, damit die Zahlen frisch sind. Bei der Auswertung um den 21.12. prüft Claude, ob die neuen Zeiten pünktlich kommen. Für dich ist nichts zu tun.</li>
       </ul>
     </div></details></div>
-    <p class="s muted">Noch ältere Ereignisse: siehe <code>Erledigt.md</code> und die Archive <code>Erledigt-alt-N.md</code> im Claude-Projekt.</p>
+    <p class="s muted">Noch ältere Ereignisse: siehe <code>Verlauf.md</code>, <code>Erledigt.md</code> und die Archive im Claude-Projekt.</p>
     </div></details>
-    <div class="erkl"><b>Ganzer Verlauf als Text:</b> Alles Erledigte steht ausführlich im Projekt-Dokument <b>„Erledigt.md“</b> im Claude-Projekt „Überarbeiten“ (neueste Einträge oben); ältere Einträge in den Archiven <b>„Erledigt-alt-1.md“</b> usw.</div>
+    <div class="erkl"><b>Ganzer Verlauf als Text:</b> Alles Erledigte steht ausführlich im Projekt-Dokument <b>„Verlauf.md“</b> im Claude-Projekt „Überarbeiten“ (ab 21.12.2026 abends); früheres in <b>„Erledigt.md“</b> und den Archiven <b>„Erledigt-alt-1.md“</b> bis <b>„-3.md“</b>.</div>
   </div>
 
   <div class="card">
@@ -936,7 +946,19 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
     <h3>Claude</h3>
     <details><summary>Claude-Projekt „Überarbeiten“</summary><div class="in">
-      <p>Ein Ordner in Claude mit den Projekt-Dokumenten: <b>Projekt.md</b> (aktueller Stand, Regeln, Aufgaben, Kurzliste der Entscheidungen – wird immer gelesen; seit 19.12. schlanker), <b>Zugaenge.md</b> und <b>Entscheidungen.md</b> (seit 19.12.: Zugänge im Einzelnen bzw. alle Entscheidungen mit Begründung – nur bei Bedarf gelesen), <b>Auswertung-SEO.md</b> (alle Zahlen, Ausgangswerte, Suchbegriffe, Text-Entwürfe), <b>Erledigt.md</b> (Verlauf und erledigte Aufgaben – die 3 neuesten Einträge; Älteres seit 12.12. in den Archiven <b>Erledigt-alt-1.md</b> usw., die nicht mehr geändert werden) und <b>Anleitung.md</b> (seit 7.12.: alle Werkzeuge einfach erklärt und das Wörterbuch) und <b>PlanTube.md</b> (seit 9.12.: Plan für die YouTube-Kommentare, Start ab Februar 2027). Jeder neue Chat im Projekt kann alle lesen; welches wann gelesen wird, steht oben in Projekt.md. Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
+      <p>Ein Ordner in Claude mit den Projekt-Dokumenten. Jeder Chat liest immer nur <b>Projekt.md</b> (Regeln, Stand, nächste Aufgaben) und den Rest nur, wenn er ihn braucht – das spart Tokens:</p>
+      <ul class="s">
+        <li><b>Webseiten.md</b>: alle Adressen und Regeln für die Seiten</li>
+        <li><b>Plaene.md</b>: Einzelheiten zu den nächsten Aufgaben und Ideen für später</li>
+        <li><b>Monitor-Dashboard.md</b>: wie Monitor und Dashboard gepflegt werden</li>
+        <li><b>Entscheidungen.md</b>: was entschieden ist und warum</li>
+        <li><b>Zugaenge.md</b>: Konten und Konnektoren</li>
+        <li><b>Auswertung-SEO.md</b>: alle Zahlen und Suchbegriffe</li>
+        <li><b>Verlauf.md</b>: was erledigt wurde (ab 21.12.2026 abends, früher <b>Erledigt.md</b> und Archive)</li>
+        <li><b>Anleitung.md</b>: Werkzeuge einfach erklärt, Wörterbuch</li>
+        <li><b>PlanTube.md</b> und <b>GrosseVideo.md</b>: YouTube-Kommentare und große Videos</li>
+      </ul>
+      <p>Dieses Dashboard ist eine aufbereitete Fassung davon.</p>
       <p><b>Verwalten:</b> claude.ai → links „Projekte“ → „Überarbeiten“</p>
     </div></details>
     <details><summary>Konnektoren in Claude</summary><div class="in">
@@ -1204,6 +1226,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   <div class="card">
     <h2>🤝 Entscheidungen</h2>
     <ul class="s">
+      <li><b>21.12.: Tokens sparen.</b> Projekt.md bleibt kurz, große Dateien werden nie ganz gelesen, und nach einer Arbeit wird einmal gesammelt eingetragen.</li>
       <li><b>21.12.: Neue Videos zeigen das Ergebnis zuerst.</b> In den ersten 5 Sekunden steht das fertige Ergebnis, danach kommt der Rechenweg. Grund: Bei allen fünf Videos war nach 10–15 Sekunden die Hälfte der Zuschauer weg. Die vorhandenen Videos bleiben vorerst, wie sie sind.</li>
       <li><b>21.12.: YouTube-Aufrufe täglich automatisch holen</b> – wie bei Google, kostenlos. Wird nach Porto (ab 29.12.) im Hauptchat eingerichtet. Herkunft und Zuschauerkurven kommen weiter mit der großen Auswertung.</li>
       <li><b>21.12.: Zeitliche Aufgaben laufen nacheinander</b> (deine Idee). Geplante Aufgaben, die etwas am Projekt ändern, haben mindestens 60 Minuten Abstand. Arbeitet gerade ein anderer Chat, wartet die Aufgabe 20 Minuten und schaut dann wieder. Nachrichten an dich kommen trotzdem pünktlich.</li>
@@ -1245,7 +1268,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div>
 </section>
 
-<p class="foot">Inhalt: Projekt.md, Auswertung-SEO.md, Erledigt.md und Anleitung.md aus dem Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
+<p class="foot">Inhalt: aus den Dokumenten im Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
 </main>
 
 <div id="sheet" role="dialog" aria-live="polite"><button aria-label="Schließen">×</button><div id="sheetTx"></div></div>
