@@ -1,5 +1,5 @@
 {
- "_hinweis": "Wird von Claude bei jeder Auswertung aus vidIQ (YouTube Analytics) neu geschrieben. Der Monitor liest diese Datei. Staende: neue Zeile unten anhaengen.",
+ "_hinweis": "Wird von Claude bei jeder Auswertung aus vidIQ (YouTube Analytics) neu geschrieben. Monitor UND Dashboard (_dashboard/grafik.py) lesen diese Datei. Staende: neue Zeile unten anhaengen. tageArt = [Tag, Videos, Shorts], tageHerkunft = Spalten siehe tageHerkunftSpalten, kurve = [Prozent des Videos, Prozent der Zuschauer], halbeNach = Sekunden, bis die Haelfte weg ist.",
  "stand": "2026-12-21",
  "datenBis": "2026-12-19",
  "kanal": {
@@ -64,7 +64,7 @@
    "aufrufe": 776,
    "abos": 7,
    "videos": 10,
-   "suche": 86
+   "suche": 100
   }
  ],
  "videos": [
@@ -79,7 +79,52 @@
    "dauer": 31,
    "prozent": 42.6,
    "abos": 3,
-   "likes": 6
+   "likes": 6,
+   "laenge": 73,
+   "halbeNach": 14,
+   "kurve": [
+    [
+     1,
+     99
+    ],
+    [
+     5,
+     74
+    ],
+    [
+     10,
+     62
+    ],
+    [
+     15,
+     55
+    ],
+    [
+     20,
+     49
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     75,
+     37
+    ],
+    [
+     100,
+     33
+    ]
+   ],
+   "kurz": "Dreieck"
   },
   {
    "nr": "Y02",
@@ -92,7 +137,52 @@
    "dauer": 31,
    "prozent": 38.3,
    "abos": 1,
-   "likes": 6
+   "likes": 6,
+   "laenge": 82,
+   "halbeNach": 10,
+   "kurve": [
+    [
+     1,
+     89
+    ],
+    [
+     5,
+     66
+    ],
+    [
+     10,
+     55
+    ],
+    [
+     15,
+     45
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     40,
+     39
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     75,
+     32
+    ],
+    [
+     100,
+     27
+    ]
+   ],
+   "kurz": "Knotenblech → DXF"
   },
   {
    "nr": "Y03",
@@ -105,7 +195,52 @@
    "dauer": 32,
    "prozent": 34.1,
    "abos": 0,
-   "likes": 4
+   "likes": 4,
+   "laenge": 94,
+   "halbeNach": 12,
+   "kurve": [
+    [
+     1,
+     98
+    ],
+    [
+     5,
+     76
+    ],
+    [
+     10,
+     61
+    ],
+    [
+     15,
+     50
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     75,
+     24
+    ],
+    [
+     100,
+     22
+    ]
+   ],
+   "kurz": "Schraube M16"
   },
   {
    "nr": "Y04",
@@ -113,12 +248,57 @@
    "id": "S7Y-1CLh-X4",
    "seit": "2026-12-07",
    "art": "Video",
-   "aufrufe": 69,
+   "aufrufe": 71,
    "aktiv": 36,
    "dauer": 34,
    "prozent": 39.9,
    "abos": 0,
-   "likes": 3
+   "likes": 3,
+   "laenge": 86,
+   "halbeNach": 15,
+   "kurve": [
+    [
+     1,
+     100
+    ],
+    [
+     5,
+     81
+    ],
+    [
+     10,
+     64
+    ],
+    [
+     15,
+     53
+    ],
+    [
+     20,
+     39
+    ],
+    [
+     30,
+     36
+    ],
+    [
+     40,
+     36
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     75,
+     33
+    ],
+    [
+     100,
+     31
+    ]
+   ],
+   "kurz": "Passung H7"
   },
   {
    "nr": "Y05",
@@ -131,7 +311,52 @@
    "dauer": 35,
    "prozent": 40.1,
    "abos": 0,
-   "likes": 2
+   "likes": 2,
+   "laenge": 88,
+   "halbeNach": 14,
+   "kurve": [
+    [
+     1,
+     95
+    ],
+    [
+     5,
+     78
+    ],
+    [
+     10,
+     73
+    ],
+    [
+     15,
+     51
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     30,
+     35
+    ],
+    [
+     40,
+     32
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     75,
+     32
+    ],
+    [
+     100,
+     32
+    ]
+   ],
+   "kurz": "Schweißnaht Rohr"
   },
   {
    "nr": "S01",
@@ -144,7 +369,8 @@
    "dauer": 14,
    "prozent": 46.2,
    "abos": 0,
-   "likes": 2
+   "likes": 2,
+   "kurz": "Dreieck (Short)"
   },
   {
    "nr": "S02",
@@ -152,12 +378,13 @@
    "id": "HVpd2_tB-uY",
    "seit": "2026-12-13",
    "art": "Short",
-   "aufrufe": 50,
+   "aufrufe": 51,
    "aktiv": 18,
    "dauer": 16,
    "prozent": 49.9,
    "abos": 0,
-   "likes": 1
+   "likes": 1,
+   "kurz": "Schraube (Short)"
   },
   {
    "nr": "S03",
@@ -170,7 +397,8 @@
    "dauer": 15,
    "prozent": 58.5,
    "abos": 0,
-   "likes": 1
+   "likes": 1,
+   "kurz": "Passung (Short)"
   },
   {
    "nr": "S04",
@@ -183,7 +411,8 @@
    "dauer": 13,
    "prozent": 41.3,
    "abos": 0,
-   "likes": 1
+   "likes": 1,
+   "kurz": "Schweißnaht (Short)"
   },
   {
    "nr": "S05",
@@ -196,7 +425,8 @@
    "aktiv": 9,
    "dauer": 15,
    "prozent": 48.9,
-   "abos": 0
+   "abos": 0,
+   "kurz": "3-4-5-Trick (Short)"
   }
  ],
  "geplant": [],
@@ -295,12 +525,17 @@
    "2026-12-18",
    66,
    56
+  ],
+  [
+   "2026-12-19",
+   15,
+   2
   ]
  ],
  "herkunft": [
   {
    "name": "Startseite / Abo-Feed",
-   "aufrufe": 237
+   "aufrufe": 238
   },
   {
    "name": "Shorts-Feed",
@@ -312,7 +547,7 @@
   },
   {
    "name": "YouTube-Suche",
-   "aufrufe": 86
+   "aufrufe": 100
   },
   {
    "name": "Playlists",
@@ -340,5 +575,307 @@
   }
  ],
  "herkunftZeitraum": "22.11.–19.12.",
- "notiz": "Video-Aufrufe und Likes: Live-Stand 21.12. Aktive Aufrufe, Wiedergabe und Abos je Video: YouTube Analytics 22.11.–19.12. Tageswerte bis 18.12. (der 19.12. ist noch unvollständig). Kanal-Aufrufe = 28 Tage 22.11.–19.12. (YouTube Studio). Intros (nicht gelistet) nicht in der Tabelle."
+ "notiz": "Video-Aufrufe und Likes: Live-Stand 21.12. abends. Aktive Aufrufe, Wiedergabe und Abos je Video: YouTube Analytics 22.11.–19.12. Tageswerte bis 19.12. Kanal-Aufrufe = 28 Tage 22.11.–19.12. (YouTube Studio). Intros (nicht gelistet) nicht in der Tabelle.",
+ "tageArt": [
+  [
+   "2026-11-30",
+   34,
+   0
+  ],
+  [
+   "2026-12-01",
+   32,
+   0
+  ],
+  [
+   "2026-12-02",
+   33,
+   0
+  ],
+  [
+   "2026-12-03",
+   27,
+   0
+  ],
+  [
+   "2026-12-04",
+   44,
+   0
+  ],
+  [
+   "2026-12-05",
+   56,
+   0
+  ],
+  [
+   "2026-12-06",
+   63,
+   0
+  ],
+  [
+   "2026-12-07",
+   31,
+   0
+  ],
+  [
+   "2026-12-08",
+   19,
+   0
+  ],
+  [
+   "2026-12-09",
+   20,
+   0
+  ],
+  [
+   "2026-12-10",
+   15,
+   0
+  ],
+  [
+   "2026-12-11",
+   8,
+   0
+  ],
+  [
+   "2026-12-12",
+   7,
+   51
+  ],
+  [
+   "2026-12-13",
+   19,
+   60
+  ],
+  [
+   "2026-12-14",
+   35,
+   11
+  ],
+  [
+   "2026-12-15",
+   10,
+   76
+  ],
+  [
+   "2026-12-16",
+   5,
+   6
+  ],
+  [
+   "2026-12-17",
+   26,
+   7
+  ],
+  [
+   "2026-12-18",
+   40,
+   26
+  ],
+  [
+   "2026-12-19",
+   7,
+   8
+  ]
+ ],
+ "tageHerkunftSpalten": [
+  "Abo-Feed / Startseite",
+  "Shorts-Feed",
+  "YouTube-Suche",
+  "Externe Links",
+  "Playlists und Kanalseite",
+  "Sonstige"
+ ],
+ "tageHerkunft": [
+  [
+   "2026-11-30",
+   1,
+   0,
+   0,
+   17,
+   5,
+   11
+  ],
+  [
+   "2026-12-01",
+   17,
+   0,
+   0,
+   8,
+   5,
+   2
+  ],
+  [
+   "2026-12-02",
+   32,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   "2026-12-03",
+   22,
+   0,
+   0,
+   2,
+   3,
+   0
+  ],
+  [
+   "2026-12-04",
+   12,
+   0,
+   1,
+   9,
+   4,
+   18
+  ],
+  [
+   "2026-12-05",
+   14,
+   0,
+   1,
+   13,
+   23,
+   5
+  ],
+  [
+   "2026-12-06",
+   57,
+   0,
+   0,
+   0,
+   5,
+   1
+  ],
+  [
+   "2026-12-07",
+   16,
+   0,
+   0,
+   2,
+   11,
+   2
+  ],
+  [
+   "2026-12-08",
+   7,
+   0,
+   3,
+   9,
+   0,
+   0
+  ],
+  [
+   "2026-12-09",
+   14,
+   0,
+   2,
+   4,
+   0,
+   0
+  ],
+  [
+   "2026-12-10",
+   8,
+   0,
+   5,
+   1,
+   0,
+   1
+  ],
+  [
+   "2026-12-11",
+   0,
+   0,
+   2,
+   0,
+   5,
+   1
+  ],
+  [
+   "2026-12-12",
+   4,
+   37,
+   5,
+   2,
+   4,
+   6
+  ],
+  [
+   "2026-12-13",
+   3,
+   34,
+   16,
+   3,
+   14,
+   9
+  ],
+  [
+   "2026-12-14",
+   5,
+   0,
+   6,
+   12,
+   19,
+   4
+  ],
+  [
+   "2026-12-15",
+   7,
+   52,
+   22,
+   2,
+   1,
+   2
+  ],
+  [
+   "2026-12-16",
+   1,
+   1,
+   6,
+   2,
+   0,
+   1
+  ],
+  [
+   "2026-12-17",
+   17,
+   0,
+   11,
+   2,
+   2,
+   1
+  ],
+  [
+   "2026-12-18",
+   0,
+   0,
+   6,
+   1,
+   36,
+   23
+  ],
+  [
+   "2026-12-19",
+   1,
+   0,
+   14,
+   0,
+   0,
+   0
+  ]
+ ],
+ "laender": [
+  [
+   "Deutschland",
+   64
+  ],
+  [
+   "Portugal",
+   48
+  ]
+ ]
 }

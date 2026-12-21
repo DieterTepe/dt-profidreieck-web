@@ -51,7 +51,9 @@ p{margin:.35em 0 .6em}ul{margin:.3em 0 .6em;padding-left:1.2em}li{margin:.2em 0}
 details{border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:8px 0;overflow:hidden}
 details>summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:flex-start}
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"▸";color:var(--accent);transition:transform .15s;flex:none}
+details>summary{background:rgba(56,189,248,.13);background:color-mix(in srgb,var(--accent) 15%,var(--panel2));border-left:4px solid var(--accent)}
+details>summary:active{background:color-mix(in srgb,var(--accent) 28%,var(--panel2))}
+details>summary::before{content:"";width:20px;height:20px;border-radius:50%;margin-top:1px;transition:transform .15s;flex:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 6l4.5 4L8 14' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 details[open]>summary::before{transform:rotate(90deg)}
 details>.in{padding:0 12px 10px 30px}
 .erkl{border-left:3px solid var(--accent);background:var(--panel2);padding:8px 10px;border-radius:0 10px 10px 0;margin:8px 0;font-size:.9rem}
@@ -72,10 +74,10 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 .pb{display:block;text-align:center;font-weight:700;font-size:.82rem;padding:7px 6px;border-radius:9px;border:1px solid var(--accent)}
 .pb.zl{border-color:var(--line);color:var(--text)}
 details.card.klapp{padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:visible}
-details.card.klapp>summary{padding:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+details.card.klapp>summary{padding:14px;border-radius:var(--r);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 details.card.klapp>summary h2{font-size:1.02rem;margin:0;flex:1 1 auto}
-details.card.klapp>summary .kurz{flex-basis:100%;padding-left:18px;font-size:.84rem;color:var(--muted);font-weight:600}
-details.card.klapp[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details.card.klapp>summary .kurz{flex-basis:100%;padding-left:28px;font-size:.84rem;color:var(--muted);font-weight:600}
+details.card.klapp[open]>summary{border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 details.card.klapp>.in{padding:0 14px 14px}
 details.aelter{background:none;border-style:dashed;margin-top:12px}details.aelter>.in{padding:0 8px 8px 8px}
 .tl{position:relative;padding-left:18px;margin:6px 0}
@@ -297,6 +299,15 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>21.12. spät – YouTube-Grafiken, farbiges Aufklappen, deine Aufgaben mit Datum</summary><div class="in">
+      <ul class="s">
+        <li><b>YouTube</b> (Zahlen → „▶️ YouTube“): woher die Zuschauer kommen, Rangliste aller Videos und Shorts, und wie lange die Leute dranbleiben.</li>
+        <li><b>Erkenntnis:</b> Bei allen fünf Videos ist nach 10–15 Sekunden die Hälfte der Zuschauer weg – der Anfang entscheidet. Aufrufe über die YouTube-Suche: 2 → 33 → 65 pro Woche.</li>
+        <li><b>Aufklappen:</b> Alles mit blauem Balken und rundem Pfeil lässt sich aufklappen.</li>
+        <li><b>Deine Aufgaben</b> (Start): was du selbst tun musst, steht dort jetzt immer mit Datum zum Abhaken.</li>
+      </ul>
+    </div></details></div>
+
     <div class="tl"><span class="dot"></span><details><summary>21.12. abends – Täglicher Abruf läuft zuverlässig</summary><div class="in">
       <p>Geplante Prüfung: Am 20.12. und 21.12. kam jeden Tag mindestens ein automatischer Abruf, alle erfolgreich – nur ein paar Stunden später als geplant (bei GitHub normal). Die Zahlen sind damit jeden Tag frisch, es braucht keinen Ersatz.</p>
     </div></details></div>
@@ -307,15 +318,15 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       <li>In der Art der bestlaufenden Shorts S01/S04 (Vorschlag der Auswertung). Zielgruppe und Playlists hast du gesetzt. Die Kommentare (DE + 🇬🇧 + 🇧🇷) schickt dir Claude jeweils um 17:05 Uhr im YouTube-Chat.</li></ul>
     </div></details></div>
 
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">7</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. – Neue Grafik im Dashboard, Termine für alle Chats</summary><div class="in">
       <ul class="s">
         <li><b>Grafik:</b> unter Zahlen → „📈 Entwicklung als Grafik“ siehst du jetzt Balken pro Woche – Google (farbig je Webseite) und YouTube. Seit dem Abend auch <b>Pinterest</b> (pro Tag, farbig je Sprache) und <b>LinkedIn</b> (je Beitrag, L03–L05 schon als „geplant“). Claude füllt alles bei jeder Auswertung neu.</li>
         <li><b>Termine:</b> neu geordnet für alle Chats, Erledigtes entfernt. Vom 22. bis 28.12. ist Pause (Porto); die Ubersuggest-Messung am 23.12. macht Claude allein.</li>
       </ul>
     </div></details></div>
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">6</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. – Große Auswertung: Google +26 %, YouTube-Suche verdoppelt, erste Pinterest-Zahlen</summary><div class="in">
       <p>Erstmals mit den Zahlen aus dem automatischen Abruf (dt-daten), dazu YouTube über vidIQ, Pinterest über Windsor und deine LinkedIn-Screenshots.</p>
       <ul class="s">
@@ -465,7 +476,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 <tr><td>7.12.</td><td class=n>297</td><td class=n>145</td><td class=n>97</td><td class=n>99</td><td class=n>46</td><td class=n>684</td></tr>
 <tr><td>14.12.*</td><td class=n>238</td><td class=n>145</td><td class=n>44</td><td class=n>42</td><td class=n>16</td><td class=n>485</td></tr></table></div></details>
     <p class="s" style="margin-top:14px"><b>YouTube – Aufrufe aller Videos und Shorts (pro Woche)</b></p>
-    <svg viewBox="0 0 340 150" role="img" aria-label="YouTube-Aufrufe pro Woche"><line x1="30" x2="340" y1="124.0" y2="124.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="127.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="30" x2="340" y1="86.6" y2="86.6" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="89.6" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">100</text><line x1="30" x2="340" y1="49.3" y2="49.3" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="52.3" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">200</text><text x="68.0" y="121.0" font-size="9" text-anchor="middle" fill="currentColor">0</text><text x="68.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">23.11.</text><rect x="116.0" y="16.0" width="56.0" height="108.0" fill="#e03131"/><text x="144.0" y="13.0" font-size="9" text-anchor="middle" fill="currentColor">289</text><text x="144.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">30.11.</text><rect x="192.0" y="38.0" width="56.0" height="86.0" fill="#e03131"/><text x="220.0" y="35.0" font-size="9" text-anchor="middle" fill="currentColor">230</text><text x="220.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">7.12.</text><rect x="268.0" y="33.6" width="56.0" height="90.4" fill="#e03131"/><text x="296.0" y="30.6" font-size="9" text-anchor="middle" fill="currentColor">242</text><text x="296.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">14.12.*</text></svg>
+    <svg viewBox="0 0 340 150" role="img" aria-label="YouTube-Aufrufe pro Woche"><line x1="30" x2="340" y1="124.0" y2="124.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="127.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="30" x2="340" y1="86.6" y2="86.6" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="89.6" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">100</text><line x1="30" x2="340" y1="49.3" y2="49.3" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="52.3" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">200</text><rect x="52.7" y="16.0" width="56.0" height="108.0" fill="#e03131"/><text x="80.7" y="13.0" font-size="9" text-anchor="middle" fill="currentColor">289</text><text x="80.7" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">30.11.</text><rect x="154.0" y="79.5" width="56.0" height="44.5" fill="#e03131"/><rect x="154.0" y="38.0" width="56.0" height="41.5" fill="#ff922b"/><text x="182.0" y="35.0" font-size="9" text-anchor="middle" fill="currentColor">230</text><text x="182.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">7.12.</text><rect x="255.3" y="78.0" width="56.0" height="46.0" fill="#e03131"/><rect x="255.3" y="28.0" width="56.0" height="50.1" fill="#ff922b"/><text x="283.3" y="25.0" font-size="9" text-anchor="middle" fill="currentColor">257</text><text x="283.3" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">14.12.*</text></svg>
+    <div class="gleg"><span><i style="background:#e03131"></i>Videos</span><span><i style="background:#ff922b"></i>Shorts</span></div>
+    <p class="s muted">Mehr dazu weiter unten in der Karte „▶️ YouTube“: Herkunft, Rangliste und wie lange die Zuschauer dranbleiben.</p>
     <p class="s" style="margin-top:14px"><b>Pinterest – wie oft deine Pins gezeigt wurden (pro Tag)</b></p>
     <svg viewBox="0 0 340 150" role="img" aria-label="Pinterest-Impressionen pro Tag"><line x1="30" x2="340" y1="124.0" y2="124.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="127.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="30" x2="340" y1="96.7" y2="96.7" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="99.7" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">20</text><line x1="30" x2="340" y1="69.3" y2="69.3" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="72.3" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">40</text><line x1="30" x2="340" y1="42.0" y2="42.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="45.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">60</text><rect x="52.7" y="92.6" width="56.0" height="31.4" fill="#f59f00"/><rect x="52.7" y="66.6" width="56.0" height="26.0" fill="#4c6ef5"/><rect x="52.7" y="40.6" width="56.0" height="26.0" fill="#f06595"/><rect x="52.7" y="16.0" width="56.0" height="24.6" fill="#12b886"/><text x="80.7" y="13.0" font-size="9" text-anchor="middle" fill="currentColor">79</text><text x="80.7" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">17.12.</text><rect x="154.0" y="109.0" width="56.0" height="15.0" fill="#f59f00"/><rect x="154.0" y="104.9" width="56.0" height="4.1" fill="#4c6ef5"/><rect x="154.0" y="100.8" width="56.0" height="4.1" fill="#f06595"/><rect x="154.0" y="98.0" width="56.0" height="2.7" fill="#12b886"/><text x="182.0" y="95.0" font-size="9" text-anchor="middle" fill="currentColor">19</text><text x="182.0" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">18.12.</text><rect x="255.3" y="113.1" width="56.0" height="10.9" fill="#f59f00"/><rect x="255.3" y="107.6" width="56.0" height="5.5" fill="#4c6ef5"/><rect x="255.3" y="104.9" width="56.0" height="2.7" fill="#f06595"/><text x="283.3" y="101.9" font-size="9" text-anchor="middle" fill="currentColor">14</text><text x="283.3" y="136.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">19.12.</text></svg>
     <div class="gleg"><span><i style="background:#f59f00"></i>Portugiesisch</span><span><i style="background:#4c6ef5"></i>Englisch</span><span><i style="background:#f06595"></i>Video</span><span><i style="background:#12b886"></i>Deutsch</span></div>
@@ -484,7 +497,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 <tr><td>L03 Schraube</td><td class=n>7.1.</td><td class=n>geplant</td><td class=n>–</td><td class=n>–</td><td class=n>–</td></tr>
 <tr><td>L04 Knotenblech</td><td class=n>12.1.</td><td class=n>geplant</td><td class=n>–</td><td class=n>–</td><td class=n>–</td></tr>
 <tr><td>L05 Dreieck</td><td class=n>14.1.</td><td class=n>geplant</td><td class=n>–</td><td class=n>–</td><td class=n>–</td></tr></table></div></details>
-    <p class="s muted">* Woche noch unvollständig (Google bis 19.12., YouTube bis 18.12.).</p>
+    <p class="s muted">* Woche noch unvollständig (Google bis 19.12., YouTube bis 19.12.).</p>
   </div>
   <!-- GRAFIK-ENDE -->
 
@@ -552,11 +565,45 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   </div></details>
 
   <!-- Quelle: Auswertung-SEO.md (A2 YouTube, B „YouTube-Auswertung“). Pflege-Regel: neuer Stand = neue Zeile oben, klein halten (Aufrufe, Abos, YouTube-Suche). -->
-  <details class="card klapp"><summary><h2>▶️ YouTube</h2><span class="kurz">21.12.: 776 Aufrufe · 7 Abos · YouTube-Suche 86</span></summary><div class="in">
+  <details class="card klapp"><summary><h2>▶️ YouTube</h2><span class="kurz">21.12.: 776 Aufrufe · 7 Abos · YouTube-Suche 100</span></summary><div class="in">
+    <!-- YTGRAFIK-START: wird erzeugt – nie von Hand ändern. Quelle youtube.json (Monitor-Ordner), dann python3 _dashboard/grafik.py -->
+    <div class="gk">
+    <p class="s muted">Stand 21.12. · Aufrufe bis 19.12. (YouTube meldet 1–2 Tage später)</p>
+    <div class="grid"><div class="kpi"><small>Aufrufe</small><b>776</b><small>seit 30.11.</small></div><div class="kpi"><small>Abonnenten</small><b>7</b><small>10 Videos und Shorts</small></div><div class="kpi"><small>Aufrufe der Shorts</small><b>245</b><small>32 % aller Aufrufe</small></div><div class="kpi"><small>YouTube-Suche</small><b>100</b><small>letzte Woche 65, davor 33</small></div></div>
+    <p class="s" style="margin-top:14px"><b>Woher kommen die Zuschauer? (Aufrufe pro Woche)</b></p>
+    <svg viewBox="0 0 340 190" role="img" aria-label="Herkunft der YouTube-Aufrufe pro Woche"><line x1="30" x2="340" y1="164.0" y2="164.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="167.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="30" x2="340" y1="112.8" y2="112.8" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="115.8" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">100</text><line x1="30" x2="340" y1="61.6" y2="61.6" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="64.6" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">200</text><rect x="52.7" y="84.6" width="56.0" height="79.4" fill="#20c997"/><rect x="52.7" y="83.6" width="56.0" height="1.0" fill="#e03131"/><rect x="52.7" y="58.5" width="56.0" height="25.1" fill="#4dabf7"/><rect x="52.7" y="34.9" width="56.0" height="23.6" fill="#9775fa"/><rect x="52.7" y="16.0" width="56.0" height="18.9" fill="#868e96"/><text x="80.7" y="13.0" font-size="9" text-anchor="middle" fill="currentColor">289</text><text x="80.7" y="176.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">30.11.</text><rect x="154.0" y="137.4" width="56.0" height="26.6" fill="#20c997"/><rect x="154.0" y="101.0" width="56.0" height="36.4" fill="#ff922b"/><rect x="154.0" y="84.1" width="56.0" height="16.9" fill="#e03131"/><rect x="154.0" y="73.4" width="56.0" height="10.8" fill="#4dabf7"/><rect x="154.0" y="55.9" width="56.0" height="17.4" fill="#9775fa"/><rect x="154.0" y="46.2" width="56.0" height="9.7" fill="#868e96"/><text x="182.0" y="43.2" font-size="9" text-anchor="middle" fill="currentColor">230</text><text x="182.0" y="176.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">7.12.</text><rect x="255.3" y="148.1" width="56.0" height="15.9" fill="#20c997"/><rect x="255.3" y="121.0" width="56.0" height="27.1" fill="#ff922b"/><rect x="255.3" y="87.7" width="56.0" height="33.3" fill="#e03131"/><rect x="255.3" y="78.0" width="56.0" height="9.7" fill="#4dabf7"/><rect x="255.3" y="48.3" width="56.0" height="29.7" fill="#9775fa"/><rect x="255.3" y="32.4" width="56.0" height="15.9" fill="#868e96"/><text x="283.3" y="29.4" font-size="9" text-anchor="middle" fill="currentColor">257</text><text x="283.3" y="176.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">14.12.*</text></svg>
+    <div class="gleg"><span><i style="background:#20c997"></i>Abo-Feed / Startseite</span><span><i style="background:#ff922b"></i>Shorts-Feed</span><span><i style="background:#e03131"></i>YouTube-Suche</span><span><i style="background:#4dabf7"></i>Externe Links</span><span><i style="background:#9775fa"></i>Playlists und Kanalseite</span><span><i style="background:#868e96"></i>Sonstige</span></div>
+    <details><summary class="s">Zahlen je Herkunft und Woche</summary><div class="scroll"><table><tr><th>Woche ab</th><th class=n>Abo-Feed / Startseite</th><th class=n>Shorts-Feed</th><th class=n>YouTube-Suche</th><th class=n>Externe Links</th><th class=n>Playlists und Kanalseite</th><th class=n>Sonstige</th><th class=n>Summe</th></tr>
+<tr><td>30.11.</td><td class=n>155</td><td class=n>0</td><td class=n>2</td><td class=n>49</td><td class=n>46</td><td class=n>37</td><td class=n>289</td></tr>
+<tr><td>7.12.</td><td class=n>52</td><td class=n>71</td><td class=n>33</td><td class=n>21</td><td class=n>34</td><td class=n>19</td><td class=n>230</td></tr>
+<tr><td>14.12.*</td><td class=n>31</td><td class=n>53</td><td class=n>65</td><td class=n>19</td><td class=n>58</td><td class=n>31</td><td class=n>257</td></tr></table></div></details>
+    <p class="s" style="margin-top:14px"><b>Welche Videos laufen am besten? (Aufrufe insgesamt)</b></p>
+    <svg viewBox="0 0 340 194" role="img" aria-label="Aufrufe je Video"><text x="112" y="13" font-size="9" text-anchor="end" fill="currentColor">Schraube M16</text><rect x="118" y="4" width="192.0" height="12" rx="3" fill="#e03131"/><text x="314.0" y="13" font-size="9" fill="currentColor">127</text><text x="112" y="32" font-size="9" text-anchor="end" fill="currentColor">Dreieck</text><rect x="118" y="23" width="179.9" height="12" rx="3" fill="#e03131"/><text x="301.9" y="32" font-size="9" fill="currentColor">119</text><text x="112" y="51" font-size="9" text-anchor="end" fill="currentColor">Knotenblech → DXF</text><rect x="118" y="42" width="137.6" height="12" rx="3" fill="#e03131"/><text x="259.6" y="51" font-size="9" fill="currentColor">91</text><text x="112" y="70" font-size="9" text-anchor="end" fill="currentColor">Dreieck (Short)</text><rect x="118" y="61" width="133.0" height="12" rx="3" fill="#ff922b"/><text x="255.0" y="70" font-size="9" fill="currentColor">88</text><text x="112" y="89" font-size="9" text-anchor="end" fill="currentColor">Schweißnaht (Short)</text><rect x="118" y="80" width="119.4" height="12" rx="3" fill="#ff922b"/><text x="241.4" y="89" font-size="9" fill="currentColor">79</text><text x="112" y="108" font-size="9" text-anchor="end" fill="currentColor">Schweißnaht Rohr</text><rect x="118" y="99" width="116.4" height="12" rx="3" fill="#e03131"/><text x="238.4" y="108" font-size="9" fill="currentColor">77</text><text x="112" y="127" font-size="9" text-anchor="end" fill="currentColor">Passung H7</text><rect x="118" y="118" width="107.3" height="12" rx="3" fill="#e03131"/><text x="229.3" y="127" font-size="9" fill="currentColor">71</text><text x="112" y="146" font-size="9" text-anchor="end" fill="currentColor">Schraube (Short)</text><rect x="118" y="137" width="77.1" height="12" rx="3" fill="#ff922b"/><text x="199.1" y="146" font-size="9" fill="currentColor">51</text><text x="112" y="165" font-size="9" text-anchor="end" fill="currentColor">Passung (Short)</text><rect x="118" y="156" width="27.2" height="12" rx="3" fill="#ff922b"/><text x="149.2" y="165" font-size="9" fill="currentColor">18</text><text x="112" y="184" font-size="9" text-anchor="end" fill="currentColor">3-4-5-Trick (Short)</text><rect x="118" y="175" width="22.7" height="12" rx="3" fill="#ff922b"/><text x="144.7" y="184" font-size="9" fill="currentColor">15</text></svg>
+    <div class="gleg"><span><i style="background:#e03131"></i>Video</span><span><i style="background:#ff922b"></i>Short</span></div>
+    <p class="s" style="margin-top:14px"><b>Wie lange bleiben die Zuschauer dran? (in % der Zuschauer)</b></p>
+    <svg viewBox="0 0 340 170" role="img" aria-label="Wie lange die Zuschauer dranbleiben"><line x1="30" x2="340" y1="144.0" y2="144.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="147.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="30" x2="340" y1="112.0" y2="112.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="115.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">25</text><line x1="30" x2="340" y1="80.0" y2="80.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="83.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">50</text><line x1="30" x2="340" y1="48.0" y2="48.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="51.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">75</text><line x1="30" x2="340" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity=".25" stroke-width=".6"/><text x="26" y="19.0" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">100</text><polyline points="37.0,17.3 48.9,49.3 63.8,64.6 78.7,73.6 93.6,81.3 123.4,87.7 153.2,87.7 183.0,91.5 257.5,96.6 332.0,101.8" fill="none" stroke="#e8a400" stroke-width="2" stroke-linejoin="round"/><polyline points="37.0,30.1 48.9,59.5 63.8,73.6 78.7,86.4 93.6,86.4 123.4,89.0 153.2,94.1 183.0,95.4 257.5,103.0 332.0,109.4" fill="none" stroke="#339af0" stroke-width="2" stroke-linejoin="round"/><polyline points="37.0,18.6 48.9,46.7 63.8,65.9 78.7,80.0 93.6,87.7 123.4,101.8 153.2,105.6 183.0,105.6 257.5,113.3 332.0,115.8" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linejoin="round"/><polyline points="37.0,16.0 48.9,40.3 63.8,62.1 78.7,76.2 93.6,94.1 123.4,97.9 153.2,97.9 183.0,97.9 257.5,101.8 332.0,104.3" fill="none" stroke="#be4bdb" stroke-width="2" stroke-linejoin="round"/><polyline points="37.0,22.4 48.9,44.2 63.8,50.6 78.7,78.7 93.6,91.5 123.4,99.2 153.2,103.0 183.0,103.0 257.5,103.0 332.0,103.0" fill="none" stroke="#f4511e" stroke-width="2" stroke-linejoin="round"/><text x="44.0" y="156.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">Anfang</text><text x="108.5" y="156.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">¼</text><text x="183.0" y="156.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">Mitte</text><text x="257.5" y="156.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">¾</text><text x="328.0" y="156.0" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">Ende</text></svg>
+    <div class="gleg"><span><i style="background:#e8a400"></i>Dreieck</span><span><i style="background:#339af0"></i>Knotenblech</span><span><i style="background:#2f9e44"></i>Schraube</span><span><i style="background:#be4bdb"></i>Passung</span><span><i style="background:#f4511e"></i>Schweißnaht</span></div>
+    <div class="erkl"><b>So liest du das:</b> Die Linie beginnt bei 100 %. Fällt sie steil, springen dort viele ab. Bei allen fünf Videos ist nach 10–15 Sekunden die Hälfte weg. Von denen, die dann noch da sind, bleibt meist mehr als die Hälfte bis zum Ende. Die ersten Sekunden sind also am wichtigsten. (Noch wenige Zuschauer, deshalb nur ein erster Hinweis.)</div>
+    <details><summary class="s">Zahlen je Video</summary><div class="scroll"><table><tr><th>Video</th><th class=n>Aufrufe</th><th class=n>aktiv</th><th class=n>Ø Sek.</th><th class=n>Ø gesehen</th><th class=n>Likes</th></tr>
+<tr><td>Y03 Schraube M16</td><td class=n>127</td><td class=n>54</td><td class=n>32</td><td class=n>34 %</td><td class=n>4</td></tr>
+<tr><td>Y01 Dreieck</td><td class=n>119</td><td class=n>76</td><td class=n>31</td><td class=n>43 %</td><td class=n>6</td></tr>
+<tr><td>Y02 Knotenblech → DXF</td><td class=n>91</td><td class=n>57</td><td class=n>31</td><td class=n>38 %</td><td class=n>6</td></tr>
+<tr><td>S01 Dreieck (Short)</td><td class=n>88</td><td class=n>20</td><td class=n>14</td><td class=n>46 %</td><td class=n>2</td></tr>
+<tr><td>S04 Schweißnaht (Short)</td><td class=n>79</td><td class=n>27</td><td class=n>13</td><td class=n>41 %</td><td class=n>1</td></tr>
+<tr><td>Y05 Schweißnaht Rohr</td><td class=n>77</td><td class=n>36</td><td class=n>35</td><td class=n>40 %</td><td class=n>2</td></tr>
+<tr><td>Y04 Passung H7</td><td class=n>71</td><td class=n>36</td><td class=n>34</td><td class=n>40 %</td><td class=n>3</td></tr>
+<tr><td>S02 Schraube (Short)</td><td class=n>51</td><td class=n>18</td><td class=n>16</td><td class=n>50 %</td><td class=n>1</td></tr>
+<tr><td>S03 Passung (Short)</td><td class=n>18</td><td class=n>10</td><td class=n>15</td><td class=n>58 %</td><td class=n>1</td></tr>
+<tr><td>S05 3-4-5-Trick (Short)</td><td class=n>15</td><td class=n>9</td><td class=n>15</td><td class=n>49 %</td><td class=n>1</td></tr></table></div></details>
+    <p class="s muted">„Aktiv“ = Zuschauer, die wirklich hinschauen. YouTube zählt einen Aufruf schon ab dem ersten Bild. Länder: Deutschland 64, Portugal 48 – die übrigen nennt YouTube bei so kleinen Zahlen noch nicht.</p>
+    <p class="s muted">* Woche noch unvollständig.</p>
+    </div>
+    <!-- YTGRAFIK-ENDE -->
+    <details><summary>Frühere Stände</summary><div class="in">
     <div class="tw"><table>
       <thead><tr><th>Stand</th><th>Videos öffentlich</th><th>Aufrufe</th><th>Abos</th><th>über YouTube-Suche</th></tr></thead>
       <tbody>
-        <tr><td><b>21.12.</b></td><td><b>5</b> + 5 Shorts</td><td><b>776</b></td><td><b>7</b></td><td><b>86</b> <span class="muted s">(bis 19.12.)</span></td></tr>
+        <tr><td><b>21.12.</b></td><td><b>5</b> + 5 Shorts</td><td><b>776</b></td><td><b>7</b></td><td><b>100</b> <span class="muted s">(bis 19.12.)</span></td></tr>
         <tr><td>19.12.</td><td>5 + 5 Shorts</td><td>642</td><td>7</td><td>69 <span class="muted s">(bis 16.12.)</span></td></tr>
         <tr><td>16.12.</td><td>5 + 4 Shorts</td><td>580</td><td>7</td><td>35 <span class="muted s">(bis 13.12.)</span></td></tr>
         <tr><td>14.12.</td><td>5 + 2 Shorts</td><td>470</td><td>6</td><td>14 <span class="muted s">(bis 11.12.)</span></td></tr>
@@ -567,8 +614,8 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
         <tr><td>2.12.</td><td>1</td><td>22</td><td>2</td><td>–</td></tr>
       </tbody>
     </table></div>
-    <p class="s">Je Video (21.12., live): Schraube 127 · Dreieck 119 · Knotenblech 91 · Schweißnaht 77 · Passung 69 · Shorts: Dreieck 88 · Schweißnaht 79 · Schraube 50 · Passung 18 · 3-4-5 15. In 28 Tagen (bis 19.12.) kamen 124 Aufrufe über den <b>Shorts-Feed</b> und 86 über die <b>YouTube-Suche</b>.</p>
-    <p class="s"><b>Recherche 12.12. (vidIQ Max):</b> Fachbegriffe werden auf YouTube kaum gesucht, dafür fast ohne Konkurrenz → Zuschauer kommen über Shorts-Feed und Empfehlungen. Dreieck und Schraube laufen am besten; bei Schraube springen viele früh ab (Anfang kürzen – Vorschlag).</p>
+    </div></details>
+    <p class="s"><b>Recherche 12.12. (vidIQ Max):</b> Fachbegriffe werden auf YouTube kaum gesucht, dafür fast ohne Konkurrenz → Zuschauer kommen über Shorts-Feed und Empfehlungen. Dreieck und Schraube laufen am besten; viele springen früh ab (siehe Kurve oben).</p>
     <p class="s muted">Viele Aufrufe kommen aus dem eigenen Umfeld. Eigene Kontrollen am besten direkt in der YouTube-App. Nächste Zahlen mit der nächsten Auswertung.</p>
   </div></details>
 
@@ -1320,8 +1367,13 @@ GRUPPEN.forEach(g=>{
 document.getElementById("pinanzahl").textContent=PINS.length;
 
 /* ---------- Aufgaben ---------- */
+/* Regel (Dieter 21.12.): Alles, was Dieter selbst tun muss, kommt IMMER hierher – mit Datum vorn, nach Datum sortiert.
+   Aufbau: [eindeutige Kennung, "Datum: Aufgabe", Erklärung, optional Links [[Text, Adresse], …]]. Erledigtes entfernen, neue Aufgabe = neue Kennung. */
 const TODOS=[
-  ["li","LinkedIn: Reaktionen abwarten, um den 4.1. L03–L05","✓ L01 (15.12.) und L02 (17.12.) erschienen, Links eingetragen. Kommentare auf LinkedIn: Text an Claude im Chat „Linkedin“ schicken, Claude entwirft die Antwort. Um den 4.1. die Texte für L03 Schraube, L04 Knotenblech und L05 Dreieck prüfen."]
+  ["s06k","Mi 23.12.2026, 17 Uhr: Kommentar unter Short S06 einfügen","Claude schickt dir um 17:05 Uhr im YouTube-Chat Link und fertigen Text. Einfügen und anpinnen."],
+  ["s07k","Sa 26.12.2026, 17 Uhr: Kommentar unter Short S07 einfügen","Wie beim ersten: Link und Text kommen um 17:05 Uhr im YouTube-Chat."],
+  ["li0104","Um Mo 4.1.2027: LinkedIn-Texte L03–L05 ansehen und freigeben","Im Chat „Linkedin“: L03 Schraube, L04 Knotenblech, L05 Dreieck. Kommt vorher ein Kommentar auf LinkedIn, schick den Text dorthin, Claude entwirft die Antwort."],
+  ["lish0111","Bis Mo 11.1.2027: LinkedIn-Screenshots für die Auswertung","Unter jedem Beitrag auf „Statistik anzeigen“ tippen, Screenshot machen und im Hauptchat schicken oder in dt-austausch → eingang legen. L01, L02 und L03 (erscheint 7.1.). An diese Zahlen kommt Claude nicht selbst.",[["L01 öffnen","https://www.linkedin.com/feed/update/urn:li:share:7538498350950682626"],["L02 öffnen","https://www.linkedin.com/feed/update/urn:li:share:7539223128162369537"]]]
 ];
 let done={}; try{done=JSON.parse(localStorage.getItem("dtProjektTodos")||"{}");}catch(e){}
 const tx=document.getElementById("todos");
@@ -1330,6 +1382,7 @@ TODOS.forEach(t=>{
   l.innerHTML='<input type="checkbox"><div class="tx"><b></b><small></small></div>';
   const cb=l.querySelector("input"); cb.checked=!!done[t[0]];
   l.querySelector("b").textContent=t[1]; l.querySelector("small").textContent=t[2];
+  (t[3]||[]).forEach(k=>{const a=document.createElement("a");a.textContent="▸ "+k[0];a.href=k[1];a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;margin:6px 14px 0 0;font-size:.86rem;font-weight:700";l.querySelector(".tx").appendChild(a);});
   cb.onchange=()=>{done[t[0]]=cb.checked; l.classList.toggle("done",cb.checked);
     try{localStorage.setItem("dtProjektTodos",JSON.stringify(done));}catch(e){}};
   tx.appendChild(l);
