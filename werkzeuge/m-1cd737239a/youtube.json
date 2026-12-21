@@ -1,12 +1,12 @@
 {
  "_hinweis": "Wird von Claude bei jeder Auswertung aus vidIQ (YouTube Analytics) neu geschrieben. Der Monitor liest diese Datei. Staende: neue Zeile unten anhaengen.",
- "stand": "2026-12-19",
- "datenBis": "2026-12-15",
+ "stand": "2026-12-21",
+ "datenBis": "2026-12-19",
  "kanal": {
   "name": "DT-ProfiTools",
   "url": "https://www.youtube.com/@DT-ProfiTools",
   "abos": 7,
-  "aufrufe": 642,
+  "aufrufe": 776,
   "videos": 10
  },
  "staende": [
@@ -58,6 +58,13 @@
    "abos": 7,
    "videos": 10,
    "suche": 69
+  },
+  {
+   "at": "2026-12-21",
+   "aufrufe": 776,
+   "abos": 7,
+   "videos": 10,
+   "suche": 86
   }
  ],
  "videos": [
@@ -67,10 +74,10 @@
    "id": "-lu2qksggNk",
    "seit": "2026-12-01",
    "art": "Video",
-   "aufrufe": 118,
-   "aktiv": 70,
+   "aufrufe": 119,
+   "aktiv": 76,
    "dauer": 31,
-   "prozent": 43.2,
+   "prozent": 42.6,
    "abos": 3,
    "likes": 6
   },
@@ -80,10 +87,10 @@
    "id": "oaaQ4LodDWI",
    "seit": "2026-12-03",
    "art": "Video",
-   "aufrufe": 88,
-   "aktiv": 50,
+   "aufrufe": 91,
+   "aktiv": 57,
    "dauer": 31,
-   "prozent": 38.7,
+   "prozent": 38.3,
    "abos": 1,
    "likes": 6
   },
@@ -93,10 +100,10 @@
    "id": "c_hOLzBPb5M",
    "seit": "2026-12-05",
    "art": "Video",
-   "aufrufe": 126,
-   "aktiv": 44,
-   "dauer": 33,
-   "prozent": 35.7,
+   "aufrufe": 127,
+   "aktiv": 54,
+   "dauer": 32,
+   "prozent": 34.1,
    "abos": 0,
    "likes": 4
   },
@@ -106,10 +113,10 @@
    "id": "S7Y-1CLh-X4",
    "seit": "2026-12-07",
    "art": "Video",
-   "aufrufe": 66,
-   "aktiv": 30,
+   "aufrufe": 69,
+   "aktiv": 36,
    "dauer": 34,
-   "prozent": 40.5,
+   "prozent": 39.9,
    "abos": 0,
    "likes": 3
   },
@@ -119,10 +126,10 @@
    "id": "m0NBcqhuKdc",
    "seit": "2026-12-09",
    "art": "Video",
-   "aufrufe": 70,
-   "aktiv": 29,
-   "dauer": 37,
-   "prozent": 42.2,
+   "aufrufe": 77,
+   "aktiv": 36,
+   "dauer": 35,
+   "prozent": 40.1,
    "abos": 0,
    "likes": 2
   },
@@ -132,10 +139,10 @@
    "id": "jFFqcy38EOM",
    "seit": "2026-12-12",
    "art": "Short",
-   "aufrufe": 82,
-   "aktiv": 16,
-   "dauer": 13,
-   "prozent": 43.7,
+   "aufrufe": 88,
+   "aktiv": 20,
+   "dauer": 14,
+   "prozent": 46.2,
    "abos": 0,
    "likes": 2
   },
@@ -146,9 +153,9 @@
    "seit": "2026-12-13",
    "art": "Short",
    "aufrufe": 50,
-   "aktiv": 14,
-   "dauer": 18,
-   "prozent": 54.8,
+   "aktiv": 18,
+   "dauer": 16,
+   "prozent": 49.9,
    "abos": 0,
    "likes": 1
   },
@@ -158,10 +165,10 @@
    "id": "wl7gzg3bx_o",
    "seit": "2026-12-14",
    "art": "Short",
-   "aufrufe": 16,
-   "aktiv": 6,
-   "dauer": 19,
-   "prozent": 74.0,
+   "aufrufe": 18,
+   "aktiv": 10,
+   "dauer": 15,
+   "prozent": 58.5,
    "abos": 0,
    "likes": 1
   },
@@ -171,10 +178,10 @@
    "id": "wv-12RGkYvE",
    "seit": "2026-12-15",
    "art": "Short",
-   "aufrufe": 77,
-   "aktiv": 22,
+   "aufrufe": 79,
+   "aktiv": 27,
    "dauer": 13,
-   "prozent": 43.4,
+   "prozent": 41.3,
    "abos": 0,
    "likes": 1
   },
@@ -184,11 +191,11 @@
    "id": "sCSsrqrUu_o",
    "seit": "2026-12-16",
    "art": "Short",
-   "aufrufe": 12,
+   "aufrufe": 15,
    "likes": 1,
-   "aktiv": 4,
-   "dauer": 17,
-   "prozent": 55.1,
+   "aktiv": 9,
+   "dauer": 15,
+   "prozent": 48.9,
    "abos": 0
   }
  ],
@@ -271,14 +278,29 @@
   ],
   [
    "2026-12-15",
-   88,
+   86,
    26
+  ],
+  [
+   "2026-12-16",
+   11,
+   3
+  ],
+  [
+   "2026-12-17",
+   33,
+   6
+  ],
+  [
+   "2026-12-18",
+   66,
+   56
   ]
  ],
  "herkunft": [
   {
    "name": "Startseite / Abo-Feed",
-   "aufrufe": 220
+   "aufrufe": 237
   },
   {
    "name": "Shorts-Feed",
@@ -286,37 +308,37 @@
   },
   {
    "name": "Externe Links (WhatsApp, Claude, Android …)",
-   "aufrufe": 86
+   "aufrufe": 89
   },
   {
    "name": "YouTube-Suche",
-   "aufrufe": 69
+   "aufrufe": 86
   },
   {
    "name": "Playlists",
-   "aufrufe": 53
+   "aufrufe": 77
   },
   {
    "name": "Kanalseite",
-   "aufrufe": 47
+   "aufrufe": 61
   },
   {
    "name": "Andere YouTube-Seiten",
-   "aufrufe": 39
+   "aufrufe": 40
+  },
+  {
+   "name": "Direkt / ohne Link",
+   "aufrufe": 31
   },
   {
    "name": "Benachrichtigungen",
    "aufrufe": 11
   },
   {
-   "name": "Direkt / ohne Link",
-   "aufrufe": 10
-  },
-  {
    "name": "Vorgeschlagene Videos",
-   "aufrufe": 3
+   "aufrufe": 5
   }
  ],
- "herkunftZeitraum": "29.11.–16.12.",
- "notiz": "Video-Aufrufe und Likes: Live-Stand 19.12. Aktive Aufrufe, Wiedergabe und Abos je Video sowie die Tageswerte: YouTube Analytics bis 15.12. (2–3 Tage Verzug; der 16.12. ist noch unvollständig und fehlt). Herkunft bis 16.12. Kanal-Aufrufe Stand 18.12. Intros (nicht gelistet) nicht in der Tabelle."
+ "herkunftZeitraum": "22.11.–19.12.",
+ "notiz": "Video-Aufrufe und Likes: Live-Stand 21.12. Aktive Aufrufe, Wiedergabe und Abos je Video: YouTube Analytics 22.11.–19.12. Tageswerte bis 18.12. (der 19.12. ist noch unvollständig). Kanal-Aufrufe = 28 Tage 22.11.–19.12. (YouTube Studio). Intros (nicht gelistet) nicht in der Tabelle."
 }
