@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Erzeugt die Karte „📈 Entwicklung als Grafik“ im Projekt-Dashboard (Bereich Zahlen).
+"""Erzeugt im Projekt-Dashboard (Bereich Zahlen) die Karte „📈 Entwicklung als Grafik“ und
+die Grafiken in der Karte „▶️ YouTube“.
 
-Pflege bei jeder großen Auswertung: nur die Zahlen unter DATEN ändern, dann
-    python3 _dashboard/grafik.py
-Das Skript ersetzt im Dashboard alles zwischen <!-- GRAFIK-START … --> und <!-- GRAFIK-ENDE -->.
+Pflege bei jeder großen Auswertung:
+  1. werkzeuge/m-1cd737239a/youtube.json neu schreiben (vidIQ) – daraus kommen alle YouTube-Grafiken
+  2. die übrigen Zahlen unter DATEN ändern
+  3. python3 _dashboard/grafik.py
+Das Skript ersetzt im Dashboard alles zwischen <!-- GRAFIK-START … --> und <!-- GRAFIK-ENDE -->
+sowie zwischen <!-- YTGRAFIK-START … --> und <!-- YTGRAFIK-ENDE -->.
 Achsen und Tabellen rechnet es selbst. Höchstens 8 Balken je Grafik, älteste weglassen.
 Karte nie von Hand ändern. Der Ordner _dashboard wird von GitHub Pages nicht veröffentlicht.
 """
+import datetime
+import json
 import pathlib
 
 ZIEL = pathlib.Path(__file__).resolve().parent.parent / "werkzeuge/p-50420e5358/index.html"
+YT = json.loads((ZIEL.parent.parent / "m-1cd737239a/youtube.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- DATEN
 STAND = "21.12."
@@ -23,10 +30,6 @@ GOOGLE = [
     ("Passung", "#9c36b5", [0, 0, 3, 28, 83, 99, 42]),
     ("Dreieck", "#e8a400", [28, 36, 20, 18, 37, 46, 16]),
 ]
-
-# YouTube-Aufrufe je Woche – Quelle: vidIQ (Tageswerte)
-YOUTUBE_X = ["23.11.", "30.11.", "7.12.", "14.12.*"]
-YOUTUBE = [("Aufrufe", "#e03131", [0, 289, 230, 242])]
 
 # Pinterest-Impressionen – Quelle: Windsor (pinterest_organic). Noch je Tag; sobald
 # 2–3 volle Wochen da sind (Auswertung ~11.1.), auf Wochen umstellen (PINTEREST_EINHEIT = "Woche").
@@ -50,7 +53,7 @@ LINKEDIN = [  # Nr., Thema, Datum, Impressionen, erreichte Personen, Reaktionen,
     ("L05", "Dreieck", "14.1.", None, None, None, None),
 ]
 
-FUSSNOTE = "* Woche noch unvollständig (Google bis 19.12., YouTube bis 18.12.)."
+GOOGLE_BIS = "19.12."
 # ----------------------------------------------------------------------
 
 B, L, UNTEN, OBEN = 340, 30, 26, 16
@@ -119,6 +122,98 @@ def linkedin():
     return "".join(o) + "</svg>"
 
 
+def kurz(tag):
+    d = datetime.date.fromisoformat(tag)
+    return f"{d.day}.{d.month}."
+
+
+def wochen(zeilen):
+    """Tageswerte [Tag, a, b, …] zu Wochen ab Montag zusammenzählen; höchstens die letzten 8."""
+    w = {}
+    for tag, *werte in zeilen:
+        d = datetime.date.fromisoformat(tag)
+        mo = d - datetime.timedelta(days=d.weekday())
+        w[mo] = [x + y for x, y in zip(w.get(mo, [0] * len(werte)), werte)]
+    letzter = datetime.date.fromisoformat(zeilen[-1][0])
+    xs = [kurz(m.isoformat()) + ("*" if m + datetime.timedelta(days=6) > letzter else "") for m in sorted(w)]
+    return xs[-8:], [list(r) for r in zip(*[w[m] for m in sorted(w)][-8:])]
+
+
+F_VIDEO, F_SHORT = "#e03131", "#ff922b"
+F_HERKUNFT = ["#20c997", "#ff922b", "#e03131", "#4dabf7", "#9775fa", "#868e96"]
+F_KURVE = {"Y01": ("Dreieck", "#e8a400"), "Y02": ("Knotenblech", "#339af0"), "Y03": ("Schraube", "#2f9e44"),
+           "Y04": ("Passung", "#be4bdb"), "Y05": ("Schweißnaht", "#f4511e")}
+
+
+def youtube_wochen():
+    xs, (videos, shorts) = wochen(YT["tageArt"])
+    return xs, [("Videos", F_VIDEO, videos), ("Shorts", F_SHORT, shorts)]
+
+
+def rangliste():
+    """Waagerechte Balken: Aufrufe je Video, meistgesehenes oben."""
+    v = sorted(YT["videos"], key=lambda x: -x["aufrufe"])
+    mx, zeile, links = v[0]["aufrufe"], 19, 118
+    o = [f'<svg viewBox="0 0 {B} {len(v)*zeile+4}" role="img" aria-label="Aufrufe je Video">']
+    for i, x in enumerate(v):
+        y, short = i * zeile + 2, x["nr"].startswith("S")
+        name = x.get("kurz") or x["titel"]
+        breite = x["aufrufe"] / mx * (B - links - 30)
+        o.append(f'<text x="{links-6}" y="{y+11}" font-size="9" text-anchor="end" fill="currentColor">{name}</text>'
+                 f'<rect x="{links}" y="{y+2}" width="{breite:.1f}" height="12" rx="3" fill="{F_SHORT if short else F_VIDEO}"/>'
+                 f'<text x="{links+breite+4:.1f}" y="{y+11}" font-size="9" fill="currentColor">{x["aufrufe"]}</text>')
+    return "".join(o) + "</svg>"
+
+
+def zuschauerkurve():
+    hoehe = 170
+    o, y, boden = rahmen(hoehe, "Wie lange die Zuschauer dranbleiben", 100)
+    px = lambda p: L + 4 + p / 100 * (B - L - 12)
+    for v in YT["videos"]:
+        if "kurve" in v:
+            pkt = " ".join(f"{px(p):.1f},{y(min(w, 100)):.1f}" for p, w in v["kurve"])
+            o.append(f'<polyline points="{pkt}" fill="none" stroke="{F_KURVE[v["nr"]][1]}" stroke-width="2" stroke-linejoin="round"/>')
+    for p, t in ((0, "Anfang"), (25, "¼"), (50, "Mitte"), (75, "¾"), (100, "Ende")):
+        o.append(unter(max(L + 14, min(px(p), B - 12)), boden + 12, t))
+    return "".join(o) + "</svg>"
+
+
+def yt_karte():
+    ueber = lambda t: f'<p class="s" style="margin-top:14px"><b>{t}</b></p>'
+    xs, hk = wochen(YT["tageHerkunft"])
+    herkunft = [(n, f, w) for n, f, w in zip(YT["tageHerkunftSpalten"], F_HERKUNFT, hk)]
+    _, (_, sh) = wochen(YT["tageArt"])
+    alle, shorts = sum(a + b for _, a, b in YT["tageArt"]), sum(b for *_, b in YT["tageArt"])
+    kurven = [v for v in YT["videos"] if "kurve" in v]
+    kpi = lambda k, w, u: f'<div class="kpi"><small>{k}</small><b>{w}</b><small>{u}</small></div>'
+    beste = max(YT["videos"], key=lambda v: v["aufrufe"])
+    return "\n    ".join([
+        '<div class="gk">',
+        f'<p class="s muted">Stand {STAND} · Aufrufe bis {kurz(YT["tageArt"][-1][0])} (YouTube meldet 1–2 Tage später)</p>',
+        '<div class="grid">' + kpi("Aufrufe", alle, "seit 30.11.") + kpi("Abonnenten", YT["kanal"]["abos"], f'{YT["kanal"]["videos"]} Videos und Shorts')
+        + kpi("Aufrufe der Shorts", f"{shorts}", f"{round(shorts/alle*100)} % aller Aufrufe") + kpi("YouTube-Suche", sum(hk[2]), f"letzte Woche {hk[2][-1]}, davor {hk[2][-2]}") + "</div>",
+        ueber("Woher kommen die Zuschauer? (Aufrufe pro Woche)"),
+        gestapelt(xs, herkunft, "Herkunft der YouTube-Aufrufe pro Woche", 190),
+        legende([(n, f) for n, f, _ in herkunft]),
+        reihen_tabelle("Zahlen je Herkunft und Woche", "Woche ab", xs, herkunft),
+        ueber("Welche Videos laufen am besten? (Aufrufe insgesamt)"),
+        rangliste(),
+        legende([("Video", F_VIDEO), ("Short", F_SHORT)]),
+        ueber("Wie lange bleiben die Zuschauer dran? (in % der Zuschauer)"),
+        zuschauerkurve(),
+        legende([F_KURVE[v["nr"]] for v in kurven]),
+        '<div class="erkl"><b>So liest du das:</b> Die Linie beginnt bei 100 %. Fällt sie steil, springen dort viele ab. Bei allen fünf Videos ist nach '
+        f'{min(v["halbeNach"] for v in kurven)}–{max(v["halbeNach"] for v in kurven)} Sekunden die Hälfte weg. Von denen, die dann noch da sind, bleibt meist mehr als die Hälfte bis zum Ende. '
+        'Die ersten Sekunden sind also am wichtigsten. (Noch wenige Zuschauer, deshalb nur ein erster Hinweis.)</div>',
+        tabelle("Zahlen je Video", ["Video", "Aufrufe", "aktiv", "Ø Sek.", "Ø gesehen", "Likes"],
+                [[f'{v["nr"]} {v.get("kurz") or v["titel"]}', v["aufrufe"], v["aktiv"], v["dauer"], f'{round(v["prozent"])} %', v["likes"]]
+                 for v in sorted(YT["videos"], key=lambda x: -x["aufrufe"])]),
+        '<p class="s muted">„Aktiv“ = Zuschauer, die wirklich hinschauen. YouTube zählt einen Aufruf schon ab dem ersten Bild. '
+        "Länder: " + ", ".join(f"{n} {w}" for n, w in YT["laender"]) + " – die übrigen nennt YouTube bei so kleinen Zahlen noch nicht.</p>",
+        '<p class="s muted">* Woche noch unvollständig.</p>',
+    ]) + "\n    </div>"
+
+
 def legende(paare):
     return '<div class="gleg">' + "".join(f'<span><i style="background:{f}"></i>{n}</span>' for n, f in paare) + "</div>"
 
@@ -148,7 +243,9 @@ def karte():
         legende([(n, f) for n, f, _ in GOOGLE]),
         reihen_tabelle("Zahlen je Webseite und Woche", "Woche ab", GOOGLE_X, GOOGLE),
         ueber("YouTube – Aufrufe aller Videos und Shorts (pro Woche)"),
-        gestapelt(YOUTUBE_X, YOUTUBE, "YouTube-Aufrufe pro Woche", 150),
+        gestapelt(*youtube_wochen(), "YouTube-Aufrufe pro Woche", 150),
+        legende([("Videos", F_VIDEO), ("Shorts", F_SHORT)]),
+        '<p class="s muted">Mehr dazu weiter unten in der Karte „▶️ YouTube“: Herkunft, Rangliste und wie lange die Zuschauer dranbleiben.</p>',
         ueber(f"Pinterest – wie oft deine Pins gezeigt wurden (pro {PINTEREST_EINHEIT})"),
         gestapelt(PINTEREST_X, PINTEREST, f"Pinterest-Impressionen pro {PINTEREST_EINHEIT}", 150),
         legende([(n, f) for n, f, _ in PINTEREST]),
@@ -159,15 +256,21 @@ def karte():
         legende([("Impressionen (wie oft gezeigt)", FARBE_IMPR), ("erreichte Personen", FARBE_PERS)]),
         f'<p class="s muted">Stand {LINKEDIN_STAND}, aus deinen Screenshots.</p>',
         tabelle("Zahlen je Beitrag", ["Beitrag", "Datum", "Impr.", "Pers.", "Reakt.", "Komm."], li_zeilen),
-        f'<p class="s muted">{FUSSNOTE}</p>',
+        f'<p class="s muted">* Woche noch unvollständig (Google bis {GOOGLE_BIS}, YouTube bis {kurz(YT["tageArt"][-1][0])}).</p>',
     ]) + "\n  </div>"
+
+
+def ersetze(s, marke, inhalt, einzug):
+    start, ende = f"<!-- {marke}-START", f"<!-- {marke}-ENDE -->"
+    assert s.count(start) == 1 and s.count(ende) == 1, f"Markierung {marke} fehlt im Dashboard"
+    a = s.index("-->\n", s.index(start)) + 4
+    b = s.index(ende)
+    return s[:a] + einzug + inhalt + "\n" + einzug + s[b:]
 
 
 if __name__ == "__main__":
     s = ZIEL.read_text(encoding="utf-8")
-    start, ende = "  <!-- GRAFIK-START", "<!-- GRAFIK-ENDE -->"
-    assert s.count(start) == 1 and s.count(ende) == 1, "Markierungen fehlen im Dashboard"
-    a = s.index("-->\n", s.index(start)) + 4
-    b = s.index("  " + ende)
-    ZIEL.write_text(s[:a] + "  " + karte() + "\n" + s[b:], encoding="utf-8")
-    print("Grafik-Karte neu geschrieben, Stand", STAND)
+    s = ersetze(s, "GRAFIK", karte(), "  ")
+    s = ersetze(s, "YTGRAFIK", yt_karte(), "    ")
+    ZIEL.write_text(s, encoding="utf-8")
+    print("Grafiken neu geschrieben, Stand", STAND)
