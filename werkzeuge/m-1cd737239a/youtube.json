@@ -429,7 +429,18 @@
    "kurz": "3-4-5-Trick (Short)"
   }
  ],
- "geplant": [],
+ "geplant": [
+  {
+   "nr": "S06",
+   "titel": "Diagonalstrebe",
+   "am": "2026-12-23"
+  },
+  {
+   "nr": "S07",
+   "titel": "Konsole – welches a-Maß?",
+   "am": "2026-12-26"
+  }
+ ],
  "taeglich": [
   [
    "2026-11-30",

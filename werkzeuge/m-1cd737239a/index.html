@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.7.2</title>
+<title>DT-ProfiTools Monitor 2.7.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -46,10 +46,10 @@ button.btn,label.btn{display:inline-flex;align-items:center;justify-content:cent
 button.btn.pri{background:var(--accent);border-color:var(--accent);color:#04212b}button.btn:disabled{opacity:.5}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 input[type=password],input[type=text],select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:1rem;min-height:44px;width:100%}
-details{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:8px 0;background:var(--panel2)}
-details>summary{cursor:pointer;font-weight:700;padding:11px 0;list-style:none;display:flex;justify-content:space-between;gap:8px}
-details>summary::after{content:"▸";color:var(--muted);transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
-details>div{padding:0 0 12px}
+details{border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0;background:var(--panel2);overflow:hidden}
+details>summary{cursor:pointer;font-weight:700;padding:11px 12px;list-style:none;display:flex;gap:8px;align-items:flex-start;background:rgba(56,189,248,.13);background:color-mix(in srgb,var(--accent) 15%,var(--panel2));border-left:4px solid var(--accent)}
+details>summary::before{content:"";width:20px;height:20px;border-radius:50%;margin-top:1px;transition:transform .15s;flex:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 6l4.5 4L8 14' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}details[open]>summary::before{transform:rotate(90deg)}
+details>div,details>ul{padding:10px 12px 12px}details>ul{margin:0;padding-left:28px}
 .info{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font:700 .8rem system-ui;background:none;cursor:pointer;flex:none}
 .tip{display:none;background:var(--panel2);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:6px 0 10px;font-size:.88rem}.tip.on{display:block}
 table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -72,10 +72,11 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.2</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.3</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
+  <div class="s"><a href="../p-50420e5358/">📋 Zum Projekt-Dashboard</a></div>
 </header>
 <div id="chartTip"></div>
 
@@ -207,7 +208,7 @@ a{color:var(--accent)}
     <div class="tip" id="tipYt">Die Zahlen holt Claude bei jeder Auswertung über vidIQ aus YouTube Analytics und legt sie hier ab – du musst nichts hineinladen. <b>Aufrufe</b> zählt YouTube schon ab dem ersten Bild; <b>aktive Aufrufe</b> nur Zuschauer, die wirklich dranbleiben. YouTube-Analytics-Daten haben etwa 2 Tage Verzug. Viele Aufrufe kommen noch aus dem eigenen Umfeld (geteilte Links) – wichtig für fremde Reichweite sind <b>YouTube-Suche</b> und <b>vorgeschlagene Videos</b>.</div>
     <div id="ytStand" class="s muted"></div>
     <div class="grid" id="kpiYt"></div>
-    <div class="row"><a class="btn" id="ytLink" href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">↗ Kanal öffnen</a><button class="btn" id="btnYt">🔄 Neu laden</button></div>
+    <div class="row"><a class="btn" id="ytLink" href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">↗ Kanal öffnen</a><button class="btn" id="btnYt">🔄 Neu laden</button><a class="btn" href="../p-50420e5358/#zahlen">📋 Auswertung im Dashboard</a></div>
   </div>
   <div class="card"><h2>Aufrufe pro Tag</h2><div id="ytChart"></div></div>
   <div class="card"><h2>Videos und Shorts</h2><div id="ytVideos" class="scroll"></div></div>
@@ -881,18 +882,19 @@ function renderYt(){
   if (!yt) { $('kpiYt').innerHTML = '<div class="empty">Noch keine YouTube-Zahlen geladen.</div>'; return; }
   const st = yt.staende || [], last = st[st.length - 1] || {}, prev = st[st.length - 2];
   const diff = (a, b) => b == null || a == null ? '' : ` (${a - b >= 0 ? '+' : ''}${fmt(a - b)} seit ${dm(prev.at)})`;
+  const plan = (yt.geplant || []).filter(g => g.am >= today()); // schon Erschienenes nicht mehr als eingeplant zeigen (2.7.3)
   const vids = yt.videos || [], her = yt.herkunft || [], hs = her.reduce((a, h) => a + h.aufrufe, 0);
   const suche = her.find(h => /Suche/.test(h.name)), vorg = her.find(h => /Vorgeschlagen/.test(h.name));
   $('ytStand').innerHTML = `Stand ${dm(yt.stand)} · Analytics-Daten bis ${dm(yt.datenBis)}`;
   $('kpiYt').innerHTML = kpi('Aufrufe gesamt', fmt(yt.kanal?.aufrufe), 'Kanal' + diff(last.aufrufe, prev?.aufrufe)) + kpi('Abonnenten', fmt(yt.kanal?.abos), diff(last.abos, prev?.abos).trim() || 'Kanal') +
-    kpi('Öffentlich', fmt(yt.kanal?.videos), (yt.geplant || []).length ? (yt.geplant.length + ' Shorts eingeplant') : 'Videos und Shorts') +
+    kpi('Öffentlich', fmt(yt.kanal?.videos), plan.length ? (plan.length + (plan.length === 1 ? ' Short' : ' Shorts') + ' eingeplant') : 'Videos und Shorts') +
     kpi('Über YouTube-Suche', fmt(suche?.aufrufe), hs ? Math.round((suche?.aufrufe || 0) / hs * 100) + ' % der Aufrufe' + (vorg ? ' · Vorschläge ' + fmt(vorg.aufrufe) : '') : '');
   const td = yt.taeglich || [];
   chart($('ytChart'), td.map(r => dm(r[0]).slice(0, 6)), [{name:'Aufrufe', color:'#ef4444', data: td.map(r => r[1]), bar:true}, {name:'aktive Aufrufe', color:'#38bdf8', data: td.map(r => r[2])}]);
   const pc = v => v == null ? '–' : fmt1(v) + ' %', sec = v => v == null ? '–' : v + ' s';
   $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th><th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
     [...vids].sort((a, b) => (b.aufrufe || 0) - (a.aufrufe || 0)).map(v => `<tr><td><span class="pill ${v.art === 'Short' ? 'warn' : ''}">${esc(v.nr)}</span></td><td><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.titel)}</a><br><small class="muted">seit ${dm(v.seit)}</small></td><td class="n">${fmt(v.aufrufe)}</td><td class="n">${fmt(v.aktiv)}</td><td class="n">${sec(v.dauer)}</td><td class="n">${pc(v.prozent)}</td><td class="n">${fmt(v.abos)}</td><td class="n">${fmt(v.likes)}</td></tr>`).join('') + '</table>' +
-    ((yt.geplant || []).length ? '<p class="s muted">Eingeplant: ' + yt.geplant.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (yt.notiz ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
+    (plan.length ? '<p class="s muted">Eingeplant: ' + plan.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (yt.notiz ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
   const mx = Math.max(1, ...her.map(h => h.aufrufe));
   $('ytHerkunft').innerHTML = her.length ? `<p class="s muted">Zeitraum ${esc(yt.herkunftZeitraum || '')} · ${fmt(hs)} Aufrufe</p>` + her.map(h => `<div class="s" style="margin:6px 0"><div class="hrow"><span>${esc(h.name)}</span><b>${fmt(h.aufrufe)} <small class="muted">${Math.round(h.aufrufe / hs * 100)} %</small></b></div><div class="bar"><i style="width:${h.aufrufe / mx * 100}%;background:${/Suche|Vorgeschlagen/.test(h.name) ? 'var(--ok)' : 'var(--accent)'}"></i></div></div>`).join('') + '<p class="s muted">Grün = fremde Reichweite über YouTube selbst.</p>' : '<div class="empty">Keine Herkunftsdaten.</div>';
   $('ytStaende').innerHTML = '<table><tr><th>Stand</th><th class="n">Aufrufe</th><th class="n">Abos</th><th class="n">öffentlich</th><th class="n">über Suche</th></tr>' + [...st].reverse().map(s => `<tr><td>${dm(s.at)}</td><td class="n">${fmt(s.aufrufe)}</td><td class="n">${fmt(s.abos)}</td><td class="n">${fmt(s.videos)}</td><td class="n">${fmt(s.suche)}</td></tr>`).join('') + '</table>';
@@ -997,7 +999,7 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.7.2 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.7.3 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
