@@ -19,6 +19,10 @@ noch in Suchmaschinen auf.
 
 ## Wichtige Regeln
 
+- **Ergebnis zuerst (21.12., Dieters Entscheidung):** Jedes neue Video und jeder neue Short zeigt in den
+  **ersten 5 Sekunden das fertige Ergebnis**, danach Eingabe und Rechenweg. Grund: Bei Y01–Y05 war nach
+  10–15 s die Hälfte der Zuschauer weg (Kurven: Dashboard → Zahlen → „▶️ YouTube“). S06/S07 waren da schon
+  fertig und eingeplant; vorhandene Videos bleiben vorerst. Wirkung bei jeder Auswertung an der Kurve prüfen.
 - **Claude filmt selbst:** Das Programm läuft in Claudes Browser (aus dem GitHub-Repo, ohne
   Internet). Ein Skript tippt die Werte ein und macht scharfe Bilder (doppelte Auflösung).
   Dieter muss nichts aufnehmen. Werkzeuge in `werkzeuge/` (je Video ein Unterordner y01–y05).
