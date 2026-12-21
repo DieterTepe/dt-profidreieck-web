@@ -23,6 +23,19 @@ noch in Suchmaschinen auf.
   **ersten 5 Sekunden das fertige Ergebnis**, danach Eingabe und Rechenweg. Grund: Bei Y01–Y05 war nach
   10–15 s die Hälfte der Zuschauer weg (Kurven: Dashboard → Zahlen → „▶️ YouTube“). S06/S07 waren da schon
   fertig und eingeplant; vorhandene Videos bleiben vorerst. Wirkung bei jeder Auswertung an der Kurve prüfen.
+- **Frühes Abspringen: lange beobachten, nichts umbauen (21.12., Dieters Entscheidung).** Y01–Y05 bleiben, wie sie
+  sind. Unsere Videos sind Spezialthemen mit kleinem Fachpublikum und werden **nicht an Standardvideos gemessen**,
+  nur an den eigenen früheren Zahlen. Dieters Vermutung: Viele kommen mit falscher Vorstellung und gehen gleich
+  wieder, die Richtigen bleiben (22–33 % bis zum Ende).
+  - **Zahlen dazu** (vidIQ, lange Videos samt Intros, 29.11.–20.12., aktive Aufrufe / Ø Dauer / Ø angesehen):
+    Startseite und Abo-Feed 65 / 40 s / 49 % · Kanalseite 41 / 34 s / 45 % · Playlists 62 / 31 s / 52 % (mit Intros) ·
+    YouTube-Suche 12 von 48 Aufrufen / 22 s / 26 % · externe Links 82 / 15 s / 24 %, davon Android-System 28 (15 s),
+    Claude-App 23 (7 s), WhatsApp 9 (45 s), GitHub 6, Chrome 6, Rest 6. Die Links sind außer WhatsApp vermutlich meist
+    Dieters eigene Kontrollen und drücken die Kurve. Für einen Beweis sind die Zahlen zu klein.
+  - **Bei jeder großen Auswertung:** Ø Dauer nach Herkunft ansehen (Suche und Startseite getrennt von externen
+    Links) und hier vergleichen. Die Zuschauerkurve selbst lässt sich nicht nach Herkunft trennen.
+  - **Möglicher Test an einem Video** (Y03: Titelkarte im Studio-Editor wegschneiden, Link und Aufrufe bleiben):
+    grundsätzlich in Ordnung, aber erst mit deutlich mehr Daten (Claudes Vorschlag: frühestens ~März 2027) und nur nach Dieters Freigabe.
 - **Claude filmt selbst:** Das Programm läuft in Claudes Browser (aus dem GitHub-Repo, ohne
   Internet). Ein Skript tippt die Werte ein und macht scharfe Bilder (doppelte Auflösung).
   Dieter muss nichts aufnehmen. Werkzeuge in `werkzeuge/` (je Video ein Unterordner y01–y05).
