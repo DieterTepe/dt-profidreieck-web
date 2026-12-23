@@ -1,5 +1,6 @@
 # Prueft alle Links, Bilder und Videos der Seite auf Erreichbarkeit.
 # Laeuft nach jeder Veroeffentlichung und zusaetzlich jeden Montag (falls extern etwas wegfaellt).
+# ldi.nrw.de (Datenschutzbehoerde NRW) antwortet GitHub seit 23.12.2026 nicht mehr - Adresse stimmt, wird uebersprungen.
 # 503 (Server kurz ueberlastet, z. B. GitHub Pages) zaehlt nicht als kaputter Link; 404 usw. weiterhin schon.
 name: Links pruefen
 
@@ -40,6 +41,7 @@ jobs:
             --exclude "reddit\.com"
             --exclude "youtube\.com"
             --exclude "youtu\.be"
+            --exclude "ldi\.nrw\.de"
             --exclude-path "google[0-9a-f]+\.html"
             --exclude-path "werkzeuge/p-"
             './**/*.html' config.js
