@@ -105,6 +105,17 @@ button.copy.ok::after{content:"kopiert ✓";margin-left:auto;color:var(--ok);fon
 .hide{display:none!important}
 mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 .foot{color:var(--muted);font-size:.78rem;text-align:center;margin:18px 0 6px}
+a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;color:#fff;border:0;background:linear-gradient(110deg,#0b6f88,#143a63);text-decoration:none}
+.gv>span{position:relative}.gv b{display:block;font-size:1.08rem;line-height:1.25}.gv small{display:block;margin-top:3px;font-size:.84rem;color:#d3e6f0}
+.gv .play{flex:none;width:48px;height:48px;border-radius:50%;background:#fff}.gv .play::after{content:"";position:absolute;left:19px;top:14px;border-left:16px solid #0b6f88;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.gv .play::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:gvring 2.4s ease-out infinite}
+.gv .pf{margin-left:auto;font-size:1.5rem;animation:gvpf 2.4s ease-in-out infinite}
+.gv::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-110%);animation:gvglanz 4.8s ease-in-out infinite}
+.gv:active{filter:brightness(1.15)}.gv:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+@keyframes gvring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.45);opacity:0}}
+@keyframes gvpf{0%,100%{transform:none}50%{transform:translateX(5px)}}
+@keyframes gvglanz{0%,45%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.gv::after,.gv .play::before,.gv .pf{animation:none}}
 </style>
 </head>
 <body>
@@ -120,6 +131,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 <!-- ============ START ============ -->
 <section class="tab on" id="t-start">
+  <!-- Knopf zur privaten Vorschauseite des Chats "Große Video2" (Claude-Seite, nur mit Dieters Anmeldung; hier nur der Link, keine Bilder) -->
+  <a class="card gv" href="https://claude.ai/artifact/D8xNbuUWNbUmSM9N79FV63" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Große Videos: Vorschau öffnen</b><small>Videos, Räume, Mimiken, Drehbuch. Vorarbeit, nur mit deiner Claude-Anmeldung.</small></span><span class="pf" aria-hidden="true">→</span></a>
+
   <div class="card">
     <h2>Worum geht es?</h2>
     <p>Du hast vier Berechnungsprogramme (Dreieck, Schraube, Passung, Schweißnaht) und eine Hauptseite zum Kaufen. Seit dem 18.11.2026 machen wir alles fit für Suchmaschinen: Google, Bing und KI-Dienste sollen die Seiten finden, verstehen und gut anzeigen.</p>
@@ -301,6 +315,13 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>23.12. – Große Videos: Vorschauseite und Avatar-Baukasten</summary><div class="in">
+      <ul class="s">
+        <li>Oben auf der Startseite öffnet ein neuer Knopf deine private Vorschauseite: Videos, Räume, Mimiken und Drehbuch direkt ansehen und bewerten.</li>
+        <li>Der <b>Avatar-Baukasten</b> ist fertig: Er setzt dich in Büro, Werkstatt oder Studio und über echte Programmaufnahmen.</li>
+        <li>Neue Arbeitsweise: Der Chat „Große Video2“ arbeitet abgekapselt vor. Die anderen Chats bekommen nur <b>fertige Teilergebnisse mit Begründung</b>.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>21.12. nachts – Projekt aufgeräumt: jeder Chat braucht weniger Tokens</summary><div class="in">
       <ul class="s">
         <li>Jeder Chat liest vor jeder Arbeit <b>Projekt.md</b>. Sie enthält jetzt nur noch, was immer gebraucht wird. Der Rest liegt in eigenen Dokumenten, die nur bei Bedarf gelesen werden. Es ging nichts verloren.</li>
@@ -320,14 +341,14 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
       </ul>
     </div></details></div>
 
+
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">9</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. abends – Täglicher Abruf läuft zuverlässig</summary><div class="in">
       <p>Geplante Prüfung: Am 20.12. und 21.12. kam jeden Tag mindestens ein automatischer Abruf, alle erfolgreich – nur ein paar Stunden später als geplant (bei GitHub normal). Die Zahlen sind damit jeden Tag frisch, es braucht keinen Ersatz.</p>
     </div></details></div>
-
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">8</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>21.12. – Zwei neue Shorts eingeplant (23. und 26.12.)</summary><div class="in">
       <ul class="s"><li><b>S06 Diagonalstrebe</b> (Dreieck): Pfosten 900, Riegel 1600 → Strebe 1835,76 mm, Sägewinkel 29,36° – online Mi 23.12., 17 Uhr.</li>
       <li><b>S07 Konsole – welches a-Maß?</b> (Schweißnaht): I 100 × 200, S355, 35 kNm + 40 kN → a = 3 mm – online Sa 26.12., 17 Uhr.</li>
@@ -1055,8 +1076,9 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   <div class="card">
     <h2>🗺️ Pläne für später</h2>
     <details><summary>🎬 Große Videos (Planung) <span class="pill">Start frühestens Anfang 2027</span></summary><div class="in">
-      <p class="s">Eigener Chat <b>„Große Videos“</b> – dort wird Schritt für Schritt geplant und später gebaut. Diese Karte ist die übersichtliche Fassung von <code>GrosseVideo.md</code> und wird nur aktualisiert, wenn du es sagst.</p>
-      <div class="erkl"><b>Stand der Dinge (17.12., ca. 11:25):</b> Erstes großes Video = <b>allgemeines Startvideo</b> (alle 4 Programme, du als Person, Beweggründe, Nutzen, Vollversion), 7–10 Minuten, 3 Tonspuren DE/EN/PT. Deine Geschichte und die Berufsstationen je Programm sind gesammelt. <b>Nächster Schritt:</b> Aufbau des Drehbuchs. Noch nichts gebaut, kein Abo abgeschlossen, Higgsfield nicht aktiviert.</div>
+      <p class="s">Eigener Chat <b>„Große Video2“</b> (führt „Große Videos“ weiter). Diese Karte ist die übersichtliche Fassung von <code>GrosseVideo.md</code>. Bilder und Videos zum Ansehen: <a href="https://claude.ai/artifact/D8xNbuUWNbUmSM9N79FV63" target="_blank" rel="noopener">Vorschauseite</a>.</p>
+      <div class="erkl"><b>So arbeiten wir (23.12.):</b> Der Chat arbeitet abgekapselt vor, Zwischenstände stehen nur in <code>rtemp.md</code> und auf der Vorschauseite. Erst ein <b>fertiges Teilergebnis</b> kommt mit <b>Begründung</b> nach <code>GrosseVideo.md</code> und hierher. Grund: Beim Planen wird vieles wieder verworfen, sonst müsste das ganze Projekt ständig umgeschrieben werden.</div>
+      <div class="erkl"><b>Stand der Dinge (23.12.):</b> Erstes großes Video = <b>allgemeines Startvideo</b> (alle 4 Programme, du als Person, Beweggründe, Nutzen, Vollversion), 7–10 Minuten, 3 Tonspuren DE/EN/PT. Deine Geschichte und die Berufsstationen je Programm sind gesammelt, der Avatar steht. <b>Fertig:</b> der Avatar-Baukasten – er setzt dich in Büro, Werkstatt, Studio oder über echte Programmaufnahmen. <b>In Arbeit:</b> das Drehbuch, weiter nach Porto. Noch kein Abo abgeschlossen.</div>
 
       <details><summary>✅ Steht fest <span class="pill ok">17 Punkte</span></summary><div class="in">
         <div class="tw"><table><tr><th>Seit</th><th>Punkt</th></tr>
@@ -1070,7 +1092,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
           <tr><td>17.12.</td><td><b>Start frühestens Anfang 2027:</b> mehr Zeit für gute Ideen; erst Indexierung und YouTube-Zahlen abwarten; Claude und die Werkzeuge werden besser und günstiger. Bei jedem Wiedereinstieg liest Claude <code>GrosseVideo.md</code>.</td></tr>
           <tr><td>13.12.</td><td><b>Länger und mit gesprochener Erklärung.</b></td></tr>
           <tr><td>13.12.</td><td><b>Programm-Teil immer echt:</b> Eingabe, Rechnung, Ergebnis und Rechenweg aus echten Programmaufnahmen.</td></tr>
-          <tr><td>13.12.</td><td><b>Sprecher bist du als Avatar</b> (Grundlage: dein Profilbild), kein fremder KI-Sprecher. Platz, Größe und Form (rund oder bis zur Schulter) entscheiden wir beim Drehbuch.</td></tr>
+          <tr><td>13.12.</td><td><b>Sprecher bist du als Avatar</b> (Grundlage seit 22.12.: dein Avatar-Video), kein fremder KI-Sprecher. Platz, Größe und Form (rund oder bis zur Schulter) entscheiden wir beim Drehbuch.</td></tr>
           <tr><td>13.12.</td><td><b>Stimme möglichst wie deine eigene</b> (Stimm-Klon) – später einige Minuten saubere Aufnahme in <code>eingang</code>.</td></tr>
           <tr><td>13.12.</td><td><b>Mehrsprachig</b> über zusätzliche Tonspuren, Deutsch zuerst.</td></tr>
           <tr><td>13.12.</td><td><b>KI-Kennzeichnung:</b> „Veränderte Inhalte: Ja“ und eine Zeile in der Beschreibung.</td></tr>
@@ -1226,6 +1248,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
   <div class="card">
     <h2>🤝 Entscheidungen</h2>
     <ul class="s">
+      <li><b>23.12.: Große Videos – nur fertige Teilergebnisse</b> Der Chat „Große Video2“ arbeitet abgekapselt vor (<code>rtemp.md</code> und private Vorschauseite). Erst was fertig ist, kommt mit Begründung ins Projekt. Grund: Beim Planen wird vieles wieder verworfen; so muss nicht ständig alles umgeschrieben werden, und die anderen Chats arbeiten nur mit Festem.</li>
       <li><b>21.12.: Frühes Abspringen bei YouTube lange beobachten</b> Die fünf Videos bleiben, wie sie sind. Unsere Spezialthemen messen wir nicht an Standardvideos, sondern nur an den eigenen früheren Zahlen. Viele kommen vermutlich mit einer falschen Vorstellung und gehen gleich wieder, die Richtigen bleiben. Bei jeder großen Auswertung schauen wir, wie lange die Leute je nach Herkunft zusehen. Ein Test mit Y03 kommt frühestens im März in Frage.</li>
       <li><b>21.12.: Tokens sparen.</b> Projekt.md bleibt kurz, große Dateien werden nie ganz gelesen, und nach einer Arbeit wird einmal gesammelt eingetragen.</li>
       <li><b>21.12.: Neue Videos zeigen das Ergebnis zuerst.</b> In den ersten 5 Sekunden steht das fertige Ergebnis, danach kommt der Rechenweg. Grund: Bei allen fünf Videos war nach 10–15 Sekunden die Hälfte der Zuschauer weg. Die vorhandenen Videos bleiben vorerst, wie sie sind.</li>
@@ -1285,7 +1308,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px}
 
 <script>
 "use strict";
-const STAND = "22.12.2026";
+const STAND = "23.12.2026";
 document.getElementById("stand").textContent = "Stand " + STAND;
 
 /* ---------- Wörterbuch ---------- */
