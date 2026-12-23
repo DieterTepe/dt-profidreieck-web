@@ -44,10 +44,10 @@ PINTEREST = [
 PINTEREST_TEXT = "Bis 21.12.: 1 Klick auf einen Pin, noch keiner weiter zur Webseite. Pinterest meldet die letzten 1–2 Tage verspätet."
 
 # LinkedIn je Beitrag – Quelle: Dieters Screenshots („Statistik anzeigen“). None = noch nicht erschienen.
-LINKEDIN_STAND = "20.12."
+LINKEDIN_STAND = "22.12."
 LINKEDIN = [  # Nr., Thema, Datum, Impressionen, erreichte Personen, Reaktionen, Kommentare
-    ("L01", "Schweißnaht", "15.12.", 103, 38, 0, 1),
-    ("L02", "Passung", "17.12.", 35, 19, 1, 1),
+    ("L01", "Schweißnaht", "15.12.", 109, 38, 0, 1),
+    ("L02", "Passung", "17.12.", 42, 20, 1, 1),
     ("L03", "Schraube", "7.1.", None, None, None, None),
     ("L04", "Knotenblech", "12.1.", None, None, None, None),
     ("L05", "Dreieck", "14.1.", None, None, None, None),
