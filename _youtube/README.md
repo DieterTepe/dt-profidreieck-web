@@ -114,7 +114,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | S03 | Passung H7/g6 in 5 Sekunden, 26 s | wl7gzg3bx_o | 14.12., 17 Uhr | Y04 |
 | S04 | Schweißnaht am Rohr – Torsion, 31 s | wv-12RGkYvE | 15.12., 17 Uhr | Y05 |
 | S05 | Rechter Winkel ohne Winkelmesser? 3-4-5 nachgerechnet (60/80/100 → γ = 90°), 31 s | sCSsrqrUu_o | 16.12., 17 Uhr | Y01 |
-| S06 | Diagonalstrebe: Länge und Sägewinkel berechnen (a = 900, b = 1600, γ = 90° → c = 1835,76 mm, α = 29,36°), 32 s | kbBLpj4RPxI | 23.12., 17 Uhr | Y01 |
+| S06 | Diagonalstrebe: Länge und Sägewinkel berechnen (a = 900, b = 1600, γ = 90° → c = 1835,76 mm, α = 29,36°), 32 s | kbBLpj4RPxI | 23.12., 17 Uhr ✓ online | Y01 |
 | S07 | Kehlnaht an der Konsole: Welches a-Maß reicht? (I 100 × 200, S355, M = 35 kNm, Q = 40 kN → a_erf 2,5 → a = 3 mm, η = 0,842), 30 s | IHVNS_rie8U | 26.12., 17 Uhr | Y05 |
 
 - Shorts stehen in der Programm-Playlist und in der Gesamtübersicht. Hochgeladen über vidIQ
