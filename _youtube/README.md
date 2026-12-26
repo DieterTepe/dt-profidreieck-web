@@ -122,6 +122,13 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 - **Nach jedem Upload über vidIQ:** vidIQ setzt die **Zielgruppe** nicht → Dieter stellt in der
   Studio-App „Nein, nicht speziell für Kinder“ ein (sonst Einschränkungen bei Kommentaren/Empfehlungen).
   Vorschaubild bei Shorts optional in der App wählen (Dieter nahm das Schlussbild mit Ergebnis).
+- **Danach bei jedem Short noch zwei Schritte (Dieter, Studio-App bzw. YouTube-App):**
+  1. **„Ähnliches Video“** auswählen und speichern: das lange Video aus der Spalte „Verweis“. Dann führt ein
+     Link im Short direkt dorthin. Geht auch noch, wenn der Short schon online ist.
+  2. **Eigenen Kommentar** einfügen und **anpinnen** (••• → Anpinnen) – geht erst, wenn der Short öffentlich
+     ist (ab 17 Uhr). Eine Frage an die Zuschauer, deutsch + 🇬🇧 + 🇧🇷, mit „Abonnieren 🔔“. Claude schreibt den Text,
+     schickt ihn mit Link um 17:05 Uhr in den Chat (vorher als geplante Aufgabe anlegen), prüft ihn danach per
+     vidIQ und trägt es ein. Ob er angepinnt ist, zeigt vidIQ nicht → Dieter kurz fragen.
 - **Recherche 12.12. (vidIQ Max):** Fachbegriffe werden auf YouTube kaum gesucht (< 750/Monat, wenig
   Konkurrenz) → Zuschauer kommen über Shorts-Feed und Empfehlungen, nicht über die Suche. Titel bleiben.
   Shorts-Ideen nach dem, was bei ähnlichen Kanälen läuft („kurz erklärt“, Werkstatt-Irrtum, Mathe-Rätsel,
