@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>DT-ProfiTools Monitor 2.7.3</title>
+<title>DT-ProfiTools Monitor 2.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -72,7 +72,7 @@ a{color:var(--accent)}
 <body>
 <header>
   <div class="hrow">
-    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.7.3</small></h1>
+    <h1><span class="led" id="led"></span>DT-ProfiTools Monitor <small>2.8</small></h1>
     <button class="btn pri" id="btnAll" title="Alle GitHub-Daten abrufen">🔄 Abrufen</button>
   </div>
   <div id="status">Bereit.</div>
@@ -103,7 +103,7 @@ a{color:var(--accent)}
 <section class="tab" id="t-search">
   <div class="card">
     <h2>🤖 Automatisch aus dt-daten <button class="info" data-tip="tipDaten">i</button></h2>
-    <div class="tip" id="tipDaten">Jeden Morgen gegen 6 Uhr holt eine Automatik bei GitHub (privates Repo <b>dt-daten</b>) die Zahlen aus der Google Search Console und den Bing Webmaster Tools. Der Monitor lädt sie beim Öffnen von selbst (höchstens alle 3 Stunden) und übernimmt sie in die Diagramme und Tabellen unten – Exporte von Hand sind nicht mehr nötig. Ein Classic-Token mit dem Recht <code>repo</code> kann dt-daten schon lesen; ein Fine-grained-Token braucht zusätzlich <i>Contents: Read-only</i> für dt-daten (siehe „Mehr“ → „Sicheren Token anlegen“). Der Import von Hand unten bleibt als Ersatzweg.</div>
+    <div class="tip" id="tipDaten">Jeden Morgen gegen 6 Uhr holt eine Automatik bei GitHub (privates Repo <b>dt-daten</b>) die Zahlen aus der Google Search Console und den Bing Webmaster Tools, dazu GitHub, Lighthouse und (seit 2.8) YouTube. Der Monitor lädt sie beim Öffnen von selbst (höchstens alle 3 Stunden) und übernimmt sie in die Diagramme und Tabellen unten – Exporte von Hand sind nicht mehr nötig. Ein Classic-Token mit dem Recht <code>repo</code> kann dt-daten schon lesen; ein Fine-grained-Token braucht zusätzlich <i>Contents: Read-only</i> für dt-daten (siehe „Mehr“ → „Sicheren Token anlegen“). Der Import von Hand unten bleibt als Ersatzweg.</div>
     <div id="datenStand" class="s"></div>
     <div class="row"><button class="btn" id="btnDaten">🔄 Jetzt laden</button></div>
     <details data-id="idxGoogle"><summary>Indexstatus bei Google – jede Seite</summary><div class="scroll" id="idxTable"></div></details>
@@ -201,16 +201,16 @@ a{color:var(--accent)}
 </section>
 
 <!-- ====================== YOUTUBE ====================== -->
-<!-- Daten: youtube.json im selben Ordner – schreibt Claude bei jeder Auswertung (vidIQ). Kein fremder Abruf, kein Token. -->
+<!-- Daten: youtube.json im selben Ordner – schreibt Claude bei jeder Auswertung (vidIQ). Seit 2.8 dazu täglich Aufrufe, Likes, Abos aus dt-daten (daten/youtube.json, mit dem GitHub-Token). -->
 <section class="tab" id="t-yt">
   <div class="card">
     <h2>YouTube – Kanal DT-ProfiTools <button class="info" data-tip="tipYt">i</button></h2>
-    <div class="tip" id="tipYt">Die Zahlen holt Claude bei jeder Auswertung über vidIQ aus YouTube Analytics und legt sie hier ab – du musst nichts hineinladen. <b>Aufrufe</b> zählt YouTube schon ab dem ersten Bild; <b>aktive Aufrufe</b> nur Zuschauer, die wirklich dranbleiben. YouTube-Analytics-Daten haben etwa 2 Tage Verzug. Viele Aufrufe kommen noch aus dem eigenen Umfeld (geteilte Links) – wichtig für fremde Reichweite sind <b>YouTube-Suche</b> und <b>vorgeschlagene Videos</b>.</div>
+    <div class="tip" id="tipYt"><b>Aufrufe, Likes und Abos</b> kommen seit 2.8 jeden Tag von selbst (öffentliche Zahlen von YouTube über dt-daten). <b>Aktive Aufrufe, Dauer und Herkunft</b> gibt es dort nicht – die holt Claude weiter bei jeder großen Auswertung über vidIQ. Du musst nichts hineinladen. <b>Aufrufe</b> zählt YouTube schon ab dem ersten Bild; <b>aktive Aufrufe</b> nur Zuschauer, die wirklich dranbleiben. YouTube-Analytics-Daten haben etwa 2 Tage Verzug. Viele Aufrufe kommen noch aus dem eigenen Umfeld (geteilte Links) – wichtig für fremde Reichweite sind <b>YouTube-Suche</b> und <b>vorgeschlagene Videos</b>.</div>
     <div id="ytStand" class="s muted"></div>
     <div class="grid" id="kpiYt"></div>
     <div class="row"><a class="btn" id="ytLink" href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">↗ Kanal öffnen</a><button class="btn" id="btnYt">🔄 Neu laden</button><a class="btn" href="../p-50420e5358/#zahlen">📋 Auswertung im Dashboard</a></div>
   </div>
-  <div class="card"><h2>Aufrufe pro Tag</h2><div id="ytChart"></div></div>
+  <div class="card"><h2>Aufrufe pro Tag</h2><div id="ytChart"></div><p id="ytChartNote" class="s muted"></p></div>
   <div class="card"><h2>Videos und Shorts</h2><div id="ytVideos" class="scroll"></div></div>
   <div class="card"><h2>Woher kommen die Zuschauer?</h2><div id="ytHerkunft"></div></div>
   <div class="card"><h2>Entwicklung (Stände)</h2><div id="ytStaende" class="scroll"></div></div>
@@ -793,6 +793,14 @@ function applyLh(lj){
   lh.runs.sort((a, b) => a.at < b.at ? -1 : 1);
   return n;
 }
+// YouTube täglich (seit 2.8): öffentliche Aufrufe, Likes und Abos aus dt-daten – nur geprüfte Felder übernehmen
+function ytMeta(y){
+  const z = v => v == null || isNaN(+v) ? null : +v, tagOk = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  const tage = (y.tage || []).filter(e => e && tagOk(e.tag)).map(e => [e.tag, z(e.summeVideos), z(e.abos), z(e.videos)]).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-400);
+  const videos = (y.videos || []).filter(v => v && !v.weg && /^[\w-]{6,20}$/.test(v.id || '')).map(v => ({id: v.id, titel: String(v.titel ?? ''), seit: String(v.seit || '').slice(0, 10), laenge: z(v.laenge), aufrufe: z(v.aufrufe), likes: z(v.likes),
+    tage: (v.tage || []).filter(e => Array.isArray(e) && tagOk(e[0])).map(e => [e[0], z(e[1])]).slice(-60)}));
+  return tage.length && videos.length ? {stand: String(y.stand || ''), tage, videos} : null;
+}
 function datenMeta(d){
   const m = {abgerufen: d.abgerufen, fehler: (d.fehler || []).slice(0, 20), seiten: {}};
   for (const [url, e] of Object.entries(d.seiten || {})) {
@@ -808,16 +816,17 @@ async function loadDaten(force){
   try {
     try { await gh('/repos/' + OWNER + '/' + DATEN_REPO); }
     catch(e) { throw new Error(/nicht gefunden|Berechtigung/.test(e.message) ? 'Der Token darf dt-daten noch nicht lesen – unter „Mehr“ → „Sicheren Token anlegen“ steht, wie du ihn ergänzt.' : e.message); }
-    const [g, b, gj, lj] = await Promise.all([ghRaw('daten/google.json'), ghRaw('daten/bing.json'), ghRaw('daten/github.json'), ghRaw('daten/lighthouse.json')]);
+    const [g, b, gj, lj, yj] = await Promise.all([ghRaw('daten/google.json'), ghRaw('daten/bing.json'), ghRaw('daten/github.json'), ghRaw('daten/lighthouse.json'), ghRaw('daten/youtube.json')]);
     let n = 0; if (g) n += applyDaten('google', g); if (b) n += applyDaten('bing', b);
     const nGh = gj ? applyGithub(gj) : 0, nLh = lj ? applyLh(lj) : 0;
     const ghAb = gj ? Object.values(gj.repos || {}).map(e => (e.daily || [])[0]?.date).filter(Boolean).sort()[0] : null;
     daten = {at: Date.now(), google: g ? datenMeta(g) : null, bing: b ? datenMeta(b) : null,
       github: gj ? {abgerufen: gj.abgerufen, fehler: (gj.fehler || []).slice(0, 20), ab: ghAb || null} : null,
-      lighthouse: lj ? {abgerufen: lj.abgerufen, fehler: (lj.fehler || []).slice(0, 20), runs: (lj.runs || []).length, letzte: (lj.runs || []).map(r => r.at).sort().pop() || null} : null};
+      lighthouse: lj ? {abgerufen: lj.abgerufen, fehler: (lj.fehler || []).slice(0, 20), runs: (lj.runs || []).length, letzte: (lj.runs || []).map(r => r.at).sort().pop() || null} : null,
+      youtube: yj ? ytMeta(yj) : null};
     save(K_DATEN, daten); save(K_SEARCH, search); if (gj) { compact(); save(K_HIST, hist); } if (lj) save(K_LH, lh);
     log('dt-daten: ' + (g ? 'Google vom ' + dtAt(g.abgerufen) : 'Google noch leer') + ', ' + (b ? 'Bing vom ' + dtAt(b.abgerufen) : 'Bing noch leer') + ' – ' + n + ' Tageswerte übernommen' +
-      (gj ? '; GitHub ' + nGh + ' Tageswerte' : '; GitHub noch nicht in dt-daten') + (lj ? ', Lighthouse ' + (lj.runs || []).length + ' Messungen (' + nLh + ' neu)' : '') + '.');
+      (gj ? '; GitHub ' + nGh + ' Tageswerte' : '; GitHub noch nicht in dt-daten') + (lj ? ', Lighthouse ' + (lj.runs || []).length + ' Messungen (' + nLh + ' neu)' : '') + (daten.youtube ? ', YouTube vom ' + dtAt(daten.youtube.stand) : '') + '.');
     status(g || b ? '✅ Zahlen aus dt-daten geladen' : 'dt-daten ist erreichbar, enthält aber noch keine Zahlen (Secrets fehlen noch).', g || b ? 'ok' : 'bad');
   } catch(e) { daten = Object.assign({}, daten || {}, {err: e.message, at: Date.now()}); save(K_DATEN, daten); log('dt-daten: ' + e.message); status('❌ dt-daten: ' + e.message, 'bad'); }
   renderAll();
@@ -838,7 +847,8 @@ function renderDaten(){
     const ohneTok = name => `<div class="muted">⏳ <b>${name}</b>: noch nicht in dt-daten (Lese-Token <code>GH_TRAFFIC_TOKEN</code> fehlt noch – README in dt-daten, Schritt 4)</div>`;
     const zGh = daten.github ? `<div>✅ <b>GitHub</b>: abgerufen ${dtAt(daten.github.abgerufen)}${daten.github.ab ? ' · Historie ab ' + dm(daten.github.ab) : ''}${pillF(daten.github)}</div>` : ohneTok('GitHub');
     const zLh = daten.lighthouse ? `<div>✅ <b>Lighthouse</b>: ${daten.lighthouse.runs} Messung${daten.lighthouse.runs === 1 ? '' : 'en'}${daten.lighthouse.letzte ? ', letzte vom ' + dm(daten.lighthouse.letzte) : ''}${pillF(daten.lighthouse)}</div>` : ohneTok('Lighthouse');
-    $('datenStand').innerHTML = (daten.err ? `<div class="err">⚠️ ${esc(daten.err)}</div>` : '') + zeile('Google', daten.google) + zeile('Bing', daten.bing) + zGh + zLh +
+    const zYt = daten.youtube ? `<div>✅ <b>YouTube</b>: abgerufen ${dtAt(daten.youtube.stand)} · ${daten.youtube.videos.length} Videos und Shorts</div>` : '';
+    $('datenStand').innerHTML = (daten.err ? `<div class="err">⚠️ ${esc(daten.err)}</div>` : '') + zeile('Google', daten.google) + zeile('Bing', daten.bing) + zGh + zLh + zYt +
       (f.length ? `<details data-id="datenFehler"><summary>Hinweise vom Abruf (${f.length})</summary><ul class="s">${f.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></details>` : '') +
       `<p class="s muted">Zuletzt geladen: ${dtAt(daten.at)}</p>`; }
   const rows = [];
@@ -878,28 +888,51 @@ async function loadYt(force){
   } catch(e) { if (force) status('YouTube-Datei nicht erreichbar – zeige gespeicherten Stand.', 'bad'); }
   renderAll();
 }
+// Tageszahlen aus dt-daten; null, wenn (noch) nicht geladen oder älter als die letzte Auswertung.
+// Vergleich = Stand vor mindestens 7 Tagen, sonst der älteste vorhandene.
+function ytLive(){
+  const y = daten?.youtube; if (!y || !y.tage?.length || !y.videos?.length) return null;
+  const t = y.tage[y.tage.length - 1]; if (yt?.stand && t[0] < yt.stand) return null;
+  const vor = y.tage.slice(0, -1), cmp = [...vor].reverse().find(e => e[0] <= addDays(t[0], -7)) || vor[0] || null;
+  return {tag: t[0], stand: y.stand, aufrufe: t[1], abos: t[2], anzahl: y.videos.length, cmp, tage: y.tage, videos: y.videos};
+}
 function renderYt(){
   if (!yt) { $('kpiYt').innerHTML = '<div class="empty">Noch keine YouTube-Zahlen geladen.</div>'; return; }
   const st = yt.staende || [], last = st[st.length - 1] || {}, prev = st[st.length - 2];
   const diff = (a, b) => b == null || a == null ? '' : ` (${a - b >= 0 ? '+' : ''}${fmt(a - b)} seit ${dm(prev.at)})`;
-  const plan = (yt.geplant || []).filter(g => g.am >= today()); // schon Erschienenes nicht mehr als eingeplant zeigen (2.7.3)
-  const vids = yt.videos || [], her = yt.herkunft || [], hs = her.reduce((a, h) => a + h.aufrufe, 0);
+  const lv = ytLive(), lm = lv ? Object.fromEntries(lv.videos.map(v => [v.id, v])) : {};
+  const plan = (yt.geplant || []).filter(g => g.am >= today() && !lv?.videos.some(v => v.seit === g.am)); // schon Erschienenes nicht mehr als eingeplant zeigen (2.7.3, 2.8)
+  const plus = (a, b, seit) => a == null || b == null ? '' : a === b ? `unverändert seit ${dm(seit)}` : `${a - b >= 0 ? '+' : '−'}${fmt(Math.abs(a - b))} seit ${dm(seit)}`;
+  // Auswertung (vidIQ) + Tageszahlen: Aufrufe und Likes aus dem täglichen Abruf, neue Videos kommen von selbst dazu (Nr. über das geplante Datum)
+  const neuV = v => { const g = (yt.geplant || []).find(x => x.am === v.seit), kurz = /#shorts/i.test(v.titel) || (v.laenge != null && v.laenge <= 60);
+    return {nr: g?.nr || 'neu', titel: g?.titel || v.titel.replace(/\s*#shorts/i, ''), id: v.id, seit: v.seit, art: kurz ? 'Short' : 'Video'}; };
+  const vids = !lv ? (yt.videos || []) : [...(yt.videos || []), ...lv.videos.filter(v => !(yt.videos || []).some(x => x.id === v.id)).map(neuV)].map(v => { const l = lm[v.id]; if (!l) return v;
+    const alt = lv.cmp ? (l.tage.find(e => e[0] === lv.cmp[0]) || [])[1] : null;
+    return {...v, aufrufe: l.aufrufe ?? v.aufrufe, likes: l.likes ?? v.likes, neu: l.aufrufe == null || !lv.cmp ? null : alt != null ? l.aufrufe - alt : v.seit >= lv.cmp[0] ? l.aufrufe : null}; });
+  const her = yt.herkunft || [], hs = her.reduce((a, h) => a + h.aufrufe, 0);
   const suche = her.find(h => /Suche/.test(h.name)), vorg = her.find(h => /Vorgeschlagen/.test(h.name));
-  $('ytStand').innerHTML = `Stand ${dm(yt.stand)} · Analytics-Daten bis ${dm(yt.datenBis)}`;
-  $('kpiYt').innerHTML = kpi('Aufrufe gesamt', fmt(yt.kanal?.aufrufe), 'Kanal' + diff(last.aufrufe, prev?.aufrufe)) + kpi('Abonnenten', fmt(yt.kanal?.abos), diff(last.abos, prev?.abos).trim() || 'Kanal') +
-    kpi('Öffentlich', fmt(yt.kanal?.videos), plan.length ? (plan.length + (plan.length === 1 ? ' Short' : ' Shorts') + ' eingeplant') : 'Videos und Shorts') +
+  $('ytStand').innerHTML = lv ? `Aufrufe, Likes, Abos: <b>${dtAt(lv.stand)}</b> (täglich automatisch)<br>Aktive Aufrufe, Dauer, Herkunft: Auswertung vom ${dm(yt.stand)}, Daten bis ${dm(yt.datenBis)}`
+    : `Stand ${dm(yt.stand)} · Analytics-Daten bis ${dm(yt.datenBis)}`;
+  $('kpiYt').innerHTML = (lv ? kpi('Aufrufe gesamt', fmt(lv.aufrufe), (lv.cmp && plus(lv.aufrufe, lv.cmp[1], lv.cmp[0])) || 'alle öffentlichen Videos') + kpi('Abonnenten', fmt(lv.abos), (lv.cmp && plus(lv.abos, lv.cmp[2], lv.cmp[0])) || 'Kanal')
+    : kpi('Aufrufe gesamt', fmt(yt.kanal?.aufrufe), 'Kanal' + diff(last.aufrufe, prev?.aufrufe)) + kpi('Abonnenten', fmt(yt.kanal?.abos), diff(last.abos, prev?.abos).trim() || 'Kanal')) +
+    kpi('Öffentlich', fmt(lv ? lv.anzahl : yt.kanal?.videos), plan.length ? (plan.length + (plan.length === 1 ? ' Short' : ' Shorts') + ' eingeplant') : 'Videos und Shorts') +
     kpi('Über YouTube-Suche', fmt(suche?.aufrufe), hs ? Math.round((suche?.aufrufe || 0) / hs * 100) + ' % der Aufrufe' + (vorg ? ' · Vorschläge ' + fmt(vorg.aufrufe) : '') : '');
-  const td = yt.taeglich || [];
+  // Tage nach der Auswertung: Zuwachs zwischen zwei Abrufen an aufeinanderfolgenden Tagen (Lücken bleiben leer)
+  const td = [...(yt.taeglich || [])], endeA = td.length ? td[td.length - 1][0] : null; let abLive = null;
+  if (lv && endeA) { const s = Object.fromEntries(lv.tage.map(e => [e[0], e[1]])), extra = [];
+    for (let d = addDays(endeA, 1); d <= lv.tag && extra.length < 120; d = addDays(d, 1)) { const a = s[d], b = s[addDays(d, -1)], z = a != null && b != null ? Math.max(0, a - b) : null; if (z != null && !abLive) abLive = d; extra.push([d, z, null]); }
+    if (abLive) td.push(...extra); }
+  $('ytChartNote').textContent = abLive ? `Ab ${dm(abLive)} aus dem täglichen Abruf (Zuwachs zum Vortag). Aktive Aufrufe kommen mit der nächsten Auswertung.` : lv ? 'Neue Tage kommen ab dem zweiten täglichen Abruf von selbst dazu.' : '';
   chart($('ytChart'), td.map(r => dm(r[0]).slice(0, 6)), [{name:'Aufrufe', color:'#ef4444', data: td.map(r => r[1]), bar:true}, {name:'aktive Aufrufe', color:'#38bdf8', data: td.map(r => r[2])}]);
   const pc = v => v == null ? '–' : fmt1(v) + ' %', sec = v => v == null ? '–' : v + ' s';
-  $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th><th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
-    [...vids].sort((a, b) => (b.aufrufe || 0) - (a.aufrufe || 0)).map(v => `<tr><td><span class="pill ${v.art === 'Short' ? 'warn' : ''}">${esc(v.nr)}</span></td><td><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.titel)}</a><br><small class="muted">seit ${dm(v.seit)}</small></td><td class="n">${fmt(v.aufrufe)}</td><td class="n">${fmt(v.aktiv)}</td><td class="n">${sec(v.dauer)}</td><td class="n">${pc(v.prozent)}</td><td class="n">${fmt(v.abos)}</td><td class="n">${fmt(v.likes)}</td></tr>`).join('') + '</table>' +
-    (plan.length ? '<p class="s muted">Eingeplant: ' + plan.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (yt.notiz ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
+  $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th>' + (lv?.cmp ? '<th class="n">neu</th>' : '') + '<th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
+    [...vids].sort((a, b) => (b.aufrufe || 0) - (a.aufrufe || 0)).map(v => `<tr><td><span class="pill ${v.art === 'Short' ? 'warn' : ''}">${esc(v.nr)}</span></td><td><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.titel)}</a><br><small class="muted">seit ${dm(v.seit)}</small></td><td class="n">${fmt(v.aufrufe)}</td>${lv?.cmp ? `<td class="n">${v.neu == null ? '–' : (v.neu > 0 ? '+' : '') + fmt(v.neu)}</td>` : ''}<td class="n">${fmt(v.aktiv)}</td><td class="n">${sec(v.dauer)}</td><td class="n">${pc(v.prozent)}</td><td class="n">${fmt(v.abos)}</td><td class="n">${fmt(v.likes)}</td></tr>`).join('') + '</table>' +
+    (plan.length ? '<p class="s muted">Eingeplant: ' + plan.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (lv?.cmp ? `<p class="s muted"><b>neu</b> = zusätzliche Aufrufe seit ${dm(lv.cmp[0])} · Aufrufe und 👍 vom ${dm(lv.tag)}, die übrigen Spalten aus der Auswertung vom ${dm(yt.stand)}</p>` : '') + (yt.notiz && !lv ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
   const mx = Math.max(1, ...her.map(h => h.aufrufe));
   $('ytHerkunft').innerHTML = her.length ? `<p class="s muted">Zeitraum ${esc(yt.herkunftZeitraum || '')} · ${fmt(hs)} Aufrufe</p>` + her.map(h => `<div class="s" style="margin:6px 0"><div class="hrow"><span>${esc(h.name)}</span><b>${fmt(h.aufrufe)} <small class="muted">${Math.round(h.aufrufe / hs * 100)} %</small></b></div><div class="bar"><i style="width:${h.aufrufe / mx * 100}%;background:${/Suche|Vorgeschlagen/.test(h.name) ? 'var(--ok)' : 'var(--accent)'}"></i></div></div>`).join('') + '<p class="s muted">Grün = fremde Reichweite über YouTube selbst.</p>' : '<div class="empty">Keine Herkunftsdaten.</div>';
   $('ytStaende').innerHTML = '<table><tr><th>Stand</th><th class="n">Aufrufe</th><th class="n">Abos</th><th class="n">öffentlich</th><th class="n">über Suche</th></tr>' + [...st].reverse().map(s => `<tr><td>${dm(s.at)}</td><td class="n">${fmt(s.aufrufe)}</td><td class="n">${fmt(s.abos)}</td><td class="n">${fmt(s.videos)}</td><td class="n">${fmt(s.suche)}</td></tr>`).join('') + '</table>';
 }
-$('btnYt').onclick = () => loadYt(true);
+$('btnYt').onclick = async () => { await loadYt(true); if (token()) loadDaten(true); };
 
 /* ================= Übersicht ================= */
 function renderStart(){
@@ -907,16 +940,17 @@ function renderStart(){
   const sum = (keys, f) => keys.reduce((a, k) => a + Object.entries(search.rows[k] || {}).filter(([d]) => d >= from).reduce((b, [, v]) => b + v[f], 0), 0);
   const gh14 = REPOS.reduce((a, r) => a + (hist[keyOf(r.repo)]?.daily || []).filter(e => e.date >= addDays(today(), -13)).reduce((b, e) => b + (e.views || 0), 0), 0);
   const last = lh.runs[lh.runs.length - 1], avgPerf = last ? last.pages.reduce((a, p) => a + (p.perf || 0), 0) / last.pages.length : null;
+  const lv = ytLive();
   const lastImp = search.imports[search.imports.length - 1];
   $('kpiStart').innerHTML = kpi('Google-Klicks (28 T)', fmt(sum(keysG, 'c')), fmt(sum(keysG, 'i')) + ' Impressionen') + kpi('Bing-Klicks (28 T)', fmt(sum(keysB, 'c')), fmt(sum(keysB, 'i')) + ' Impressionen') +
     kpi('Code-Aufrufe GitHub (14 T)', fmt(gh14), 'keine Webseiten-Besucher') + kpi('Lighthouse Ø Leistung', avgPerf != null ? Math.round(avgPerf * 100) : '–', last ? 'Messung vom ' + last.at : 'noch keine Messung') +
-    kpi('YouTube-Aufrufe', yt ? fmt(yt.kanal?.aufrufe) : '–', yt ? fmt(yt.kanal?.abos) + ' Abos · Stand ' + dm(yt.stand) : 'noch nicht geladen');
+    kpi('YouTube-Aufrufe', lv ? fmt(lv.aufrufe) : yt ? fmt(yt.kanal?.aufrufe) : '–', lv ? fmt(lv.abos) + ' Abos · Stand ' + dm(lv.tag) : yt ? fmt(yt.kanal?.abos) + ' Abos · Stand ' + dm(yt.stand) : 'noch nicht geladen');
   // Kurzfassung für das Projekt-Dashboard (gleiche Adresse → gleicher Gerätespeicher; seit 2.7). Nur diese Werte, keine Suchbegriffe.
   const bisOf = keys => keys.flatMap(k => Object.keys(search.rows[k] || {})).sort().pop() || null;
   try { localStorage.setItem(K_KURZ, JSON.stringify({v: 1, at: Date.now(),
     google: {c: sum(keysG, 'c'), i: sum(keysG, 'i'), bis: bisOf(keysG)}, bing: {c: sum(keysB, 'c'), i: sum(keysB, 'i'), bis: bisOf(keysB)},
     github14: gh14, lh: last ? {perf: avgPerf != null ? Math.round(avgPerf * 100) : null, at: last.at} : null,
-    yt: yt ? {aufrufe: yt.kanal?.aufrufe ?? null, abos: yt.kanal?.abos ?? null, stand: yt.stand || null} : null,
+    yt: lv ? {aufrufe: lv.aufrufe, abos: lv.abos, stand: lv.tag} : yt ? {aufrufe: yt.kanal?.aufrufe ?? null, abos: yt.kanal?.abos ?? null, stand: yt.stand || null} : null,
     geladen: daten?.at || null})); } catch(e) {}
   const ar = Object.keys(autoRuns).length ? autoRuns : load(K_AUTO, {});
   if (Object.keys(ar).length) {
@@ -937,7 +971,8 @@ function renderStart(){
   if (daten?.lighthouse) { if (!last || Date.now() - new Date(last.at) > 10 * 864e5) todo.push('⚡ Seit über 10 Tagen keine neue Lighthouse-Messung – der Montagslauf kam nicht. Claude fragen oder bei GitHub dt-profidreieck-web → Actions → Lighthouse → Run workflow.'); }
   else if (!last || Date.now() - new Date(last.at) > 8 * 864e5) todo.push('⚡ Neue Lighthouse-Messung (montags) hineinladen.');
   Object.values(ar).flat().filter(x => x.status === 'completed' && x.conclusion !== 'success').forEach(x => todo.push(`❗ ${WF_NAMES[x.name] || x.name} hatte einen Fehler – <a href="${x.url}" target="_blank" rel="noopener">ansehen</a>.`));
-  if (yt && Date.now() - new Date(yt.stand) > 21 * 864e5) todo.push('▶️ YouTube-Zahlen sind älter als 3 Wochen – Claude bei der nächsten Auswertung neu holen lassen.');
+  if (yt && Date.now() - new Date(yt.stand) > 21 * 864e5) todo.push('▶️ Die YouTube-Auswertung (aktive Aufrufe, Dauer, Herkunft) ist älter als 3 Wochen – Claude bei der nächsten Auswertung neu holen lassen.');
+  if (daten?.youtube && autoAt && autoAt - Date.parse(daten.youtube.stand) > 2 * 864e5) todo.push('▶️ Die täglichen YouTube-Zahlen kommen seit über 2 Tagen nicht mehr – Claude fragen.');
   if (!ui.lastBackup || Date.now() - ui.lastBackup > 30 * 864e5) todo.push('💾 Daten sichern (unter „Mehr“) – letzte Sicherung ' + (ui.lastBackup ? 'vor über 30 Tagen' : 'noch nie') + '.');
   $('todo').innerHTML = todo.length ? '<ul>' + todo.map(t => '<li>' + t + '</li>').join('') + '</ul>' : '✅ Alles erledigt.';
 }
@@ -999,11 +1034,11 @@ autoRuns = load(K_AUTO, {});
 { const before = storageKB(); compact(); save(K_HIST, hist); save(K_SEARCH, search); const freed = before - storageKB(); if (freed > 5) log(`Speicher aufgeräumt: ${fmt1(freed)} KB frei geworden.`); }
 renderSearch(); showTab(ui.tab || 't-start');
 const nRepos = REPOS.filter(r => hist[keyOf(r.repo)]?.daily?.length).length;
-log('Monitor 2.7.3 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
+log('Monitor 2.8 gestartet – GitHub-Historie für ' + nRepos + ' Repos übernommen.');
 if (ui.lastFetch) status('Letzter Abruf: ' + new Date(ui.lastFetch).toLocaleString('de-DE'), 'ok');
 if (token() && Date.now() - (ui.lastFetch || 0) > 6 * 3600e3) fetchAll();
 loadYt(false);
-if (token() && Date.now() - (daten?.at || 0) > 3 * 3600e3) loadDaten(false);
+if (token() && (Date.now() - (daten?.at || 0) > 3 * 3600e3 || (daten && !('youtube' in daten)))) loadDaten(false); // fehlt YouTube noch (vor 2.8 geladen), gleich neu holen
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
