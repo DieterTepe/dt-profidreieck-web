@@ -1,5 +1,5 @@
 # Planung große Videos – umgezogen
 
-Seit 17.12.2026 steht die Planung für die großen Videos **nicht mehr hier**, sondern im Projekt-Dokument **`claude/GrosseVideo.md`** (Projekt „Überarbeiten“ in claude.ai) – geführt im eigenen Chat **„Große Videos“**.
+Die Planung für die großen Videos steht **nicht mehr hier**, sondern im Projekt-Dokument **`claude/GrosseVideo.md`** (Projekt „Überarbeiten“ in claude.ai) – geführt im Chat **„Große Video2“**.
 
-Dort: Stand der Dinge, Steht fest, Noch offen, Verworfen, Protokoll. Werkzeuge und fertige Dateien für große Videos kommen später nach `_youtube/grosse-videos/`.
+Dort: Kurz gesagt, So arbeiten wir, Aufbau, Nächste Schritte, Werkzeuge, Steht fest, Noch offen, Folgevideos, Verworfen, Protokoll. Skripte, Rohschnitt und Avatare liegen in der privaten Ablage `dt-austausch/langfristig/avatar/` und kommen **nie in dieses öffentliche Repo**.
