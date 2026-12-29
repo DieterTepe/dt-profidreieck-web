@@ -19,41 +19,40 @@ ZIEL = pathlib.Path(__file__).resolve().parent.parent / "werkzeuge/p-50420e5358/
 YT = json.loads((ZIEL.parent.parent / "m-1cd737239a/youtube.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- DATEN
-STAND = "21.12."
+STAND = "29.12."
 
 # Google-Impressionen je Woche (Montag) und Webseite – Quelle: dt-daten, daten/google.json
-GOOGLE_X = ["2.11.", "9.11.", "16.11.", "23.11.", "30.11.", "7.12.", "14.12.*"]
+GOOGLE_X = ["2.11.", "9.11.", "16.11.", "23.11.", "30.11.", "7.12.", "14.12.", "21.12."]
 GOOGLE = [
-    ("Schweißnaht", "#d9480f", [1, 0, 1, 87, 127, 297, 238]),
-    ("Hauptseite", "#1971c2", [3, 11, 10, 38, 131, 145, 145]),
-    ("Schraube", "#2f9e44", [0, 0, 13, 62, 108, 97, 44]),
-    ("Passung", "#9c36b5", [0, 0, 3, 28, 83, 99, 42]),
-    ("Dreieck", "#e8a400", [28, 36, 20, 18, 37, 46, 16]),
+    ("Schweißnaht", "#d9480f", [1, 0, 1, 87, 127, 297, 242, 293]),
+    ("Hauptseite", "#1971c2", [3, 11, 10, 38, 131, 145, 167, 196]),
+    ("Schraube", "#2f9e44", [0, 0, 13, 62, 108, 97, 47, 46]),
+    ("Passung", "#9c36b5", [0, 0, 3, 28, 83, 99, 53, 66]),
+    ("Dreieck", "#e8a400", [28, 36, 20, 18, 37, 46, 17, 8]),
 ]
 
-# Pinterest-Impressionen – Quelle: Windsor (pinterest_organic). Noch je Tag; sobald
-# 2–3 volle Wochen da sind (Auswertung ~11.1.), auf Wochen umstellen (PINTEREST_EINHEIT = "Woche").
-PINTEREST_EINHEIT = "Tag"
-PINTEREST_X = ["17.12.", "18.12.", "19.12."]
+# Pinterest-Impressionen je Woche (Montag) – Quelle: Windsor (pinterest_organic); gezählt erst ab 17.12.
+PINTEREST_EINHEIT = "Woche"
+PINTEREST_X = ["14.12.*", "21.12."]
 PINTEREST = [
-    ("Portugiesisch", "#f59f00", [23, 11, 8]),
-    ("Englisch", "#4c6ef5", [19, 3, 4]),
-    ("Video", "#f06595", [19, 3, 2]),
-    ("Deutsch", "#12b886", [18, 2, 0]),
+    ("Portugiesisch", "#f59f00", [52, 32]),
+    ("Englisch", "#4c6ef5", [29, 14]),
+    ("Video", "#f06595", [26, 8]),
+    ("Deutsch", "#12b886", [21, 6]),
 ]
-PINTEREST_TEXT = "Bis 21.12.: 1 Klick auf einen Pin, noch keiner weiter zur Webseite. Pinterest meldet die letzten 1–2 Tage verspätet."
+PINTEREST_TEXT = "Gezählt wird erst ab 17.12. (Unternehmenskonto), die erste Woche hat also nur 4 Tage. Bis 29.12.: 1 Klick auf einen Pin, noch keiner weiter zur Webseite."
 
 # LinkedIn je Beitrag – Quelle: Dieters Screenshots („Statistik anzeigen“). None = noch nicht erschienen.
-LINKEDIN_STAND = "22.12."
+LINKEDIN_STAND = "29.12."
 LINKEDIN = [  # Nr., Thema, Datum, Impressionen, erreichte Personen, Reaktionen, Kommentare
-    ("L01", "Schweißnaht", "15.12.", 109, 38, 0, 1),
-    ("L02", "Passung", "17.12.", 42, 20, 1, 1),
+    ("L01", "Schweißnaht", "15.12.", 113, 38, 0, 1),
+    ("L02", "Passung", "17.12.", 48, 20, 1, 1),
     ("L03", "Schraube", "7.1.", None, None, None, None),
     ("L04", "Knotenblech", "12.1.", None, None, None, None),
     ("L05", "Dreieck", "14.1.", None, None, None, None),
 ]
 
-GOOGLE_BIS = "19.12."
+GOOGLE_BIS = "27.12."
 # ----------------------------------------------------------------------
 
 B, L, UNTEN, OBEN = 340, 30, 26, 16
@@ -204,7 +203,8 @@ def yt_karte():
         legende([F_KURVE[v["nr"]] for v in kurven]),
         '<div class="erkl"><b>So liest du das:</b> Die Linie beginnt bei 100 %. Fällt sie steil, springen dort viele ab. Bei allen fünf Videos ist nach '
         f'{min(v["halbeNach"] for v in kurven)}–{max(v["halbeNach"] for v in kurven)} Sekunden die Hälfte weg. Von denen, die dann noch da sind, bleibt meist mehr als die Hälfte bis zum Ende. '
-        'Die ersten Sekunden sind also am wichtigsten. (Noch wenige Zuschauer, deshalb nur ein erster Hinweis.)</div>',
+        'Die ersten Sekunden sind also am wichtigsten. (Noch wenige Zuschauer, deshalb nur ein erster Hinweis.'
+        + (f' Kurven: Stand {kurz(YT["kurveStand"])}' if YT.get("kurveStand") else '') + ')</div>',
         tabelle("Zahlen je Video", ["Video", "Aufrufe", "aktiv", "Ø Sek.", "Ø gesehen", "Likes"],
                 [[f'{v["nr"]} {v.get("kurz") or v["titel"]}', v["aufrufe"], v["aktiv"], v["dauer"], f'{round(v["prozent"])} %', v["likes"]]
                  for v in sorted(YT["videos"], key=lambda x: -x["aufrufe"])]),
