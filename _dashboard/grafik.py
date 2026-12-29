@@ -21,8 +21,10 @@ YT = json.loads((ZIEL.parent.parent / "m-1cd737239a/youtube.json").read_text(enc
 # ---------------------------------------------------------------- DATEN
 STAND = "29.12."
 
-# Google-Impressionen je Woche (Montag) und Webseite – Quelle: dt-daten, daten/google.json
-GOOGLE_X = ["2.11.", "9.11.", "16.11.", "23.11.", "30.11.", "7.12.", "14.12.", "21.12."]
+# Wochen laufen von Montag bis Sonntag. Unter jedem Balken steht der erste und der letzte Tag mit Zahlen;
+# ein * kommt von selbst dazu, wenn der Woche am Ende noch Tage fehlen.
+# Google-Impressionen je Woche und Webseite – Quelle: dt-daten, daten/google.json
+GOOGLE_AB, GOOGLE_BIS = "2026-11-02", "2026-12-27"  # Montag des ersten Balkens, letzter Tag mit Zahlen
 GOOGLE = [
     ("Schweißnaht", "#d9480f", [1, 0, 1, 87, 127, 297, 242, 293]),
     ("Hauptseite", "#1971c2", [3, 11, 10, 38, 131, 145, 167, 196]),
@@ -31,9 +33,8 @@ GOOGLE = [
     ("Dreieck", "#e8a400", [28, 36, 20, 18, 37, 46, 17, 8]),
 ]
 
-# Pinterest-Impressionen je Woche (Montag) – Quelle: Windsor (pinterest_organic); gezählt erst ab 17.12.
-PINTEREST_EINHEIT = "Woche"
-PINTEREST_X = ["14.12.*", "21.12."]
+# Pinterest-Impressionen je Woche – Quelle: Windsor (pinterest_organic); gezählt erst ab 17.12.
+PINTEREST_AB, PINTEREST_BIS = "2026-12-17", "2026-12-27"  # erster und letzter Tag mit Zahlen
 PINTEREST = [
     ("Portugiesisch", "#f59f00", [52, 32]),
     ("Englisch", "#4c6ef5", [29, 14]),
@@ -51,8 +52,6 @@ LINKEDIN = [  # Nr., Thema, Datum, Impressionen, erreichte Personen, Reaktionen,
     ("L04", "Knotenblech", "12.1.", None, None, None, None),
     ("L05", "Dreieck", "14.1.", None, None, None, None),
 ]
-
-GOOGLE_BIS = "27.12."
 # ----------------------------------------------------------------------
 
 B, L, UNTEN, OBEN = 340, 30, 26, 16
@@ -88,6 +87,22 @@ def unter(x, y, t):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".75">{t}</text>'
 
 
+def kurz(tag):
+    d = datetime.date.fromisoformat(tag)
+    return f"{d.day}.{d.month}."
+
+
+def wochennamen(ab, bis, letzte=8):
+    """Beschriftung „21.12.|–27.12.“ für jede Woche zwischen erstem und letztem Tag mit Zahlen (| = Zeilenwechsel)."""
+    erster, ende = datetime.date.fromisoformat(ab), datetime.date.fromisoformat(bis)
+    mo, xs = erster - datetime.timedelta(days=erster.weekday()), []
+    while mo <= ende:
+        so = mo + datetime.timedelta(days=6)
+        xs.append(f"{kurz(max(mo, erster).isoformat())}|–{kurz(min(so, ende).isoformat())}" + ("*" if so > ende else ""))
+        mo += datetime.timedelta(days=7)
+    return xs[-letzte:]
+
+
 def gestapelt(xs, reihen, name, hoehe):
     for n, _, w in reihen:
         assert len(w) == len(xs), f"{name}: {n} hat {len(w)} Werte statt {len(xs)}"
@@ -101,7 +116,8 @@ def gestapelt(xs, reihen, name, hoehe):
             if w[i]:
                 o.append(f'<rect x="{mitte-breit/2:.1f}" y="{y(unten+w[i]):.1f}" width="{breit:.1f}" height="{y(unten)-y(unten+w[i]):.1f}" fill="{farbe}"/>')
                 unten += w[i]
-        o += [zahl(mitte, y(unten) - 3, summen[i]), unter(mitte, boden + 12, x)]
+        o.append(zahl(mitte, y(unten) - 3, summen[i]))
+        o += [unter(mitte, boden + 11 + 10 * z, t) for z, t in enumerate(x.split("|"))]
     return "".join(o) + "</svg>"
 
 
@@ -121,11 +137,6 @@ def linkedin():
     return "".join(o) + "</svg>"
 
 
-def kurz(tag):
-    d = datetime.date.fromisoformat(tag)
-    return f"{d.day}.{d.month}."
-
-
 def wochen(zeilen):
     """Tageswerte [Tag, a, b, …] zu Wochen ab Montag zusammenzählen; höchstens die letzten 8."""
     w = {}
@@ -133,9 +144,7 @@ def wochen(zeilen):
         d = datetime.date.fromisoformat(tag)
         mo = d - datetime.timedelta(days=d.weekday())
         w[mo] = [x + y for x, y in zip(w.get(mo, [0] * len(werte)), werte)]
-    letzter = datetime.date.fromisoformat(zeilen[-1][0])
-    xs = [kurz(m.isoformat()) + ("*" if m + datetime.timedelta(days=6) > letzter else "") for m in sorted(w)]
-    return xs[-8:], [list(r) for r in zip(*[w[m] for m in sorted(w)][-8:])]
+    return wochennamen(zeilen[0][0], zeilen[-1][0]), [list(r) for r in zip(*[w[m] for m in sorted(w)][-8:])]
 
 
 F_VIDEO, F_SHORT = "#e03131", "#ff922b"
@@ -194,7 +203,7 @@ def yt_karte():
         ueber("Woher kommen die Zuschauer? (Aufrufe pro Woche)"),
         gestapelt(xs, herkunft, "Herkunft der YouTube-Aufrufe pro Woche", 190),
         legende([(n, f) for n, f, _ in herkunft]),
-        reihen_tabelle("Zahlen je Herkunft und Woche", "Woche ab", xs, herkunft),
+        reihen_tabelle("Zahlen je Herkunft und Woche", "Woche", xs, herkunft),
         ueber("Welche Videos laufen am besten? (Aufrufe insgesamt)"),
         rangliste(),
         legende([("Video", F_VIDEO), ("Short", F_SHORT)]),
@@ -226,37 +235,38 @@ def tabelle(titel, kopf, zeilen):
 
 def reihen_tabelle(titel, erste, xs, reihen):
     return tabelle(titel, [erste] + [r[0] for r in reihen] + ["Summe"],
-                   [[x] + [r[2][i] for r in reihen] + [sum(r[2][i] for r in reihen)] for i, x in enumerate(xs)])
+                   [[x.replace("|", "")] + [r[2][i] for r in reihen] + [sum(r[2][i] for r in reihen)] for i, x in enumerate(xs)])
 
 
 def karte():
     ueber = lambda t: f'<p class="s" style="margin-top:14px"><b>{t}</b></p>'
     li_zeilen = [[f"{nr} {thema}", datum] + ["geplant" if v is None else v for v in w[:1]] + ["–" if v is None else v for v in w[1:]]
                  for nr, thema, datum, *w in LINKEDIN]
+    google_x, pinterest_x = wochennamen(GOOGLE_AB, GOOGLE_BIS), wochennamen(PINTEREST_AB, PINTEREST_BIS)
     return "\n    ".join([
         '<div class="card gk">',
         "<style>.gleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px}.gleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.gk svg{width:100%;height:auto;display:block}</style>",
         "<h2>📈 Entwicklung als Grafik</h2>",
-        f'<p class="s muted">Stand {STAND} · die Zahl über dem Balken ist die Summe · Einzelwerte zum Aufklappen</p>',
+        f'<p class="s muted">Stand {STAND} · Jeder Balken ist eine Woche (Montag bis Sonntag), darunter stehen erster und letzter Tag. Die Zahl oben ist die Summe. Die laufende Woche kommt dazu, wenn sie vorbei ist.</p>',
         ueber("Google – wie oft deine Seiten gezeigt wurden (pro Woche)"),
-        gestapelt(GOOGLE_X, GOOGLE, "Google-Impressionen pro Woche", 190),
+        gestapelt(google_x, GOOGLE, "Google-Impressionen pro Woche", 190),
         legende([(n, f) for n, f, _ in GOOGLE]),
-        reihen_tabelle("Zahlen je Webseite und Woche", "Woche ab", GOOGLE_X, GOOGLE),
+        reihen_tabelle("Zahlen je Webseite und Woche", "Woche", google_x, GOOGLE),
         ueber("YouTube – Aufrufe aller Videos und Shorts (pro Woche)"),
         gestapelt(*youtube_wochen(), "YouTube-Aufrufe pro Woche", 150),
         legende([("Videos", F_VIDEO), ("Shorts", F_SHORT)]),
         '<p class="s muted">Mehr dazu weiter unten in der Karte „▶️ YouTube“: Herkunft, Rangliste und wie lange die Zuschauer dranbleiben.</p>',
-        ueber(f"Pinterest – wie oft deine Pins gezeigt wurden (pro {PINTEREST_EINHEIT})"),
-        gestapelt(PINTEREST_X, PINTEREST, f"Pinterest-Impressionen pro {PINTEREST_EINHEIT}", 150),
+        ueber("Pinterest – wie oft deine Pins gezeigt wurden (pro Woche)"),
+        gestapelt(pinterest_x, PINTEREST, "Pinterest-Impressionen pro Woche", 150),
         legende([(n, f) for n, f, _ in PINTEREST]),
         f'<p class="s muted">{PINTEREST_TEXT}</p>',
-        reihen_tabelle(f"Zahlen je Sprache und {PINTEREST_EINHEIT}", PINTEREST_EINHEIT if PINTEREST_EINHEIT == "Tag" else "Woche ab", PINTEREST_X, PINTEREST),
+        reihen_tabelle("Zahlen je Sprache und Woche", "Woche", pinterest_x, PINTEREST),
         ueber("LinkedIn – deine Beiträge"),
         linkedin(),
         legende([("Impressionen (wie oft gezeigt)", FARBE_IMPR), ("erreichte Personen", FARBE_PERS)]),
         f'<p class="s muted">Stand {LINKEDIN_STAND}, aus deinen Screenshots.</p>',
         tabelle("Zahlen je Beitrag", ["Beitrag", "Datum", "Impr.", "Pers.", "Reakt.", "Komm."], li_zeilen),
-        f'<p class="s muted">* Woche noch unvollständig (Google bis {GOOGLE_BIS}, YouTube bis {kurz(YT["tageArt"][-1][0])}).</p>',
+        f'<p class="s muted">* Woche noch unvollständig (Google bis {kurz(GOOGLE_BIS)}, YouTube bis {kurz(YT["tageArt"][-1][0])}).</p>',
     ]) + "\n  </div>"
 
 
