@@ -115,7 +115,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | S04 | Schweißnaht am Rohr – Torsion, 31 s | wv-12RGkYvE | 15.12., 17 Uhr | Y05 |
 | S05 | Rechter Winkel ohne Winkelmesser? 3-4-5 nachgerechnet (60/80/100 → γ = 90°), 31 s | sCSsrqrUu_o | 16.12., 17 Uhr | Y01 |
 | S06 | Diagonalstrebe: Länge und Sägewinkel berechnen (a = 900, b = 1600, γ = 90° → c = 1835,76 mm, α = 29,36°), 32 s | kbBLpj4RPxI | 23.12., 17 Uhr ✓ online | Y01 |
-| S07 | „Statik-Quickie: Konsole sicher verschweißen #bautechnik #schweißen“ (bis 28.12.: „Kehlnaht an der Konsole: Welches a-Maß reicht? #shorts“) – I 100 × 200, S355, M = 35 kNm, Q = 40 kN → a_erf 2,5 → a = 3 mm, η = 0,842; 30 s | IHVNS_rie8U | 26.12., 17 Uhr ✓ online | Y05 |
+| S07 | Kehlnaht an der Konsole: Welches a-Maß reicht? (I 100 × 200, S355, M = 35 kNm, Q = 40 kN → a_erf 2,5 → a = 3 mm, η = 0,842), 30 s | IHVNS_rie8U | 26.12., 17 Uhr ✓ online | Y05 |
 
 - Shorts stehen in der Programm-Playlist und in der Gesamtübersicht. Hochgeladen über vidIQ
   mit Termin (bis dahin privat, YouTube schaltet selbst öffentlich).
@@ -146,9 +146,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
   darf auch der Hauptchat nach Dieters Freigabe direkt ändern (er macht die große Auswertung inkl.
   YouTube), notfalls jeder Chat im Projekt. Wer ändert, trägt es hier ein (vidIQ
   `vidiq_video_change_history` zeigt den Verlauf).
-- **S07: neuer Titel seit 28.12. abends**, von Dieter selbst geändert – **so lassen** (Dieter 29.12.). Tags sind
-  unverändert, „kehlnaht berechnen“ und „a-maß“ stehen dort weiter. Zum Vergleich bei der Auswertung ~11.1.: 148 Aufrufe
-  am 28.12. nachmittags mit dem alten Titel, davon 146 schon am 27.12.
+- **S07, Titel seit 29.12.:** „Kehlnaht an der Konsole: Welches a-Maß reicht? #shorts #bautechnik #schweißen“ (Dieters Wunsch:
+  alter Titel, nur um zwei Hashtags ergänzt; per vidIQ gesetzt). Vom 28.12. abends bis 29.12. nachts stand dort versehentlich
+  „Statik-Quickie: Konsole sicher verschweißen …“ – für die Auswertung ~11.1. ohne Bedeutung (149 Aufrufe vorher und nachher).
 - **Tags der Shorts** (16.12.): Dieter hat bei S01–S05 mit vidIQ („Optimieren“) Tags ergänzt (z. B. shorts,
   einfach erklärt, Geometrie/Mathe, mechanik, ingenieur, studium, englische wie mathematics/welding).
   Titel und Beschreibungen unverändert. Tags wirken laut YouTube nur wenig; nur passende Begriffe nehmen
