@@ -105,6 +105,13 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | Y04 | Passung: H7/g6 (Kurzeingabe) und Pressverband H7/s6 | `passung-teaser.mp4` | `Passung_Daten/videos/passung-h7g6-h7s6.mp4` (8,3 MB, 1:26) | `werkzeuge/y04/` |
 | Y05 | Schweißnaht: Rohr unter Torsion | `schweissnaht-teaser.mp4` | `Schweissnaht_Daten/videos/schweissnaht-rohr-torsion.mp4` (9,1 MB, 1:27) | `werkzeuge/y05/` |
 
+**Große Videos** (Planung: `claude/GrosseVideo.md`; Dateien, Beschreibung und Kacheln privat in
+`dt-austausch/langfristig/avatar/endfassung/`, wegen des Avatars nie in dieses Repo):
+
+| Nr. | Video | YouTube | Stand |
+|---|---|---|---|
+| G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | seit 30.12. **privat** (über vidIQ, „Veränderte Inhalte: Ja“ gleich mitgesetzt); Untertitel EN/PT, Zielgruppe und Termin offen |
+
 **Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
 
 | Nr. | Short | YouTube | online ab | Verweis |
