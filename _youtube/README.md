@@ -113,7 +113,8 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | **öffentlich seit 30.12., 10:27 Uhr**; Untertitel EN und PT-BR, Playlist Gesamtübersicht |
 
 **Ablauf bei einem großen Video (so am 30.12. gemacht):**
-1. Claude schickt Video und Kachel in den Chat, Dieter lädt beides im vidIQ-Fenster hoch. Claude legt den Entwurf an
+1. Claude lädt Video und Kachel selbst aus `dt-austausch` zu vidIQ (geht seit 30.12. abends, siehe „Upload über vidIQ“;
+   am 30.12. morgens noch von Dieter im vidIQ-Fenster). Claude legt den Entwurf an
    (Kachel, Kategorie 28 und „Veränderte Inhalte: Ja“ setzt vidIQ gleich mit) und lädt nach Freigabe als **Privat** hoch.
 2. Dieter in YouTube Studio **im Browser** (die App kann keine Untertitel; Adresse in Chrome einfügen, nicht antippen):
    `studio.youtube.com/video/<ID>/translations` → Videosprache Deutsch → Sprache hinzufügen → Englisch → nach unten zu
@@ -191,16 +192,21 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 
 ## YouTube-Kanal – Arbeitsweise
 
-- **Upload über vidIQ (Standard seit 4.12.):** Dieter lädt die MP4 im vidIQ-Upload-Fenster im
-  Chat hoch („Use uploaded in chat“). **Dateien einzeln hochladen**, weil das Tablet sie
-  umbenennt. Claude legt per `vidiq_social_post_draft_create` den YouTube-Beitrag an (Titel,
-  Beschreibung, Schlagwörter, Kategorie, Sichtbarkeit) und veröffentlicht nach Freigabe
-  (`vidiq_social_post_publish`). Seit 12.12.2026 vidIQ-Tarif **Max** (6.000 Credits/Monat, neu am 12.); Upload-Tageslimit: siehe oben (Max: keine Grenze gemeldet; gratis waren es 3 pro Tag, Neustart 8 Uhr Lissabon). Claudes
-  Umgebung erreicht den vidIQ-Speicher nicht direkt (`storage.googleapis.com` gesperrt, geprüft
-  21.12.) → Videos in `dt-austausch/videos/` legen, Dieter lädt sie herunter und wählt sie im
-  vidIQ-Fenster (geht auch am Handy). Playlists und Kategorie trägt Dieter in der App ein. Vorschaubild austauschen
-  (`update_video_thumbnail`) noch nicht getestet.
-- **Ausweichweg:** Dieter lädt die MP4 in der Studio-App als „Privat“ hoch → kopiert den Link →
+- **Upload über vidIQ: Claude lädt selbst hoch (seit 30.12. abends, getestet mit Video und Bild).** Dieter hat
+  `storage.googleapis.com` und `mcp.vidiq.com` freigegeben, er muss keine Dateien mehr auswählen. Kostet keine Credits.
+  1. **Video:** `vidiq_video_upload` mit `localFile` (Pfad, genaue Größe in Bytes, `video/mp4`) → den Befehl aus der Antwort
+     in der Shell ausführen (gilt 1 Stunde) → `vidiq_video_upload` mit der `uploadId`, bis `ready` → `vidiq_media_file_info`
+     (Länge und Größe prüfen).
+  2. **Kachel:** `vidiq_upload_image` nur mit `fileName` → Datei mit `curl -X PUT --data-binary @Datei` an die `uploadUrl`
+     schicken (gilt 10 Minuten, nur einmal) → `vidiq_upload_image` mit der `transferId` → `imageId`.
+  3. **YouTube:** Entwurf mit `vidiq_social_post_draft_create` (Titel, Beschreibung, Schlagwörter, Kategorie, Sichtbarkeit,
+     Kachel), Dieter zeigen, **erst nach seiner Freigabe** `vidiq_social_post_publish`.
+  - Die Links aus 1 und 2 sind geheime Kurzzeit-Links: nie in eine Datei oder ein Repo schreiben.
+  - Playlists und Zielgruppe trägt weiter Dieter ein. Tarif **Max** seit 12.12.2026 (6.000 Credits/Monat, neu am 12.);
+    Upload-Tageslimit: siehe oben. Vorschaubild austauschen (`vidiq_update_video_thumbnail`) noch nicht getestet.
+- **Ausweichweg A:** vidIQ-Fenster im Chat (`vidiq_file_upload`): Dieter wählt die Dateien einzeln aus, weil das Tablet sie
+  umbenennt („Use uploaded in chat“; geht auch am Handy).
+- **Ausweichweg B:** Dieter lädt die MP4 in der Studio-App als „Privat“ hoch → kopiert den Link →
   Claude setzt per vidIQ (`vidiq_update_video`) Titel, Beschreibung, Tags und Sichtbarkeit; die
   Kategorie 28 „Wissenschaft & Technik“ stellt Dieter dann in der App ein (vidIQ kann sie nicht).
 - **Danach immer prüfen**, ob Titel und Vorschaubild zusammenpassen.
