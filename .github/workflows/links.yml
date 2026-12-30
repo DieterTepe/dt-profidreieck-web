@@ -1,5 +1,5 @@
 # Prueft alle Links, Bilder und Videos der Seite auf Erreichbarkeit.
-# Laeuft nach jeder Veroeffentlichung und zusaetzlich jeden Montag (falls extern etwas wegfaellt).
+# Laeuft nach jeder Aenderung an oeffentlichen Seiten und zusaetzlich jeden Montag (falls extern etwas wegfaellt).
 # ldi.nrw.de (Datenschutzbehoerde NRW) antwortet GitHub seit 23.12.2026 nicht mehr - Adresse stimmt, wird uebersprungen.
 # 503 (Server kurz ueberlastet, z. B. GitHub Pages) zaehlt nicht als kaputter Link; 404 usw. weiterhin schon.
 name: Links pruefen
@@ -7,6 +7,8 @@ name: Links pruefen
 on:
   push:
     branches: [main]
+    # Nur interne Dateien geaendert (Dashboard, Monitor, Ordner mit _): keine Pruefung noetig, montags laeuft sie ohnehin.
+    paths-ignore: ["werkzeuge/**", "_*/**"]
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
