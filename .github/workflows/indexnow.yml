@@ -1,4 +1,4 @@
-# Meldet nach jeder Aenderung alle Seiten aus der Sitemap per IndexNow
+# Meldet nach jeder Aenderung an oeffentlichen Seiten alle Seiten aus der Sitemap per IndexNow
 # an Bing, Yandex, Seznam, Naver und Yep. (Google nutzt IndexNow nicht.)
 # Kostenlos, kein Konto noetig. Manuell starten: Actions -> IndexNow -> Run workflow.
 name: IndexNow
@@ -6,7 +6,9 @@ name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ["**.html", "sitemap*.xml"]
+    # Interne Seiten (Dashboard und Monitor in werkzeuge/, Ordner mit _) loesen keine Meldung aus (seit 30.12.2026):
+    # Bing & Co. sollen nur echte Aenderungen der oeffentlichen Seiten gemeldet bekommen.
+    paths: ["**.html", "sitemap*.xml", "!werkzeuge/**", "!_*/**"]
   workflow_dispatch:
 
 permissions:
