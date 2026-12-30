@@ -150,7 +150,7 @@ def wochen(zeilen):
 F_VIDEO, F_SHORT = "#e03131", "#ff922b"
 F_HERKUNFT = ["#20c997", "#ff922b", "#e03131", "#4dabf7", "#9775fa", "#868e96"]
 F_KURVE = {"Y01": ("Dreieck", "#e8a400"), "Y02": ("Knotenblech", "#339af0"), "Y03": ("Schraube", "#2f9e44"),
-           "Y04": ("Passung", "#be4bdb"), "Y05": ("Schweißnaht", "#f4511e")}
+           "Y04": ("Passung", "#be4bdb"), "Y05": ("Schweißnaht", "#f4511e"), "G01": ("Startvideo", "#e64980")}
 
 
 def youtube_wochen():
