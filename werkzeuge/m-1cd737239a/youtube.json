@@ -464,7 +464,9 @@
    "abos": 0
   }
  ],
- "geplant": [],
+ "geplant": [
+  {"nr": "G01", "titel": "Startvideo: Wie heiß muss die Nabe sein?", "am": "2026-12-30"}
+ ],
  "taeglich": [
   [
    "2026-11-30",
