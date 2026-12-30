@@ -311,6 +311,12 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>30.12. abends – Bing bekommt nur noch echte Änderungen gemeldet</summary><div class="in">
+      <ul class="s">
+        <li>Bisher hat jede Änderung am Dashboard alle Adressen der Hauptseite neu an Bing gemeldet (120 von 123 Meldungen seit 7.12.). Jetzt nur noch, wenn sich eine öffentliche Seite ändert.</li>
+        <li>Die Linkprüfung startet ebenfalls nur noch dann und weiter jeden Montag. Für dich ist nichts zu tun.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>30.12. abends – Untertitel: so machen wir es ab dem nächsten Video</summary><div class="in">
       <ul class="s">
         <li>Der fremdsprachige Untertitel <b>überdeckt den deutschen Text</b> an derselben Stelle, mit schwarzem Kasten. So ist er klar lesbar, und der Streifen unten bleibt schmal (deine Idee).</li>
@@ -325,6 +331,12 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Dein Kommentar ist drin und angepinnt (deutsch, englisch, portugiesisch). Erste Zahlen sehen wir uns bei der Auswertung um den 11.1. an.</li>
       </ul>
     </div></details></div>
+
+
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">11</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>30.12. morgens – Startvideo: Endfassung und Untertitel sind da</summary><div class="in">
       <ul class="s">
         <li>Das Startvideo gibt es jetzt in <b>Full HD</b> (V15). Inhalt, Ton und Länge sind wie bei V14, alles ist neu gezeichnet und schärfer.</li>
@@ -332,12 +344,6 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li><b>Gemini:</b> Deine Clips dürfen auf YouTube, auch gewerblich. Bedingung ist, dass wir den KI-Anteil offen nennen, das ist schon so geplant.</li>
       </ul>
     </div></details></div>
-
-
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">10</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>30.12. nachts – Startvideo: Bild und Ton sind fertig</summary><div class="in">
       <ul class="s">
         <li>Speichern, Laden, PDF, Word und DXF sind jetzt echt aus deinen Vollversionen aufgenommen. Du hast V14 angenommen („perfekt“).</li>
@@ -428,10 +434,10 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <h2>🤖 Automatik auf GitHub</h2>
     <p class="s">Kostenlos, in allen 5 Repos unter „Actions“. Du musst nichts tun.</p>
     <details><summary>IndexNow – meldet Änderungen an Bing</summary><div class="in">
-      <p>Nach jeder Änderung meldet GitHub alle Adressen aus der Sitemap an Bing und andere Suchmaschinen. Google nimmt an IndexNow nicht teil, dort beantragst du die Indexierung selbst in der Search Console.</p>
+      <p>Nach jeder Änderung an einer öffentlichen Seite (seit 30.12. nicht mehr bei Dashboard oder Monitor) meldet GitHub alle Adressen aus der Sitemap an Bing und andere Suchmaschinen. Google nimmt an IndexNow nicht teil, dort beantragst du die Indexierung selbst in der Search Console.</p>
     </div></details>
     <details><summary>Links prüfen – findet kaputte Links</summary><div class="in">
-      <p>Läuft nach jeder Veröffentlichung und jeden Montag. Prüft alle Links, Bilder und Videos. Bei einem Fehler kommt eine E-Mail von GitHub.</p>
+      <p>Läuft nach jeder Änderung an einer öffentlichen Seite und jeden Montag. Prüft alle Links, Bilder und Videos. Bei einem Fehler kommt eine E-Mail von GitHub.</p>
       <p class="s">Seit 24.11. höchstens 4 Anfragen gleichzeitig, und „503“ (GitHub Pages kurz überlastet) zählt nicht als Fehler. Vorher gab es dadurch Fehlalarme.</p>
     </div></details>
     <details><summary>Lighthouse – misst Ladezeit und Qualität</summary><div class="in">
@@ -1094,7 +1100,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <p><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Öffnen</a>. Seit 17.12. nicht mehr mit Windsor verbunden. <b>Seit 19.12.</b> holt ein eigener Abruf jeden Morgen die Zahlen ins private Repo dt-daten – mit deinem API-Schlüssel (Zahnrad oben rechts → „API-Zugriff“), der dort als Secret liegt. Wird der Schlüssel neu erzeugt, nur das Secret in dt-daten ersetzen.</p>
     </div></details>
     <details><summary>IndexNow</summary><div class="in">
-      <p>Ein „Klingel-System“: Nach jeder Änderung meldet GitHub automatisch an Bing &amp; Co., dass es Neues gibt. Du brauchst kein Konto und musst nichts tun. Nur die Schlüsseldatei muss liegen bleiben.</p>
+      <p>Ein „Klingel-System“: Nach jeder Änderung an einer öffentlichen Seite meldet GitHub automatisch an Bing &amp; Co., dass es Neues gibt. Du brauchst kein Konto und musst nichts tun. Nur die Schlüsseldatei muss liegen bleiben.</p>
     </div></details>
     <details><summary>Ubersuggest</summary><div class="in">
       <p>Zeigt, wonach Leute in welcher Sprache und welchem Land wie oft suchen, und verfolgt wöchentlich die Google-Platzierung ausgewählter Begriffe.</p>
