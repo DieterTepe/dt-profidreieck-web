@@ -110,7 +110,20 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 
 | Nr. | Video | YouTube | Stand |
 |---|---|---|---|
-| G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | seit 30.12. **privat** (über vidIQ, „Veränderte Inhalte: Ja“ gleich mitgesetzt); Untertitel EN/PT, Zielgruppe und Termin offen |
+| G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | **öffentlich seit 30.12., 10:27 Uhr**; Untertitel EN und PT-BR, Playlist Gesamtübersicht |
+
+**Ablauf bei einem großen Video (so am 30.12. gemacht):**
+1. Claude schickt Video und Kachel in den Chat, Dieter lädt beides im vidIQ-Fenster hoch. Claude legt den Entwurf an
+   (Kachel, Kategorie 28 und „Veränderte Inhalte: Ja“ setzt vidIQ gleich mit) und lädt nach Freigabe als **Privat** hoch.
+2. Dieter in YouTube Studio **im Browser** (die App kann keine Untertitel; Adresse in Chrome einfügen, nicht antippen):
+   `studio.youtube.com/video/<ID>/translations` → Videosprache Deutsch → Sprache hinzufügen → Englisch → nach unten zu
+   „Untertitel“ → manuell → Datei hochladen → **Mit Zeitangabe** → `.vtt` → Veröffentlichen; dann Portugiesisch (Brasilien).
+   Den Text dort nicht ändern, sonst geht die Lage der Schrift verloren.
+3. `studio.youtube.com/video/<ID>/edit`: nicht speziell für Kinder · Playlist · bezahlte Werbung Nein · Remixe nicht
+   erlauben (Gesicht und Stimme) · Sprache von Titel und Beschreibung Deutsch · **Speichern**.
+4. Dieter sieht Untertitel am Tablet und Handy an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
+
+**Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
 
 **Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
 
