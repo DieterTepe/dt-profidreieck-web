@@ -18,7 +18,7 @@ Hochformat 1080 × 1920, 26–32 s, **fast ohne Text** (nur Aufgabe, Zahlen, Erg
 - `dreieck345/` – S05 3-4-5-Trick (Kopie des Dreieck-Ablaufs mit 60/80/100, `make.py` mit `shortlib`).
 - `strebe/` – S06 Diagonalstrebe (21.12., gleicher Ablauf mit a = 900, b = 1600, γ = 90°).
 - `konsole/` – S07 Konsole a-Maß (21.12., Schweißnaht-Ablauf mit Beispiel „konsole“, leeres Feld „Nahtdicke a“ hervorgehoben, Rechenweg 26/27).
-- **Upload (seit 21.12.):** Claude kann nicht selbst zu vidIQ hochladen (`storage.googleapis.com` ist gesperrt). Videos in `dt-austausch/videos/` ablegen → Dieter lädt sie herunter und wählt sie im vidIQ-Fenster; Claude ordnet über `vidiq_media_file_info` (Länge) zu, legt den Entwurf an und plant nach Freigabe ein.
+- **Upload (seit 30.12.):** Claude lädt selbst zu vidIQ hoch, Ablauf in `_youtube/README.md`, „Upload über vidIQ“. Veröffentlichen nur nach Dieters Freigabe.
 
 ## Hinweise
 
