@@ -119,8 +119,9 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
    `studio.youtube.com/video/<ID>/translations` → Videosprache Deutsch → Sprache hinzufügen → Englisch → nach unten zu
    „Untertitel“ → manuell → Datei hochladen → **Mit Zeitangabe** → `.vtt` → Veröffentlichen; dann Portugiesisch (Brasilien).
    Den Text dort nicht ändern, sonst geht die Lage der Schrift verloren.
-3. `studio.youtube.com/video/<ID>/edit`: nicht speziell für Kinder · Playlist · bezahlte Werbung Nein · Remixe nicht
-   erlauben (Gesicht und Stimme) · Sprache von Titel und Beschreibung Deutsch · **Speichern**.
+3. `studio.youtube.com/video/<ID>/edit`: nicht speziell für Kinder · Playlist · bezahlte Werbung Nein ·
+   **„Verwendung von KI“ steht auf Ja** (so heißt „Veränderte Inhalte“ seit Ende 2026 in Studio; unter „Mehr anzeigen“) ·
+   Remixe nicht erlauben (Gesicht und Stimme) · Sprache von Titel und Beschreibung Deutsch · **Speichern**.
 4. Dieter sieht Untertitel am Tablet und Handy an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
 
 **Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
