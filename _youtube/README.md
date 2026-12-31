@@ -124,10 +124,10 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 3. `studio.youtube.com/video/<ID>/edit`: nicht speziell für Kinder · Playlist · bezahlte Werbung Nein ·
    **„Verwendung von KI“ steht auf Ja** (so heißt „Veränderte Inhalte“ seit Ende 2026 in Studio; unter „Mehr anzeigen“) ·
    Remixe nicht erlauben (Gesicht und Stimme) · Sprache von Titel und Beschreibung Deutsch · **Speichern**.
-4. Dieter sieht Untertitel am Tablet und Handy an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
+4. Dieter sieht Untertitel am Tablet, am Handy und am Fernseher an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
 
 **Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
-**Ab dem nächsten großen Video anders** (Dieter, 30.12.): Der Untertitel **überdeckt** den deutschen Text an derselben Stelle, mit schwarzem Kasten. **Probe am 31.12. auf YouTube (privates Testvideo):** Studio nimmt `.ytt` an („Mit Zeitangabe“), im Browser ist der deutsche Text ganz überdeckt. Der Kasten in der Streifenfarbe #0B121E ist unsichtbar, der schwarze fällt etwas auf. **YouTube-App am Handy und Fernseher: klappt nicht** (Dieter, 31.12.), dort sitzt der Kasten höher und schmaler. Neuer Vorschlag: Untertitel über dem deutschen Text, an der Unterkante verankert (`ueber.py`, `ueber/README.md`), Dieters Entscheidung steht aus. Dieter sieht jedes neue Video weiter an, solange es „Privat“ ist (Schritt 4); passt etwas nicht, erst nachbessern, dann öffentlich. Format `.ytt`, Skript `decken.py` in `dt-austausch/langfristig/avatar/endfassung/untertitel/`. Regel: `claude/GrosseVideo.md` Abschnitt 4 und 6.
+**★ Ab dem nächsten großen Video** (Dieter, 31.12.): Der Untertitel steht **frei direkt über** dem deutschen Text, an der Unterkante verankert, Format `.ytt`. Vorher (30.12.) sollte er den deutschen Text überdecken; die Probe auf YouTube zeigte, dass das nur im Browser klappt, nicht in der Handy-App und am Fernseher. Regel, Begründung und genaue Anleitung: `claude/GrosseVideo.md` Abschnitt 12. Beim Hochladen in Schritt 2 dann `.ytt` statt `.vtt`; Dieter sieht jedes neue Video an, solange es „Privat“ ist (Schritt 4), auch am Fernseher.
 
 **Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
 
