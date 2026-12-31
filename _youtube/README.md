@@ -127,7 +127,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 4. Dieter sieht Untertitel am Tablet, am Handy und am Fernseher an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
 
 **Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
-**★ Ab dem nächsten großen Video** (Dieter, 31.12.): Der Untertitel steht **frei direkt über** dem deutschen Text, an der Unterkante verankert, Format `.ytt`. Vorher (30.12.) sollte er den deutschen Text überdecken; die Probe auf YouTube zeigte, dass das nur im Browser klappt, nicht in der Handy-App und am Fernseher. Regel, Begründung und genaue Anleitung: `claude/GrosseVideo.md` Abschnitt 12. Beim Hochladen in Schritt 2 dann `.ytt` statt `.vtt`; Dieter sieht jedes neue Video an, solange es „Privat“ ist (Schritt 4), auch am Fernseher.
+**★ Ab dem nächsten großen Video** (Dieter, 31.12.): Der Untertitel steht **frei direkt über** dem deutschen Text, an der Unterkante verankert, Format `.ytt`. Vorher (30.12.) sollte er den deutschen Text überdecken; die Probe auf YouTube zeigte, dass das nur im Browser klappt, nicht in der Handy-App und am Fernseher. **Geprüft am 31.12.** am privaten Testvideo (seitdem gelöscht): an Handy und Fernseher überall frei. Regel, Begründung und genaue Anleitung: `claude/GrosseVideo.md` Abschnitt 12. Beim Hochladen in Schritt 2 dann `.ytt` statt `.vtt`; Dieter sieht jedes neue Video an, solange es „Privat“ ist (Schritt 4), auch am Fernseher.
 
 **Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
 
