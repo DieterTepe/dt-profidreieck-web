@@ -33,7 +33,8 @@ noch in Suchmaschinen auf.
     Claude-App 23 (7 s), WhatsApp 9 (45 s), GitHub 6, Chrome 6, Rest 6. Die Links sind außer WhatsApp vermutlich meist
     Dieters eigene Kontrollen und drücken die Kurve. Für einen Beweis sind die Zahlen zu klein.
   - **Bei jeder großen Auswertung:** Ø Dauer nach Herkunft ansehen (Suche und Startseite getrennt von externen
-    Links) und hier vergleichen. Die Zuschauerkurve selbst lässt sich nicht nach Herkunft trennen.
+    Links) und hier vergleichen. Die Zuschauerkurve selbst lässt sich nicht nach Herkunft trennen. Weitere
+    Abfragen, die funktionieren (Abonnenten/Fremde, Geräte, Suchbegriffe): `claude/vidIQ.md` Abschnitt 3.
   - **Möglicher Test an einem Video** (Y03: Titelkarte im Studio-Editor wegschneiden, Link und Aufrufe bleiben):
     grundsätzlich in Ordnung, aber erst mit deutlich mehr Daten (Claudes Vorschlag: frühestens ~März 2027) und nur nach Dieters Freigabe.
 - **Claude filmt selbst:** Das Programm läuft in Claudes Browser (aus dem GitHub-Repo, ohne
@@ -126,7 +127,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 4. Dieter sieht Untertitel am Tablet und Handy an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
 
 **Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
-**Ab dem nächsten großen Video anders** (Dieter, 30.12.): Der Untertitel **überdeckt** den deutschen Text an derselben Stelle, mit schwarzem Kasten. Keine eigene Probe vorher: Dieter prüft die Untertitel am fertigen Video, solange es „Privat“ ist (Schritt 4); passt etwas nicht, erst nachbessern, dann öffentlich. Format `.ytt`, Skript `decken.py` in `dt-austausch/langfristig/avatar/endfassung/untertitel/`. Regel: `claude/GrosseVideo.md` Abschnitt 4 und 6.
+**Ab dem nächsten großen Video anders** (Dieter, 30.12.): Der Untertitel **überdeckt** den deutschen Text an derselben Stelle, mit schwarzem Kasten. **Probe am 31.12. auf YouTube (privates Testvideo):** Studio nimmt `.ytt` an („Mit Zeitangabe“), im Browser ist der deutsche Text ganz überdeckt. Der Kasten in der Streifenfarbe #0B121E ist unsichtbar, der schwarze fällt etwas auf. YouTube-App noch nicht geprüft. Dieter sieht jedes neue Video weiter an, solange es „Privat“ ist (Schritt 4); passt etwas nicht, erst nachbessern, dann öffentlich. Format `.ytt`, Skript `decken.py` in `dt-austausch/langfristig/avatar/endfassung/untertitel/`. Regel: `claude/GrosseVideo.md` Abschnitt 4 und 6.
 
 **Shorts** (Hochformat, fast ohne Text, nur auf YouTube, nicht auf der Webseite; Werkzeuge `werkzeuge/shorts/`):
 
@@ -192,6 +193,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 
 ## YouTube-Kanal – Arbeitsweise
 
+- **Alle vidIQ-Werkzeuge mit Kosten und Grenzen:** Projekt-Dokument `claude/vidIQ.md`.
 - **Upload über vidIQ: Claude lädt selbst hoch (seit 30.12. abends, getestet mit Video und Bild).** Dieter hat
   `storage.googleapis.com` und `mcp.vidiq.com` freigegeben, er muss keine Dateien mehr auswählen. Kostet keine Credits.
   1. **Video:** `vidiq_video_upload` mit `localFile` (Pfad, genaue Größe in Bytes, `video/mp4`) → den Befehl aus der Antwort
