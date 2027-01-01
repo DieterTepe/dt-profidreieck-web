@@ -77,10 +77,12 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 .pb.zl{border-color:var(--line);color:var(--text)}
 details.card.klapp{padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:visible}
 details.card.klapp>summary{padding:14px;border-radius:var(--r);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-details.card.klapp>summary h2{font-size:1.02rem;margin:0;flex:1 1 auto}
+details.card.klapp>summary h2{font-size:1.02rem;margin:0;flex:1 1 0;min-width:0}
 details.card.klapp>summary .kurz{flex-basis:100%;padding-left:28px;font-size:.84rem;color:var(--muted);font-weight:600}
 details.card.klapp[open]>summary{border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 details.card.klapp>.in{padding:0 14px 14px}
+/* Breite Tabellen am Handy: jede Zeile als eigener Block, nichts wird rechts abgeschnitten */
+@media(max-width:640px){.stapel thead{display:none}.stapel tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.stapel td{display:block;border:0;padding:1px 0}.stapel td:first-child{font-weight:700;font-size:.95rem}.stapel td:nth-child(2){color:var(--muted);font-size:.8rem;margin-bottom:3px}}
 details.aelter{background:none;border-style:dashed;margin-top:12px}details.aelter>.in{padding:0 8px 8px 8px}
 .tl{position:relative;padding-left:18px;margin:6px 0}
 .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:0;width:2px;background:var(--line)}
@@ -311,6 +313,14 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>1.1. – Dashboard: Bereich „Werkzeuge“ zum Aufklappen</summary><div class="in">
+      <ul class="s">
+        <li>Alle 7 Karten auf der letzten Seite sind jetzt zugeklappt, mit einer kurzen Zeile, was darin steht (dein Wunsch). Am Handy reicht dafür ein Bildschirm statt rund 13.</li>
+        <li>Die Tabelle der Konnektoren ist am Handy ganz zu lesen, rechts wird nichts mehr abgeschnitten.</li>
+        <li>Die Suche oben klappt die passende Karte von selbst auf.</li>
+        <li>Im Projekt ist die Liste der Entscheidungen gestrafft: gleiche Inhalte zusammengefasst, alte Chatnamen ersetzt, alle Gründe behalten.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Neuer Kontroll-Chat: „Kontroll-Chat-Dashboard1“</summary><div class="in">
       <ul class="s">
         <li>Der alte war zu lang geworden. Der neue macht genau da weiter: prüfen, ob alles sauber läuft, und die 3 offenen Aufräum-Punkte auf dein Wort.</li>
@@ -324,6 +334,12 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Bei den nächsten Pinterest-Zahlen vor und nach dem 1.1. vergleichen</li>
       </ul>
     </div></details></div>
+
+
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">9</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Neuer Hauptchat: „Hauptchat2“</summary><div class="in">
       <ul class="s">
         <li>Der bisherige Hauptchat1 war zu lang geworden und heißt jetzt „Hauptchat1 (alt)“. Er bleibt vorsichtshalber im Projekt.</li>
@@ -331,12 +347,6 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Geplante Aufgaben sind nicht betroffen, die Montags-Aufgabe läuft unabhängig weiter.</li>
       </ul>
     </div></details></div>
-
-
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">8</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Pinterest: Auswertung mit Grafik im Bereich Pins</summary><div class="in">
       <ul class="s">
         <li>Ganz unten bei „📌 Pins“ gibt es jetzt „📊 Pinterest-Auswertung“ zum Aufklappen: Anzeigen je Woche, Rangliste aller 16 Pins, Beurteilung mit Ampel und Vorschlag (dein Wunsch).</li>
@@ -942,10 +952,9 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
 <!-- ============ WERKZEUGE ============ -->
 <!-- Quelle für Werkzeuge und Wörterbuch (WB im Skript): Anleitung.md im Claude-Projekt. -->
 <section class="tab" id="t-werkzeuge">
-  <div class="card">
-    <h2>🔌 Claudes Zugriff (Konnektoren)</h2>
+  <details class="card klapp"><summary><h2>🔌 Claudes Zugriff (Konnektoren)</h2><span class="kurz">Worauf Claude zugreifen kann und was nur nach deiner Freigabe geht</span></summary><div class="in">
     <p class="s">Claude kann nur auf das zugreifen, was du selbst freigegeben hast. Trennst du eine Verbindung, laufen deine Webseiten unverändert weiter, Claude kann dann dort nur nicht mehr nachsehen.</p>
-    <div class="tw"><table>
+    <div class="tw"><table class="stapel">
       <thead><tr><th>Dienst</th><th>Über</th><th>Was Claude kann</th></tr></thead>
       <tbody>
         <tr><td>GitHub (5 Repos)</td><td>direkt</td><td>lesen, ändern, Pull Requests, mergen, Actions starten</td></tr>
@@ -970,12 +979,11 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <p>Neue Verbindung gewünscht? Claude fragen: „Gib mir den Windsor-Link für …“</p>
     </div></details>
     <div class="erkl"><b>Bewusst nicht dabei:</b> kein Meta-Pixel und kein Google Analytics (DSGVO, keine fremden Skripte). Der Konnektor „Gemini“ im Verzeichnis ist eine Krypto-Börse und nicht Googles KI, er wurde entfernt.</div>
-  </div>
+  </div></details>
 
   <!-- WINDSOR ab 19.12.2026 (Chat für allgemeine Fragen, 17.12.). Quelle: Zugaenge.md (bis 19.12. Projekt.md Abschnitt 3).
        Preise und Tarif-Angaben Stand 17.12.: Windsor-Seite (EUR) und windsor.ai/pricing. -->
-  <div class="card">
-    <h2>🔌 Windsor.ai ab 19.12. – nur noch Pinterest</h2>
+  <details class="card klapp"><summary><h2>🔌 Windsor.ai ab 19.12. – nur noch Pinterest</h2><span class="kurz">Gratis-Tarif, Vor- und Nachteile, was Windsor ersetzt</span></summary><div class="in">
     <p class="s">Windsor.ai ist die „Brücke“, über die Claude bisher Google, Bing, YouTube und Pinterest erreicht hat. Der kostenlose Testzugang endete am <b>19.12.2026</b>. Seitdem gilt der <b>Gratis-Tarif für 0 €</b> – und der erlaubt nur <b>eine</b> Verbindung. Darum hast du am 17.12. alles außer Pinterest entfernt (jetzt 1 von 10 Datenquellen, 1 von 15 Konten). <b>Du musst nichts kaufen und nichts mehr tun.</b></p>
     <details><summary>Was ersetzt was?</summary><div class="in">
       <div class="tw"><table>
@@ -1036,10 +1044,9 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       </ul>
     </div></details>
     <div class="erkl"><b>Claudes Rat:</b> Der Gratis-Tarif reicht – erst recht seit dem eigenen täglichen Abruf für Google und Bing (19.12.). YouTube deckt vidIQ ab.</div>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>📝 Indexierung beantragen (Google)</h2>
+  <details class="card klapp"><summary><h2>📝 Indexierung beantragen (Google)</h2><span class="kurz">So meldest du eine Seite bei Google an</span></summary><div class="in">
     <p class="s">Search Console → oben links die passende <span class="w" data-w="Property">Property</span> wählen → Adresse oben ins Suchfeld → „Indexierung beantragen“. Etwa 10 pro Tag sind möglich.</p>
     <ul class="s">
       <li><b>dt-profidreieck.de:</b> <code>/</code>, <code>/en/</code>, <code>/pt/</code> und die 5 Videoseiten</li>
@@ -1047,10 +1054,9 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <li><b>Dreieck-Startseite</b> nach den Änderungen erneut: <code>/</code>, <code>/en/</code>, <code>/pt/</code></li>
     </ul>
     <div class="erkl"><b>Und Bing?</b> Dort musst du nichts tun, IndexNow meldet die Seiten automatisch.</div>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>🧰 Werkzeuge im Überblick</h2>
+  <details class="card klapp"><summary><h2>🧰 Werkzeuge im Überblick</h2><span class="kurz">Claude, GitHub, Suchmaschinen, Bilder und Social Media, Verkauf</span></summary><div class="in">
     <p class="s muted">Was es ist und wo du es verwaltest</p>
 
     <h3>Claude</h3>
@@ -1160,10 +1166,9 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <p><a href="https://www.digistore24.com/" target="_blank" rel="noopener">Öffnen</a></p>
       <p class="s"><b>Kauflinks ändern:</b> in <code>config.js</code> <b>und</b> <code>index.html</code>, danach <code>python3 _sprachen/sprachen.py</code>. Für die vier Startseiten in <code>_sprachen/startseiten_de.json</code>. Am einfachsten beauftragst du Claude.</p>
     </div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>🗺️ Pläne für später</h2>
+  <details class="card klapp"><summary><h2>🗺️ Pläne für später</h2><span class="kurz">Große Videos, YouTube, Kommentare, LinkedIn, Pinterest, Reddit, Werbung</span></summary><div class="in">
     <details><summary>🎬 Große Videos <span class="pill ok">Startvideo online</span></summary><div class="in">
       <p class="s">Chat <b>„Großes Video4“</b> (seit 30.12., führt „Großes Video3“ weiter). Diese Karte ist die übersichtliche Fassung von <code>GrosseVideo.md</code>. Ansehen und bewerten: <a href="https://claude.ai/artifact/D8xNbuUWNbUmSM9N79FV63" target="_blank" rel="noopener">Vorschauseite</a>.</p>
       <div class="erkl"><b>Stand der Dinge (30.12.):</b> Das <b>Startvideo</b> ist seit 30.12., 10:27 Uhr <b>öffentlich</b>: <a href="https://youtu.be/xwJIlyPtDms" target="_blank" rel="noopener">Startvideo ansehen</a> (7:17 Minuten, Untertitel in Englisch und Portugiesisch). Am Video selbst ändern wir nichts mehr, seit 31.12. hat es die neuen Untertitel. Als Nächstes kommt das Video zur Passung. Kein Abo abgeschlossen.</div>
@@ -1375,10 +1380,9 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <p class="s">Foren: r/Machinists, r/CNC, r/MechanicalEngineering, r/Welding, r/engineering (englisch → <code>/en/</code>-Seiten). Claude entwirft Antworten zu konkreten Fragen.</p>
     </div></details>
     <details><summary>Bezahlte Werbung (Facebook) – zurückgestellt</summary><div class="in"><p>Vorschlag für später: 1 Programm (Dreieck), 5–10 € pro Tag, 1 Woche, auf Link-Klicks optimiert. Erst wenn du Bescheid sagst.</p></div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>🤝 Entscheidungen</h2>
+  <details class="card klapp"><summary><h2>🤝 Entscheidungen</h2><span class="kurz">Was entschieden ist und warum, neueste oben</span></summary><div class="in">
     <ul class="s">
       <li><b>1.1.2027: Pinterest-Grafiken zusätzlich, aber eingeklappt</b> Dein Wunsch. Die Regel „Grafiken nur tauschen, nicht mehr werden“ gilt weiter für alles, was sofort sichtbar ist. Die Pinterest-Auswertung liegt zugeklappt ganz unten im Bereich Pins und stört deshalb nicht.</li>
       <li><b>1.1.2027: Grafiken nur tauschen, nicht mehr werden</b> Mit der Auswertung um den 11.1. ersetzt eine neue YouTube-Grafik („Wer schaut wirklich hin? Fremde und Abonnenten“) die bisherige „Aufrufe aller Videos und Shorts“; deren Zahlen bleiben zum Aufklappen. Das Startvideo kommt in die Grafik „Wie lange bleiben die Zuschauer dran?“, Geräte und Suchbegriffe nur als kurze Zeile. Vorher (21.12.): gar keine weiteren Grafiken. Grund: mehr Aussage, aber am Handy genauso übersichtlich.</li>
@@ -1386,8 +1390,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <li><b>31.12.: Große Videos – Untertitel frei über dem deutschen Text</b> In allen großen Videos, seit 31.12. auch im Startvideo, steht der englische oder portugiesische Untertitel direkt über dem deutschen Text, nicht mehr darauf (vorher 30.12.: überdecken). Deine Probe zeigte: Jedes Gerät zeichnet den Kasten anders, am Handy und am Fernseher schaute der deutsche Text heraus. Jedes neue Video siehst du dir an, solange es „Privat“ ist. <b>Ab dem nächsten Video</b> auch farblich klar getrennt: deutscher Streifen dunkelgrau, Untertitel-Schrift hellblau.</li>
       <li><b>30.12.: Große Videos – später immer mit deiner Stimm-Vorlage</b> Neue Texte spricht die Vorlage aus deinen Aufnahmen, du besserst nur einzelne Sätze nach. Spart viel Zeit und kostet nichts. Nur mit Texten, die du freigibst; die Vorlage bleibt privat. Das Startvideo behält deine echte Aufnahme.</li>
       <li><b>29.12.: Startvideo – eine deutsche Fassung mit Untertiteln, ganz mit deiner Stimme</b> Englisch und Portugiesisch kommen als Untertitel. Du sprichst das ganze Video selbst, das wirkt echter.</li>
-      <li><b>29.12.: Große Videos – nach jedem Teilerfolg eintragen</b> Sagst du, dass etwas so bleibt, trägt der Chat für die großen Videos es gleich mit Begründung ein. Unfertiges bleibt weiter auf der Vorschauseite.</li>
-      <li><b>23.12.: Große Videos – nur fertige Teilergebnisse</b> Der Chat für die großen Videos arbeitet abgekapselt vor (<code>rtemp.md</code> und private Vorschauseite). Erst was fertig ist, kommt mit Begründung ins Projekt. Grund: Beim Planen wird vieles wieder verworfen; so muss nicht ständig alles umgeschrieben werden, und die anderen Chats arbeiten nur mit Festem.</li>
+      <li><b>29.12.: Große Videos – erst vorarbeiten, dann eintragen</b> Der Chat „Großes Video4“ arbeitet abgekapselt vor (<code>rtemp.md</code> und private Vorschauseite), weil beim Planen vieles wieder verworfen wird. Sagst du, dass etwas so bleibt, trägt er es gleich mit Begründung ins Projekt ein. So arbeiten die anderen Chats nur mit Festem (Arbeitsweise seit 23.12.).</li>
       <li><b>21.12.: Frühes Abspringen bei YouTube lange beobachten</b> Die fünf Videos bleiben, wie sie sind. Unsere Spezialthemen messen wir nicht an Standardvideos, sondern nur an den eigenen früheren Zahlen. Viele kommen vermutlich mit einer falschen Vorstellung und gehen gleich wieder, die Richtigen bleiben. Bei jeder großen Auswertung schauen wir, wie lange die Leute je nach Herkunft zusehen. Ein Test mit Y03 kommt frühestens im März in Frage.</li>
       <li><b>21.12.: Tokens sparen.</b> Projekt.md bleibt kurz, große Dateien werden nie ganz gelesen, und nach einer Arbeit wird einmal gesammelt eingetragen.</li>
       <li><b>21.12.: Neue Videos zeigen das Ergebnis zuerst.</b> In den ersten 5 Sekunden steht das fertige Ergebnis, danach kommt der Rechenweg. Grund: Bei allen fünf Videos war nach 10–15 Sekunden die Hälfte der Zuschauer weg. Die vorhandenen Videos bleiben vorerst, wie sie sind.</li>
@@ -1410,7 +1413,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
           <li>Wirkt eine KI-Szene echt → bei YouTube „Veränderte Inhalte: <b>Ja</b>“ und eine kurze Zeile in der Beschreibung („Einstiegsszene mit KI erstellt“). Schränkt die Reichweite laut YouTube nicht ein. Erkennbar unechte oder gezeichnete Szenen → „Nein“.</li>
           <li>Der Kanal bleibt überwiegend reine Programmaufnahmen.</li>
         </ul></li>
-      <li><b>17.12.: Windsor.ai ab 19.12. im Gratis-Tarif, nur noch Pinterest.</b> Google- und Bing-Zahlen kommen über deine Exporte (klappt seit Wochen gut), YouTube über vidIQ Max (Zahlen und Änderungen, nur nach Freigabe), Playlists pflegst du in der App, das Facebook-Werbekonto bleibt ungenutzt. Ein Bezahl-Monat „Einfach“ ist jederzeit möglich – Link und Vor-/Nachteile: Werkzeuge → „🔌 Windsor.ai ab 19.12.“</li>
+      <li><b>17.12.: Windsor.ai ab 19.12. im Gratis-Tarif, nur noch Pinterest.</b> Google- und Bing-Zahlen holt seit 19.12. ein eigener täglicher Abruf (vorher deine Exporte), YouTube kommt über vidIQ Max (Zahlen und Änderungen, nur nach Freigabe), Playlists pflegst du in der App, das Facebook-Werbekonto bleibt ungenutzt. Ein Bezahl-Monat „Einfach“ ist jederzeit möglich – Link und Vor-/Nachteile: Werkzeuge → „🔌 Windsor.ai ab 19.12.“</li>
       <li><b>19.12.: Google- und Bing-Zahlen automatisch – eigener Abruf statt Exporte von Hand.</b> Eine GitHub-Automatik im neuen privaten Repo <b>dt-daten</b> holt jeden Morgen um 6 Uhr die Zahlen beider Suchmaschinen (kostenlos, ohne Windsor, ohne fremdes Paket). Privat, weil Suchbegriffe und Klicks nicht öffentlich sein sollen und ein täglicher Eintrag im Webseiten-Repo jedes Mal Veröffentlichung und Linkprüfung auslösen würde. Google nur lesend („Eingeschränkt“); Indexierung beantragen bleibt Handarbeit. Zugangsdaten nur als GitHub-Secrets, nie im Chat. Exporte von Hand bleiben als Ersatzweg.</li>
       <li>Keine automatische Umleitung nach Browsersprache. Grund: Der Googlebot meldet sich auf Englisch, und sonst würde Google die deutsche Seite auf Englisch speichern.</li>
     </ul>
@@ -1422,12 +1425,11 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li><b>Schraube/Passung:</b> Der Programmname überlappt auf schmalen Handys mit dem Sprachumschalter, das wäre reines CSS</li>
       </ul>
     </div></details>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h2>📖 Wörterbuch</h2>
+  <details class="card klapp"><summary><h2>📖 Wörterbuch</h2><span class="kurz">Fachbegriffe einfach erklärt</span></summary><div class="in">
     <div class="tw"><table id="wb"><tbody></tbody></table></div>
-  </div>
+  </div></details>
 </section>
 
 <p class="foot">Inhalt: aus den Dokumenten im Claude-Projekt „Überarbeiten“ · Keine fremden Skripte · Nur die Haken werden auf diesem Gerät gespeichert</p>
