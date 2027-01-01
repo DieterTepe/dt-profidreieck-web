@@ -97,7 +97,7 @@ an ihm hängen keine geplanten Aufgaben.
 - Ziel-Links ohne Tracking-Zusätze.
 - Pinnwand und **jeder Pin nur nach Dieters ausdrücklicher Freigabe**.
 - Ändern sich Programmbeispiele, auch die betroffenen Pins prüfen.
-- Begriffe für Titel und Beschreibung: Begriffs-Tabelle in `Auswertung-SEO.md`.
+- Begriffe für Titel und Beschreibung: Begriffs-Tabelle in `Auswertung-SEO-2.md`.
 
 ## Neue Pins ins Dashboard
 

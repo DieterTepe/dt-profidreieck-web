@@ -10,7 +10,7 @@ im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist
 - Videoseiten-Adressen, YouTube-Links und Veröffentlichungs-Status je Video, Kanal-Adresse,
   Windsor-Konten und alle Konnektoren: `Webseiten.md` und `Zugaenge.md`.
 - Zahlen (Aufrufe, Abonnenten, Google-Treffer der Videoseiten) und Begriffs-Tabelle für Titel
-  und Beschreibungen: `Auswertung-SEO.md`.
+  und Beschreibungen: `Auswertung-SEO-2.md`.
 - Was wann erledigt wurde: `Verlauf.md` (bis 21.12.2026 `Erledigt.md` und Archive).
 
 **Der Ordner ist nicht öffentlich.** Weil sein Name mit `_` beginnt, veröffentlicht
@@ -79,7 +79,7 @@ noch in Suchmaschinen auf.
   „Bildschirmaufnahme des Programms, Schnitt mit KI-Unterstützung.“ (EN/PT übersetzt).
   Beim YouTube-Upload „Veränderte Inhalte“ = **Nein** (echte Aufnahme, keine Täuschung).
 - Hochgeladen bzw. veröffentlicht wird **jedes Video erst nach Dieters Freigabe**.
-- Begriffe für Titel und Beschreibung nach der Begriffs-Tabelle in `Auswertung-SEO.md`.
+- Begriffe für Titel und Beschreibung nach der Begriffs-Tabelle in `Auswertung-SEO-2.md`.
 
 ## Ablauf je Video
 
