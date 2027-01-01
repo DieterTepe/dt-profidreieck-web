@@ -19,6 +19,11 @@ an ihm hängen keine geplanten Aufgaben.
 - **Lesen:** `Projekt.md` (immer), diese Datei, `Auswertung-Pinterest.md`. Mehr nur bei Bedarf.
 - **Stand:** 16 Pins online, alle geprüft, nichts offen. Die Montags-Aufgabe läuft in einem eigenen Chat und
   schreibt Dieter dort; das Ergebnis steht immer in `Auswertung-Pinterest.md`.
+- **★ Nicht doppelt machen** (Dieters Wunsch 1.1.2027): Zahlen holen, Wochentabelle schreiben und die Pinterest-Grafiken
+  im Dashboard erneuern macht **jeden Montag die geplante Aufgabe** allein. Die Beurteilung auf der Karte schreibt der
+  **Hauptchat** bei den Auswertungen. Dieser Chat macht beides nicht von sich aus und legt keine eigene geplante Aufgabe an.
+  Fragt Dieter nach den Zahlen, zuerst in `dt-daten/daten/pinterest.json` nach `stand` sehen: ist er von heute, diese
+  Zahlen nehmen; neu abrufen nur, wenn Dieter frischere haben will.
 - **Als Nächstes:** Große Auswertung ~11.1. (Hauptchat), danach mit Dieter entscheiden, ob weitere Pins sinnvoll
   sind. Bis dahin keine neuen Pins vorschlagen. ~März 2027: Videos in anderen Sprachen neu prüfen.
 - **Ablauf für neue Pins:** Plan mit Texten und Bild im Chat zeigen → Dieters Freigabe → Bild per Pull Request nach
