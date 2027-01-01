@@ -162,6 +162,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <div class="todo"><div class="tx"><b>ab Februar 2027</b>: YouTube-Kommentare (PlanTube)<small>Du schreibst über den Kanal <b>DT-ProfiTools</b> hilfreiche Fachkommentare unter passende YouTube-Videos (DE, EN, PT-BR) – Claude sucht sonntags die Videos und schreibt die Entwürfe, du veröffentlichst selbst. Höchstens 3 Kommentar-Tage pro Woche, anfangs ohne Programmnennung und ohne Links. ✓ vidIQ Max steht (seit 12.12.). Genauer Starttermin im Chat „PlanTube“. Alles ausführlich: Werkzeuge → „Pläne für später“ → „💬 YouTube-Kommentare“.</small></div></div>
     <div class="todo"><div class="tx"><b>ca. März 2027</b>: Videos in anderen Sprachen neu prüfen<small>Frühestens nach der Auswertung im März, wenn 2–3 Monate Zahlen aus Brasilien und von YouTube da sind. Eher dann längere Videos mit gesprochener Erklärung – dafür lohnt sich eine eigene Sprachfassung.</small></div></div>
     <div class="todo"><div class="tx"><b>jede Woche</b>: Ubersuggest misst die Google-Platzierungen<small>Läuft von selbst. Die erste Messung ist der Ausgangswert.</small></div></div>
+    <div class="todo"><div class="tx"><b>jeden Montag</b>: Pinterest-Zahlen holen<small>Läuft von selbst gegen 7:36 Uhr (Portugal), zum ersten Mal am 4.1. Claude legt die Zahlen für den Hauptchat ab und schreibt dir kurz das Ergebnis.</small></div></div>
     <div class="todo"><div class="tx"><b>jeden Montag</b>: Automatik-Läufe auf GitHub<small>Linkprüfung und Lighthouse laufen von selbst. Bei einem Fehler kommt eine E-Mail von GitHub.</small></div></div>
   </div>
 
@@ -181,7 +182,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <button class="copy">Prüfe die Klicks für „dreiecksberechnung online“ seit dem 24.11.</button>
     <button class="copy">Zeig mir die Ubersuggest-Platzierungen und schlag vor, welche Begriffe wir tauschen</button>
     <button class="copy">Starte den Abruf in dt-daten und prüfe die neuen Google- und Bing-Zahlen</button>
-    <button class="copy">Lies die Pinterest-Zahlen der Pinnwand aus und trag sie in Auswertung-SEO.md ein</button>
+    <button class="copy">Zeig mir die neuesten Pinterest-Zahlen</button>
     <button class="copy">Zeig mir die YouTube-Zahlen und Suchbegriffe von vidIQ</button>
     <button class="copy">Entwirf einen LinkedIn-Beitrag und leg ihn nach meiner Freigabe in Typefully an</button>
     <button class="copy">Lies _youtube/README.md und mach weiter mit dem nächsten Video</button>
@@ -310,6 +311,13 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>1.1. – Pinterest-Zahlen kommen jetzt von selbst</summary><div class="in">
+      <ul class="s">
+        <li>Jeden Montag früh holt Claude die Zahlen der 16 Pins über Windsor (gratis) und legt sie für den Hauptchat fertig ab. Bei vidIQ geht das nicht, es kennt Pinterest nicht.</li>
+        <li>Nachgetragen ab 17.12.: 209 Impressionen, 1 Klick auf einen Pin, noch kein Klick zur Webseite.</li>
+        <li>Auffällig: Drei portugiesische Pins haben jeden Tag genau gleiche Zahlen. Sie wurden also wohl zusammen auf der Pinnwand angesehen. Dass Portugiesisch vorn liegt, sagt deshalb noch wenig.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>1.1. – LinkedIn: 3. Beitrag online, 2 eingeplant</summary><div class="in">
       <ul class="s">
         <li>Schraube M16 ist seit heute online: <a href="https://www.linkedin.com/feed/update/urn:li:share:7544695805257965569">Beitrag ansehen</a></li>
@@ -325,6 +333,12 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li><b>Dein Wunsch fürs nächste Video:</b> Untertitel und deutscher Text sollen sich farblich klar trennen, nicht mehr beides fast schwarz. <b>Entschieden:</b> deutscher Streifen dunkelgrau, Untertitel-Schrift hellblau. Die genauen Töne suchst du aus Farbmustern aus.</li>
       </ul>
     </div></details></div>
+
+
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">4</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>31.12. – vidIQ: alle Chats können jetzt alles nutzen</summary><div class="in">
       <ul class="s">
         <li>Neue Übersicht <code>vidIQ.md</code> im Projekt: welche Werkzeuge es gibt, was sie kosten und was nicht geht. Die Zahlen-Abfragen hat Claude an deinem Kanal getestet.</li>
@@ -333,12 +347,6 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Untertitel-Probe auf YouTube: Im Browser ist der deutsche Text ganz überdeckt, am Handy und am Fernseher nicht. Neue Lösung: Eintrag vom 31.12. darüber.</li>
       </ul>
     </div></details></div>
-
-
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">3</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>30.12. nachts – Claude lädt Videos jetzt selbst hoch</summary><div class="in">
       <ul class="s">
         <li>Du hast zwei Adressen freigegeben. Claude schickt Videos und Vorschaubilder jetzt direkt aus unserer Ablage zu vidIQ, du musst keine Dateien mehr auswählen.</li>
@@ -368,7 +376,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
          macht _dashboard/pflege.py von selbst. -->
     <p class="s muted">Noch ältere Ereignisse: siehe <code>Verlauf.md</code>, <code>Erledigt.md</code> und die Archive im Claude-Projekt.</p>
     </div></details>
-    <div class="erkl"><b>Ganzer Verlauf als Text:</b> Alles Erledigte steht ausführlich im Projekt-Dokument <b>„Verlauf-2.md“</b> im Claude-Projekt „Überarbeiten“ (ab 30.12.2026); früheres in <b>„Verlauf.md“</b>, <b>„Erledigt.md“</b> und den Archiven <b>„Erledigt-alt-1.md“</b> bis <b>„-3.md“</b>.</div>
+    <div class="erkl"><b>Ganzer Verlauf als Text:</b> Alles Erledigte steht ausführlich im Projekt-Dokument <b>„Verlauf-3.md“</b> im Claude-Projekt „Überarbeiten“ (ab 1.1.2027, 10 Uhr); früheres in <b>„Verlauf-2.md“</b>, <b>„Verlauf.md“</b>, <b>„Erledigt.md“</b> und den Archiven <b>„Erledigt-alt-1.md“</b> bis <b>„-3.md“</b>.</div>
   </div>
 
   <div class="card">
@@ -856,10 +864,11 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Ändern sich Programmbeispiele, die betroffenen Pins prüfen.</li>
       </ul>
     </div></details>
-    <details><summary>Zahlen <span class="pill ok">erste Zahlen 21.12.</span></summary><div class="in">
-      <p class="s"><b>21.12. (17.–20.12., Windsor):</b> 112 Impressionen, 1 Klick auf einen Pin (Dreieck Deutsch), 0 Klicks zur Seite, 0 Speicherungen. Portugiesisch 42 · Englisch 26 · Video 24 · Deutsch 20. Windsor liefert auch im Gratis-Tarif. Nächster Blick Mitte Januar.</p>
+    <details><summary>Zahlen <span class="pill ok">jeden Montag neu</span></summary><div class="in">
+      <p class="s"><b>Stand 1.1. (17.–31.12.):</b> 209 Impressionen, 1 Klick auf einen Pin (Dreieck Deutsch), 0 Klicks zur Seite, 0 Speicherungen. Portugiesisch 90 · Englisch 49 · Video 36 · Deutsch 34. Je Woche: 128 (nur 4 Tage) → 60 → 21 (nur 4 Tage, noch vorläufig).</p>
+      <p class="s"><b>Seit 1.1. von selbst:</b> Claude holt die Zahlen jeden Montag früh über Windsor und legt sie fertig ab (Auswertung-Pinterest.md, Tageswerte in <code>dt-daten</code>). Der Hauptchat hat sie so bei jeder Auswertung bereit. Hier im Dashboard stehen sie neu nach jeder großen Auswertung; zwischendurch genügt der Satz „Zeig mir die neuesten Pinterest-Zahlen“.</p>
       <p class="s"><b>Seit 17.12. ist dein Pinterest-Konto ein Unternehmenskonto „DT-ProfiTools“.</b> Erst damit gibt Pinterest Statistiken heraus. Vorher (privates Konto) kam für alle 16 Pins vom 7. bis 17.12. überall 0 – das hieß nur „keine Daten“, nicht „niemand hat geschaut“. Gezählt wird ab dem 17.12., erste Zahlen also bei der Auswertung um den 21.12.</p>
-      <p class="s">Impressionen, Klicks und Speicherungen der Pins liest Claude über Windsor aus (ab 19.12. im Gratis-Tarif – Pinterest ist die eine erlaubte Verbindung) und trägt sie bei jeder Auswertung in Auswertung-SEO.md ein, weil Windsor gratis keine älteren Daten nachlädt. Du siehst die Zahlen auch selbst in der Pinterest-App: Profil → oben links das Balken-Symbol → „Analysen“. Klappt Claudes Zugriff nach dem 19.12. nicht mehr, schickst du dort einen Screenshot. Danach entscheiden wir, ob weitere Pins sinnvoll sind (z. B. Portugiesisch oder neue Rechenbeispiele).</p>
+      <p class="s">Selbst nachsehen: Pinterest-App → Profil → oben links das Balken-Symbol → „Analysen“. Liefert Windsor einmal nichts mehr, bittet dich Claude um einen Screenshot davon.</p>
     </div></details>
   </div>
   <div id="pingruppen"></div>
@@ -930,7 +939,7 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
       <ul class="s">
         <li><s>Claude kann bei Google und Bing nicht mehr selbst nachsehen.</s> Seit 19.12. erledigt: Der eigene Abruf in dt-daten holt die Zahlen jeden Morgen – kostenlos.</li>
         <li>Playlists pflegst du selbst in der App (ein paar Fingertipps pro neuem Video).</li>
-        <li>Bei Pinterest sieht Claude nur die letzten Wochen, ältere Daten lassen sich nicht nachladen. Darum hält Claude die Pin-Zahlen bei jeder Auswertung in Auswertung-SEO.md fest.</li>
+        <li>Bei Pinterest gibt es Zahlen erst ab 17.12. (Unternehmenskonto). Claude holt sie seit 1.1. jeden Montag von selbst über Windsor und hält sie in Auswertung-Pinterest.md fest; vidIQ kennt Pinterest nicht.</li>
         <li><b>Geklärt:</b> Claudes Zugriff auf Pinterest funktioniert auch im Gratis-Tarif (bei den Auswertungen am 21.12. und 29.12. geprüft). Falls er einmal ausfällt: Du schickst einen Screenshot aus der Pinterest-App („Analysen“), und neue Pins bereitet Claude vor – du stellst sie in der App ein.</li>
       </ul>
     </div></details>
@@ -989,7 +998,8 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li><b>Entscheidungen.md</b>: was entschieden ist und warum</li>
         <li><b>Zugaenge.md</b>: Konten und Konnektoren</li>
         <li><b>Auswertung-SEO.md</b>: alle Zahlen und Suchbegriffe</li>
-        <li><b>Verlauf-2.md</b>: was erledigt wurde (ab 30.12.2026, früher <b>Verlauf.md</b>, <b>Erledigt.md</b> und Archive)</li>
+        <li><b>Auswertung-Pinterest.md</b>: Pinterest-Zahlen je Woche, jeden Montag neu</li>
+        <li><b>Verlauf-3.md</b>: was erledigt wurde (ab 1.1.2027, früher <b>Verlauf-2.md</b>, <b>Verlauf.md</b>, <b>Erledigt.md</b> und Archive)</li>
         <li><b>Anleitung.md</b>: Werkzeuge einfach erklärt, Wörterbuch</li>
         <li><b>PlanTube.md</b> und <b>GrosseVideo.md</b>: YouTube-Kommentare und große Videos</li>
       </ul>

@@ -1,10 +1,11 @@
 # Pinterest – Arbeitsordner
 
-Stand: 07.12.2026 (neu geordnet) · Besitzer: Dieter Tepe
+Stand: 01.01.2027 · Besitzer: Dieter Tepe
 
 **Dies ist die einzige Stelle für die ausführlichen Pinterest-Angaben und -Regeln.** `Projekt.md`
 im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher. Zahlen der Pins
-(Impressionen, Klicks, Speicherungen) stehen in `Auswertung-SEO.md`, der Verlauf in `Verlauf.md`.
+(Impressionen, Klicks, Speicherungen) stehen je Woche in `Auswertung-Pinterest.md` (Claude-Projekt) und
+je Tag in `dt-daten/daten/pinterest.json`.
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
@@ -21,8 +22,10 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
   die einzige Windsor-Verbindung; nach der Umwandlung am 17.12. neu verbunden, Windsor meldet `BUSINESS`).
   Aktionen `create_board`, `create_pin`; Zahlen über `get_data` (`pin_impression`, `pin_save`,
   `pin_click`, `pin_outbound_click`, je `date` und `pin_id`). Vor dem Anlegen mit `get_connectors`
-  prüfen, ob verbunden. Gratis lassen sich keine älteren Daten nachladen → Pin-Zahlen bei jeder
-  Auswertung in `Auswertung-SEO.md` festhalten.
+  prüfen, ob verbunden. vidIQ kennt Pinterest nicht (geprüft 1.1.2027).
+- **Zahlen kommen automatisch:** geplante Claude-Aufgabe „Pinterest-Zahlen holen (jeden Montag)“, 7:36 Uhr
+  Lissabon, seit 1.1.2027. Sie fragt die letzten 35 Tage ab und trägt sie ein (ältere Tage liefert Windsor auch
+  im Gratis-Tarif, geprüft 1.1.2027). Ablauf und Skript: README in `dt-daten`, Abschnitt „Pinterest“.
 - **16 Pins** – je Programm (Dreieck, Schraube, Passung, Schweißnaht) vier:
   Deutsch → Startseite, Englisch → `/en/`, Video → Videoseite (deutsch), Portugiesisch → `/pt/`.
   - 12 Pins (DE, EN, Video) seit 7.12. vormittags, von Dieter in der App geprüft.
@@ -60,7 +63,8 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 Im Projekt-Dashboard (`werkzeuge/p-50420e5358/index.html`) die Liste `PINS` im Skript ergänzen:
 `[Pin-ID, Kurzname, Ziel-Link, Bilddatei, Titel]`. Die Gruppe ergibt sich aus dem Dateinamen
 (`pin-dreieck-…`, `pin-schraube-…`, `pin-passung-…`, `pin-schweissnaht-…`); neue Gruppen in
-`GRUPPEN` eintragen. Die Anzahl zeigt das Dashboard automatisch. Die Vorschaubilder lädt das Dashboard direkt von dt-profidreieck.de (`../../Landigpage_Daten/pins/<datei>.jpg`).
+`GRUPPEN` eintragen. Neue Pins auch in `PINS` in `dt-daten/scripts/pinterest_eintragen.py` ergänzen,
+sonst lehnt das Skript den nächsten Abruf ab. Die Anzahl zeigt das Dashboard automatisch. Die Vorschaubilder lädt das Dashboard direkt von dt-profidreieck.de (`../../Landigpage_Daten/pins/<datei>.jpg`).
 
 ## Entscheidungen (Pinterest)
 

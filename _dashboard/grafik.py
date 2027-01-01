@@ -33,7 +33,8 @@ GOOGLE = [
     ("Dreieck", "#e8a400", [28, 36, 20, 18, 37, 46, 17, 8]),
 ]
 
-# Pinterest-Impressionen je Woche – Quelle: Windsor (pinterest_organic); gezählt erst ab 17.12.
+# Pinterest-Impressionen je Woche – Quelle: dt-daten/daten/pinterest.json (jeden Montag neu); gezählt erst ab 17.12.
+# Die Zeilen unten gibt „python3 scripts/pinterest_eintragen.py zeigen“ in dt-daten fertig aus.
 PINTEREST_AB, PINTEREST_BIS = "2026-12-17", "2026-12-27"  # erster und letzter Tag mit Zahlen
 PINTEREST = [
     ("Portugiesisch", "#f59f00", [52, 32]),
