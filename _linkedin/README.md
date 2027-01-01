@@ -4,7 +4,8 @@ Stand: 1.1.2027 (L01–L03 erschienen; L04 geplant 7.1., L05 geplant 12.1., je 8
 
 **Dies ist die einzige Stelle für die ausführlichen LinkedIn-Regeln und die Beitragsliste.**
 `Projekt.md` im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher.
-Zahlen (Impressionen, Reaktionen, Klicks) stehen später in `Auswertung-SEO-2.md`, der Verlauf in `Verlauf-2.md`.
+Zahlen (Impressionen, Reaktionen, Klicks) stehen in `Auswertung-SEO-2.md`, der Verlauf in der
+aktuellen Verlaufsdatei (Name: Tabelle in `Projekt.md`).
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 

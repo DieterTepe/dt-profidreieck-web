@@ -11,7 +11,7 @@ im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist
   Windsor-Konten und alle Konnektoren: `Webseiten.md` und `Zugaenge.md`.
 - Zahlen (Aufrufe, Abonnenten, Google-Treffer der Videoseiten) und Begriffs-Tabelle für Titel
   und Beschreibungen: `Auswertung-SEO-2.md`.
-- Was wann erledigt wurde: `Verlauf.md` (bis 21.12.2026 `Erledigt.md` und Archive).
+- Was wann erledigt wurde: aktuelle Verlaufsdatei und Archive (Namen: Tabelle in `Projekt.md`).
 
 **Der Ordner ist nicht öffentlich.** Weil sein Name mit `_` beginnt, veröffentlicht
 GitHub Pages ihn nicht (wie `_sprachen/`). Er taucht also weder auf dt-profidreieck.de
