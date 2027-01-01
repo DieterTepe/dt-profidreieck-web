@@ -91,6 +91,15 @@ details.aelter{background:none;border-style:dashed;margin-top:12px}details.aelte
 .todo:last-child{border-bottom:0}
 .todo input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ok)}
 .todo.done .tx{opacity:.5;text-decoration:line-through}
+/* Termine: eine Zeile je Termin, Erklärung zum Aufklappen (Zeilen schreibt _dashboard/pflege.py) */
+details.tm{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;margin:0}details.tm:last-child{border-bottom:0}
+details.tm>summary{background:none;border:0;padding:10px 0;font-weight:400}details.tm>.in{padding:0 0 12px 28px;color:var(--muted);font-size:.86rem}
+/* Schnellzugriff und Ablage: Links als Knöpfe */
+.slg{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin:0 0 8px}@media(min-width:700px){.slg{grid-template-columns:repeat(4,1fr)}}
+a.sl{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-decoration:none}
+a.sl>span:first-child{font-size:1.3rem;line-height:1;flex:none}a.sl>span+span{min-width:0}a.sl b{display:block;font-size:.92rem;line-height:1.25}a.sl small{display:block;color:var(--muted);font-size:.76rem;line-height:1.3}
+a.sl:active{background:color-mix(in srgb,var(--accent) 20%,var(--panel2))}
+.lk{list-style:none;padding-left:0}.lk li{margin:0 0 12px}.lk li>b:first-child{display:block;margin-bottom:4px}.lk a{display:inline-block;padding:6px 10px;margin:0 3px 6px 0;border:1px solid var(--line);border-radius:9px;background:var(--panel);text-decoration:none}
 .tx small{display:block;color:var(--muted);text-decoration:none}
 .bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:3px}
 .bar i{display:block;height:100%;border-radius:99px}
@@ -137,45 +146,93 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
   <a class="card gv" href="https://claude.ai/artifact/D8xNbuUWNbUmSM9N79FV63" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>Große Videos: Vorschau öffnen</b><small>Endfassung mit Untertiteln, Drehbuch, Räume, Mimiken, Avatare. Nur mit deiner Claude-Anmeldung.</small></span><span class="pf" aria-hidden="true">→</span></a>
 
   <div class="card">
-    <h2>Worum geht es?</h2>
-    <p>Du hast vier Berechnungsprogramme (Dreieck, Schraube, Passung, Schweißnaht) und eine Hauptseite zum Kaufen. Seit dem 18.11.2026 machen wir alles fit für Suchmaschinen: Google, Bing und KI-Dienste sollen die Seiten finden, verstehen und gut anzeigen.</p>
-    <div class="grid">
-      <div class="kpi"><small>Webseiten</small><b>5</b><small>1 Hauptseite + 4 Testversionen</small></div>
-      <div class="kpi"><small>Sprachen</small><b>3</b><small>Deutsch · Englisch · Portugiesisch (BR)</small></div>
-      <div class="kpi"><small>Videoseiten</small><b>5</b><small>nur Deutsch</small></div>
-      <div class="kpi"><small>Lighthouse SEO</small><b>100</b><small>auf allen Seiten</small></div>
-    </div>
-    <div class="erkl"><b>So liest du das Dashboard:</b> Unten wechselst du zwischen den Bereichen. Alles mit <span class="muted">▸</span> lässt sich aufklappen, dort steht die genaue Erklärung. <span class="w" data-w="Sitemap">Gepunktet unterstrichene Begriffe</span> antippen, dann erscheint eine kurze Erklärung. Oben kannst du alles durchsuchen.</div>
-  </div>
-
-  <div class="card">
-    <h2>📅 Termine</h2>
-    <div class="todo"><div class="tx"><b>21.12.2026</b>: ✓ große Auswertung<small>Google 1.894 Impressionen / 18 Klicks (28 Tage bis 19.12.), Schweißnaht englisch weiter stark, YouTube 776 Aufrufe und 86 über die YouTube-Suche, erste Pinterest-Zahlen (112 Impressionen in 4 Tagen), LinkedIn L01 103 Impressionen. Einzelheiten: Zahlen → „Auswertung 21.12.“. Startseiten bleiben vorerst unverändert.</small></div></div>
-    <div class="todo"><div class="tx"><b>21.12.2026, 17 Uhr</b>: ✓ Prüfung des täglichen Abrufs<small>Jeden Tag kam mindestens ein Lauf, alle erfolgreich – nur ein paar Stunden später als geplant (normal). Kein Ersatz nötig.</small></div></div>
-    <div class="todo"><div class="tx"><b>Mi 23.12. und Sa 26.12., je 17 Uhr</b>: ✓ zwei neue YouTube-Shorts<small>S06 (23.12.) und S07 (26.12.) sind online</small></div></div>
-    <div class="todo"><div class="tx"><b>Mi 23.12.2026, 10:17 Uhr</b>: ✓ Ubersuggest-Messung (Hauptchat, allein)<small>12 von 25 Begriffen sind wieder in den Top 100 (16.12.: 3), „schweißnahtberechnung rohr torsion“ auf Platz 8. Der Einbruch vom 16.12. war nur eine Messschwankung. Für dich ist nichts zu tun.</small></div></div>
-    <div class="todo"><div class="tx"><b>ab 29.12.2026</b>: ✓ Weiter nach Weihnachten<small>✓ <b>Grafik fürs Dashboard</b> freigegeben und eingebaut (Zahlen → „📈 Entwicklung als Grafik“), Claude füllt sie bei jeder Auswertung neu · ✓ zwei neue Shorts eingeplant · ✓ <b>YouTube-Aufrufe täglich automatisch</b> eingerichtet (26.12.). Damit ist alles erledigt.</small></div></div>
-    <div class="todo"><div class="tx"><b>um den 4.1.2027</b>: ✓ LinkedIn: Texte L03–L05 ansehen (LinkedIn-Chat)<small>erledigt am 1.1.: L03 ist online, L04 (7.1.) und L05 (12.1.) sind eingeplant</small></div></div>
-    <div class="todo"><div class="tx"><b>4.1., 3.2., 3.3., 3.4.2027</b>: Läuft Claude in Chrome schon auf Android?<small>Claude sucht automatisch nach (geplante Aufgaben im Chat für allgemeine Fragen) und meldet sich mit dem Ergebnis. Stand 3.12.: weiterhin nur am PC. Du musst nichts tun.</small></div></div>
-    <div class="todo"><div class="tx"><b>ca. 5.1.2027</b>: einmalige SEO-Prüfung mit Profi-Checkliste<small><b>Neu 29.12.:</b> Dreieck zuerst (wird kaum noch gezeigt), dazu Bing. <b>Was wird besser:</b> Claude liest das freie Checklisten-Paket „claude-seo“ (GitHub) und prüft damit alle vier Startseiten und die Hauptseite in DE/EN/PT nach festen Regeln: Technik, Überschriften, Meta-Angaben, interne Links und strukturierte Daten. So fällt auf, was bisher übersehen wurde. Das Ergebnis kommt als Liste in „Auswertung-SEO-2.md“, Änderungen nur nach deiner Freigabe. Das Paket wird nur gelesen, nicht installiert oder geforkt. <b>Warum dann:</b> Bis dahin sind die Änderungen vom 8.12. etwa vier Wochen alt und messbar. Ein frischer Blick vor der nächsten Runde lohnt sich dann.</small></div></div>
-    <div class="todo"><div class="tx"><b>um den 6.1.2027</b>: großes Video „Passung“ beginnen (Chat „Großes Video4“)<small>Claude erinnert dich im Chat, zeigt die ersten Zahlen des Startvideos, und du lädst die Vollversionen hoch. <b>Warum erst dann:</b> Mit den ersten Zahlen lassen sich die Schwerpunkte besser setzen (deine Entscheidung, 30.12.).</small></div></div>
-    <div class="todo"><div class="tx"><b>ca. 11.1.2027</b>: nächste große Auswertung (Hauptchat)<small>Google, Bing, YouTube, Pinterest, LinkedIn – mit neuen Werten für die Grafiken. Zum ersten Mal dabei: dein Startvideo (G01). Neu: Der Hauptchat prüft, welche zusätzlichen Zahlen vidIQ liefert (Abonnenten und Fremde getrennt, Geräte, Suchbegriffe, Vergleich im gleichen Alter). Dabei tauscht Claude eine Grafik: „Wer schaut wirklich hin?“ statt „Aufrufe aller Videos und Shorts“ (dein Ja vom 1.1.). Für LinkedIn braucht Claude dann wieder deine Screenshots.</small></div></div>
-    <div class="todo"><div class="tx"><b>ca. 12.1.2027</b>: Texte für KI-Suchen (<span class="w" data-w="GEO">GEO</span>)<small><b>Was wird besser:</b> KI-Suchen zitieren am liebsten Stellen, die eine Frage in ein, zwei Sätzen selbst beantworten. Claude schlägt deshalb für jede Startseite vor: oben einen klaren Antwortsatz (z. B. „Mit dem DT-ProfiDreieck berechnest du aus drei Werten alle Seiten, Winkel, Fläche und Höhe – mit Rechenweg“), kurze FAQ-Antworten mit konkreten Zahlen aus den Rechenbeispielen, Beispielwerte als kleine Tabelle und den Autor mit Fachbezug. Dazu fließen die Ergebnisse der SEO-Prüfung vom 5.1. ein. Eingebaut wird nur nach deiner Freigabe. <b>Warum dann:</b> Das sind sichtbare Textänderungen. Sie kommen erst, wenn die Wirkung der Dezember-Änderungen klar ist, sonst lässt sich nicht mehr erkennen, was welche Wirkung hatte.</small></div></div>
-    <div class="todo"><div class="tx"><b>ab Februar 2027</b>: YouTube-Kommentare (PlanTube)<small>Du schreibst über den Kanal <b>DT-ProfiTools</b> hilfreiche Fachkommentare unter passende YouTube-Videos (DE, EN, PT-BR) – Claude sucht sonntags die Videos und schreibt die Entwürfe, du veröffentlichst selbst. Höchstens 3 Kommentar-Tage pro Woche, anfangs ohne Programmnennung und ohne Links. ✓ vidIQ Max steht (seit 12.12.). Genauer Starttermin im Chat „PlanTube“. Alles ausführlich: Werkzeuge → „Pläne für später“ → „💬 YouTube-Kommentare“.</small></div></div>
-    <div class="todo"><div class="tx"><b>ca. März 2027</b>: Videos in anderen Sprachen neu prüfen<small>Frühestens nach der Auswertung im März, wenn 2–3 Monate Zahlen aus Brasilien und von YouTube da sind. Eher dann längere Videos mit gesprochener Erklärung – dafür lohnt sich eine eigene Sprachfassung.</small></div></div>
-    <div class="todo"><div class="tx"><b>jede Woche</b>: Ubersuggest misst die Google-Platzierungen<small>Läuft von selbst. Die erste Messung ist der Ausgangswert.</small></div></div>
-    <div class="todo"><div class="tx"><b>jeden Montag</b>: Pinterest-Zahlen holen<small>Läuft von selbst gegen 7:36 Uhr (Portugal), zum ersten Mal am 4.1. Claude legt die Zahlen für den Hauptchat ab, erneuert die Grafiken bei „📌 Pins“ und schreibt dir kurz das Ergebnis.</small></div></div>
-    <div class="todo"><div class="tx"><b>jeden Montag</b>: Automatik-Läufe auf GitHub<small>Linkprüfung und Lighthouse laufen von selbst. Bei einem Fehler kommt eine E-Mail von GitHub.</small></div></div>
-  </div>
-
-  <div class="card">
     <h2>✅ Deine Aufgaben</h2>
     <p class="s muted">Haken setzen, wenn erledigt. Die Haken bleiben nur auf diesem Gerät gespeichert.</p>
     <div id="todos"></div>
   </div>
 
+  <!-- SCHNELLZUGRIFF: nutzt Dieter sehr oft (1.1.2027). Immer offen lassen, keinen Link entfernen. Neuer Link = neue Zeile <a class="sl"> in der passenden Gruppe. -->
   <div class="card">
-    <h2>💬 Sätze für Claude</h2>
+    <h2>🔗 Schnellzugriff</h2>
+    <h3>Deine Seite und Besucher</h3>
+    <div class="slg">
+      <a class="sl" href="https://dt-profidreieck.de/" target="_blank" rel="noopener"><span aria-hidden="true">🏠</span><span><b>Hauptseite</b><small>dt-profidreieck.de</small></span></a>
+      <a class="sl" href="../m-1cd737239a/"><span aria-hidden="true">📈</span><span><b>Traffic-Monitor 2.8</b><small>deine Besucherzahlen</small></span></a>
+    </div>
+    <h3>Suchmaschinen</h3>
+    <div class="slg">
+      <a class="sl" href="https://search.google.com/search-console" target="_blank" rel="noopener"><span aria-hidden="true">🔎</span><span><b>Google</b><small>Search Console</small></span></a>
+      <a class="sl" href="https://www.bing.com/webmasters" target="_blank" rel="noopener"><span aria-hidden="true">🔍</span><span><b>Bing</b><small>Webmaster Tools</small></span></a>
+    </div>
+    <h3>YouTube und LinkedIn</h3>
+    <div class="slg">
+      <a class="sl" href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener"><span aria-hidden="true">▶️</span><span><b>YouTube-Kanal</b><small>@DT-ProfiTools</small></span></a>
+      <a class="sl" href="https://studio.youtube.com/channel/UC2j7sAgiFZ6Grwemm2v0EGQ" target="_blank" rel="noopener"><span aria-hidden="true">🎬</span><span><b>YouTube Studio</b><small>im Browser</small></span></a>
+      <a class="sl" href="https://app.vidiq.com/" target="_blank" rel="noopener"><span aria-hidden="true">📊</span><span><b>vidIQ</b><small>YouTube-Zahlen</small></span></a>
+      <a class="sl" href="https://typefully.com/" target="_blank" rel="noopener"><span aria-hidden="true">💼</span><span><b>Typefully</b><small>LinkedIn-Beiträge</small></span></a>
+    </div>
+    <p class="s muted">YouTube Studio im Browser kann, was die App nicht hat: links unten ⚙ → Kanal → Keywords · Video → Untertitel → Übersetzungen</p>
+    <h3>GitHub</h3>
+    <div class="slg">
+      <a class="sl" href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener"><span aria-hidden="true">📁</span><span><b>Deine Repos</b><small>alle Webseiten</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-profidreieck-web/actions" target="_blank" rel="noopener"><span aria-hidden="true">⚙️</span><span><b>Actions</b><small>Automatiken</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener"><span aria-hidden="true">🔢</span><span><b>dt-daten</b><small>Zahlen-Abruf, Secrets</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-austausch" target="_blank" rel="noopener"><span aria-hidden="true">📂</span><span><b>dt-austausch</b><small>Dateien mit Claude</small></span></a>
+    </div>
+    <h3>Bilder und Claude</h3>
+    <div class="slg">
+      <a class="sl" href="https://www.canva.com/" target="_blank" rel="noopener"><span aria-hidden="true">🎨</span><span><b>Canva</b><small>Bilder gestalten</small></span></a>
+      <a class="sl" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener"><span aria-hidden="true">🔌</span><span><b>Konnektoren</b><small>in Claude verwalten</small></span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Termine</h2>
+    <p class="s muted">Antippen zeigt die Erklärung.</p>
+    <details class="tm"><summary><span><b>4.1., 3.2., 3.3., 3.4.2027</b>: Läuft Claude in Chrome schon auf Android?</span></summary><div class="in">Claude sucht automatisch nach (geplante Aufgaben im Chat für allgemeine Fragen) und meldet sich mit dem Ergebnis. Stand 3.12.: weiterhin nur am PC. Du musst nichts tun.</div></details>
+    <details class="tm"><summary><span><b>ca. 5.1.2027</b>: einmalige SEO-Prüfung mit Profi-Checkliste</span></summary><div class="in"><b>Neu 29.12.:</b> Dreieck zuerst (wird kaum noch gezeigt), dazu Bing. <b>Was wird besser:</b> Claude liest das freie Checklisten-Paket „claude-seo“ (GitHub) und prüft damit alle vier Startseiten und die Hauptseite in DE/EN/PT nach festen Regeln: Technik, Überschriften, Meta-Angaben, interne Links und strukturierte Daten. So fällt auf, was bisher übersehen wurde. Das Ergebnis kommt als Liste in „Auswertung-SEO-2.md“, Änderungen nur nach deiner Freigabe. Das Paket wird nur gelesen, nicht installiert oder geforkt. <b>Warum dann:</b> Bis dahin sind die Änderungen vom 8.12. etwa vier Wochen alt und messbar. Ein frischer Blick vor der nächsten Runde lohnt sich dann.</div></details>
+    <details class="tm"><summary><span><b>um den 6.1.2027</b>: großes Video „Passung“ beginnen (Chat „Großes Video4“)</span></summary><div class="in">Claude erinnert dich im Chat, zeigt die ersten Zahlen des Startvideos, und du lädst die Vollversionen hoch. <b>Warum erst dann:</b> Mit den ersten Zahlen lassen sich die Schwerpunkte besser setzen (deine Entscheidung, 30.12.).</div></details>
+    <details class="tm"><summary><span><b>7.1. und 12.1.2027</b>: LinkedIn-Beiträge L04 und L05 erscheinen</span></summary><div class="in">Läuft von selbst, beide sind in Typefully eingeplant (je 8 Uhr deutscher Zeit). L03 ist seit 1.1. online. Kommentare schickst du in den Chat „Linkedin“.</div></details>
+    <details class="tm"><summary><span><b>ca. 11.1.2027</b>: nächste große Auswertung (Hauptchat)</span></summary><div class="in">Google, Bing, YouTube, Pinterest, LinkedIn – mit neuen Werten für die Grafiken. Zum ersten Mal dabei: dein Startvideo (G01). Neu: Der Hauptchat prüft, welche zusätzlichen Zahlen vidIQ liefert (Abonnenten und Fremde getrennt, Geräte, Suchbegriffe, Vergleich im gleichen Alter). Dabei tauscht Claude eine Grafik: „Wer schaut wirklich hin?“ statt „Aufrufe aller Videos und Shorts“ (dein Ja vom 1.1.). Für LinkedIn braucht Claude dann wieder deine Screenshots.</div></details>
+    <details class="tm"><summary><span><b>ca. 12.1.2027</b>: Texte für KI-Suchen (<span class="w" data-w="GEO">GEO</span>)</span></summary><div class="in"><b>Was wird besser:</b> KI-Suchen zitieren am liebsten Stellen, die eine Frage in ein, zwei Sätzen selbst beantworten. Claude schlägt deshalb für jede Startseite vor: oben einen klaren Antwortsatz (z. B. „Mit dem DT-ProfiDreieck berechnest du aus drei Werten alle Seiten, Winkel, Fläche und Höhe – mit Rechenweg“), kurze FAQ-Antworten mit konkreten Zahlen aus den Rechenbeispielen, Beispielwerte als kleine Tabelle und den Autor mit Fachbezug. Dazu fließen die Ergebnisse der SEO-Prüfung vom 5.1. ein. Eingebaut wird nur nach deiner Freigabe. <b>Warum dann:</b> Das sind sichtbare Textänderungen. Sie kommen erst, wenn die Wirkung der Dezember-Änderungen klar ist, sonst lässt sich nicht mehr erkennen, was welche Wirkung hatte.</div></details>
+    <details class="tm"><summary><span><b>ab Februar 2027</b>: YouTube-Kommentare (PlanTube)</span></summary><div class="in">Du schreibst über den Kanal <b>DT-ProfiTools</b> hilfreiche Fachkommentare unter passende YouTube-Videos (DE, EN, PT-BR) – Claude sucht sonntags die Videos und schreibt die Entwürfe, du veröffentlichst selbst. Höchstens 3 Kommentar-Tage pro Woche, anfangs ohne Programmnennung und ohne Links. ✓ vidIQ Max steht (seit 12.12.). Genauer Starttermin im Chat „PlanTube“. Alles ausführlich: Werkzeuge → „Pläne für später“ → „💬 YouTube-Kommentare“.</div></details>
+    <details class="tm"><summary><span><b>ca. März 2027</b>: Videos in anderen Sprachen neu prüfen</span></summary><div class="in">Frühestens nach der Auswertung im März, wenn 2–3 Monate Zahlen aus Brasilien und von YouTube da sind. Eher dann längere Videos mit gesprochener Erklärung – dafür lohnt sich eine eigene Sprachfassung.</div></details>
+    <h3>🔁 Läuft von selbst</h3>
+    <details class="tm"><summary><span><b>jede Woche</b>: Ubersuggest misst die Google-Platzierungen</span></summary><div class="in">Läuft von selbst. Die erste Messung ist der Ausgangswert.</div></details>
+    <details class="tm"><summary><span><b>jeden Montag</b>: Pinterest-Zahlen holen</span></summary><div class="in">Läuft von selbst gegen 7:36 Uhr (Portugal), zum ersten Mal am 4.1. Claude legt die Zahlen für den Hauptchat ab, erneuert die Grafiken bei „📌 Pins“ und schreibt dir kurz das Ergebnis.</div></details>
+    <details class="tm"><summary><span><b>jeden Montag</b>: Automatik-Läufe auf GitHub</span></summary><div class="in">Linkprüfung und Lighthouse laufen von selbst. Bei einem Fehler kommt eine E-Mail von GitHub.</div></details>
+  </div>
+
+  <!-- ABLAGE dt-austausch (privates Repo). Pflege: Jeder Chat, der dort etwas ablegt oder löscht,
+       trägt es hier ein bzw. entfernt die Zeile. Links: blob/main/<pfad> (Datei), tree/main/<pfad> (Ordner). -->
+  <div class="card">
+    <h2>📂 Ablage dt-austausch</h2>
+    <p class="s muted">Privates Repo, nur für dich (GitHub-Anmeldung nötig). Antippen öffnet die Datei auf GitHub im Browser. Regeln: <a href="https://github.com/DieterTepe/dt-austausch/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p>
+    <div class="slg">
+      <a class="sl" href="https://github.com/DieterTepe/dt-austausch/tree/main/eingang" target="_blank" rel="noopener"><span aria-hidden="true">📥</span><span><b>eingang</b><small>von dir an Claude</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-austausch/tree/main/bilder" target="_blank" rel="noopener"><span aria-hidden="true">🖼️</span><span><b>bilder</b><small>Ordner</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-austausch/tree/main/dokumente" target="_blank" rel="noopener"><span aria-hidden="true">📄</span><span><b>dokumente</b><small>Ordner</small></span></a>
+      <a class="sl" href="https://github.com/DieterTepe/dt-austausch/tree/main/" target="_blank" rel="noopener"><span aria-hidden="true">🗂️</span><span><b>ganzes Repo</b><small>alle Ordner</small></span></a>
+    </div>
+    <details><summary>Zum Ansehen <span class="pill">0</span></summary><div class="in">
+      <p class="s muted">Zurzeit leer – L01 und L02 sind erschienen, ihre Texte und Bilder gelöscht.</p>
+    </div></details>
+    <details><summary>Videos <span class="pill">0</span></summary><div class="in">
+      <p class="s muted">Zurzeit leer – S06 und S07 sind online, ihre Dateien am 29.12. gelöscht. Ansehen auf YouTube: <a href="https://youtube.com/shorts/kbBLpj4RPxI" target="_blank" rel="noopener">S06 Diagonalstrebe</a> · <a href="https://youtube.com/shorts/IHVNS_rie8U" target="_blank" rel="noopener">S07 Konsole</a></p>
+    </div></details>
+    <details><summary>Langfristig <span class="pill ok">bleibt</span></summary><div class="in">
+      <ul class="s lk">
+        <li><b>Kanal:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Kanalbild.png" target="_blank" rel="noopener">Kanalbild</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Banner.png" target="_blank" rel="noopener">Banner</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Uebersichtsbild.jpg" target="_blank" rel="noopener">Übersichtsbild</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/Dieter_Profilbild_rund.png" target="_blank" rel="noopener">Dein Profilbild (rund, bisher)</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/Dieter_Profilbild_Original.jpg" target="_blank" rel="noopener">Neues Profilbild (Original)</a> <a href="https://github.com/DieterTepe/dt-austausch/raw/main/langfristig/profilbilder/Dieter_Profilbild_Original.jpg" target="_blank" rel="noopener">⬇️ laden</a></li>
+        <li><b>Avatare (große Videos):</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/README.md" target="_blank" rel="noopener"><b>Übersicht mit Bild</b></a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_sitzend_Original.mp4" target="_blank" rel="noopener">am Schreibtisch</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Ganzkoerper_Original.mp4" target="_blank" rel="noopener">ganzer Körper</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Original.mp4" target="_blank" rel="noopener">halbnah im Stehen</a> <a href="https://github.com/DieterTepe/dt-austausch/raw/main/langfristig/avatar/Dieter_Avatar_Original.mp4" target="_blank" rel="noopener">⬇️ laden</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_1.jpg" target="_blank" rel="noopener">Pose 1</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_2.jpg" target="_blank" rel="noopener">Pose 2</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_3.jpg" target="_blank" rel="noopener">Pose 3</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_4.jpg" target="_blank" rel="noopener">Pose 4</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_5.jpg" target="_blank" rel="noopener">Pose 5</a> <a href="https://github.com/DieterTepe/dt-austausch/tree/main/langfristig/avatar/versuche" target="_blank" rel="noopener">frühere Versuche</a></li>
+        <li><b>Logos:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/favicon.svg" target="_blank" rel="noopener">Logo (SVG)</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/favicon.png" target="_blank" rel="noopener">Logo (PNG)</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/apple-touch-icon.png" target="_blank" rel="noopener">App-Symbol</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/og-card-profitools.jpg" target="_blank" rel="noopener">Vorschaukarte</a></li>
+        <li><b>Playlist-Titelbilder:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/01_DT-ProfiTools_Gesamtuebersicht_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiTools Gesamtuebersicht</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/02_DT-ProfiDreieck_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiDreieck</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/03_DT-ProfiSchraube_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiSchraube</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/04_DT-ProfiPassung_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiPassung</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/05_DT-ProfiSchweissnaht_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiSchweissnaht</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/06_Eigene_Videos_1280x720.jpg" target="_blank" rel="noopener">Eigene Videos</a></li>
+        <li><b>Beispiel-Video (für später, KI-Stil):</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/videos/Beispiel_KI-Video_vidIQ_2026-12-13.mp4" target="_blank" rel="noopener">Video (47 MB)</a> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/videos/README.md" target="_blank" rel="noopener">Notiz</a></li>
+        <li><b>Pin-Bilder:</b> <a href="https://github.com/DieterTepe/dt-austausch/tree/main/langfristig/beispiele/pins" target="_blank" rel="noopener">alle 16 Pins</a></li>
+      </ul>
+    </div></details>
+  </div>
+
+  <details class="card klapp"><summary><h2>💬 Sätze für Claude</h2><span class="kurz">Antippen kopiert den Satz für einen neuen Chat</span></summary><div class="in">
     <p class="s muted">Antippen kopiert den Satz. Dann einfach im Projekt „Überarbeiten“ in einen neuen Chat einfügen.</p>
     <button class="copy">Lies Projekt.md und mach weiter mit …</button>
     <button class="copy">Lies Projekt.md und Auswertung-SEO-2.md und mach die Auswertung vom …</button>
@@ -189,51 +246,18 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <button class="copy">Entwirf einen LinkedIn-Beitrag und leg ihn nach meiner Freigabe in Typefully an</button>
     <button class="copy">Lies _youtube/README.md und mach weiter mit dem nächsten Video</button>
     <button class="copy">Aktualisiere das Projekt-Dashboard aus Projekt.md</button>
-  </div>
+  </div></details>
 
-  <!-- ABLAGE dt-austausch (privates Repo). Pflege: Jeder Chat, der dort etwas ablegt oder löscht,
-       trägt es hier ein bzw. entfernt die Zeile. Links: blob/main/<pfad> (Datei), tree/main/<pfad> (Ordner). -->
-  <div class="card">
-    <h2>📂 Ablage dt-austausch</h2>
-    <p class="s muted">Privates Repo, nur für dich (GitHub-Anmeldung nötig). Antippen öffnet die Datei auf GitHub im Browser. Regeln: <a href="https://github.com/DieterTepe/dt-austausch/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p>
-    <details><summary>Zum Ansehen <span class="pill">0</span></summary><div class="in">
-      <p class="s muted">Zurzeit leer – L01 und L02 sind erschienen, ihre Texte und Bilder gelöscht.</p>
-    </div></details>
-    <details><summary>Videos <span class="pill">0</span></summary><div class="in">
-      <p class="s muted">Zurzeit leer – S06 und S07 sind online, ihre Dateien am 29.12. gelöscht. Ansehen auf YouTube: <a href="https://youtube.com/shorts/kbBLpj4RPxI" target="_blank" rel="noopener">S06 Diagonalstrebe</a> · <a href="https://youtube.com/shorts/IHVNS_rie8U" target="_blank" rel="noopener">S07 Konsole</a></p>
-    </div></details>
-    <details><summary>Langfristig <span class="pill ok">bleibt</span></summary><div class="in">
-      <ul class="s">
-        <li><b>Kanal:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Kanalbild.png" target="_blank" rel="noopener">Kanalbild</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Banner.png" target="_blank" rel="noopener">Banner</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/DT-ProfiTools_Uebersichtsbild.jpg" target="_blank" rel="noopener">Übersichtsbild</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/Dieter_Profilbild_rund.png" target="_blank" rel="noopener">Dein Profilbild (rund, bisher)</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/profilbilder/Dieter_Profilbild_Original.jpg" target="_blank" rel="noopener">Neues Profilbild (Original)</a> <a href="https://github.com/DieterTepe/dt-austausch/raw/main/langfristig/profilbilder/Dieter_Profilbild_Original.jpg" target="_blank" rel="noopener">⬇️ laden</a></li>
-        <li><b>Avatare (große Videos):</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/README.md" target="_blank" rel="noopener"><b>Übersicht mit Bild</b></a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_sitzend_Original.mp4" target="_blank" rel="noopener">am Schreibtisch</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Ganzkoerper_Original.mp4" target="_blank" rel="noopener">ganzer Körper</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Original.mp4" target="_blank" rel="noopener">halbnah im Stehen</a> <a href="https://github.com/DieterTepe/dt-austausch/raw/main/langfristig/avatar/Dieter_Avatar_Original.mp4" target="_blank" rel="noopener">⬇️ laden</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_1.jpg" target="_blank" rel="noopener">Pose 1</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_2.jpg" target="_blank" rel="noopener">Pose 2</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_3.jpg" target="_blank" rel="noopener">Pose 3</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_4.jpg" target="_blank" rel="noopener">Pose 4</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/avatar/Dieter_Avatar_Pose_5.jpg" target="_blank" rel="noopener">Pose 5</a> · <a href="https://github.com/DieterTepe/dt-austausch/tree/main/langfristig/avatar/versuche" target="_blank" rel="noopener">frühere Versuche</a></li>
-        <li><b>Logos:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/favicon.svg" target="_blank" rel="noopener">Logo (SVG)</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/favicon.png" target="_blank" rel="noopener">Logo (PNG)</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/apple-touch-icon.png" target="_blank" rel="noopener">App-Symbol</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/logos/og-card-profitools.jpg" target="_blank" rel="noopener">Vorschaukarte</a></li>
-        <li><b>Playlist-Titelbilder:</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/01_DT-ProfiTools_Gesamtuebersicht_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiTools Gesamtuebersicht</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/02_DT-ProfiDreieck_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiDreieck</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/03_DT-ProfiSchraube_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiSchraube</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/04_DT-ProfiPassung_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiPassung</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/05_DT-ProfiSchweissnaht_1280x720.jpg" target="_blank" rel="noopener">DT-ProfiSchweissnaht</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/playlist-titelbilder/06_Eigene_Videos_1280x720.jpg" target="_blank" rel="noopener">Eigene Videos</a></li>
-        <li><b>Beispiel-Video (für später, KI-Stil):</b> <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/videos/Beispiel_KI-Video_vidIQ_2026-12-13.mp4" target="_blank" rel="noopener">Video (47 MB)</a> · <a href="https://github.com/DieterTepe/dt-austausch/blob/main/langfristig/beispiele/videos/README.md" target="_blank" rel="noopener">Notiz</a></li>
-        <li><b>Pin-Bilder:</b> <a href="https://github.com/DieterTepe/dt-austausch/tree/main/langfristig/beispiele/pins" target="_blank" rel="noopener">alle 16 Pins</a></li>
-      </ul>
-    </div></details>
-    <details><summary>Leere Ordner zum Ablegen</summary><div class="in">
-      <ul class="s"><li><a href="https://github.com/DieterTepe/dt-austausch/tree/main/eingang" target="_blank" rel="noopener">eingang</a> – von dir an Claude · <a href="https://github.com/DieterTepe/dt-austausch/tree/main/bilder" target="_blank" rel="noopener">bilder</a> · <a href="https://github.com/DieterTepe/dt-austausch/tree/main/dokumente" target="_blank" rel="noopener">dokumente</a> · <a href="https://github.com/DieterTepe/dt-austausch/tree/main/" target="_blank" rel="noopener">ganzes Repo</a></li></ul>
-    </div></details>
-  </div>
-
-  <div class="card">
-    <h2>🔗 Schnellzugriff</h2>
-    <ul>
-      <li><a href="https://dt-profidreieck.de/" target="_blank" rel="noopener">Hauptseite dt-profidreieck.de</a></li>
-      <li><a href="../m-1cd737239a/">Traffic-Monitor 2.8</a> <span class="muted s">(deine Besucherzahlen)</span></li>
-      <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
-      <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
-      <li><a href="https://github.com/DieterTepe?tab=repositories" target="_blank" rel="noopener">Deine Repos auf GitHub</a></li>
-      <li><a href="https://studio.youtube.com/channel/UC2j7sAgiFZ6Grwemm2v0EGQ" target="_blank" rel="noopener">▶️ YouTube Studio im Browser</a> <span class="muted s">(Einstellungen, die die App nicht hat: links unten ⚙ → Kanal → Keywords; Video → Untertitel → Übersetzungen)</span></li>
-      <li><a href="https://github.com/DieterTepe/dt-daten" target="_blank" rel="noopener">📊 Zahlen dt-daten</a> <span class="muted s">(privat, täglicher Abruf Google, Bing, GitHub, YouTube – Anleitung und Secrets)</span></li>
-      <li><a href="https://github.com/DieterTepe/dt-austausch" target="_blank" rel="noopener">📂 Ablage dt-austausch</a> <span class="muted s">(privat, Dateien zwischen dir und Claude)</span></li>
-      <li><a href="https://github.com/DieterTepe/dt-profidreieck-web/actions" target="_blank" rel="noopener">GitHub Actions (Automatiken)</a></li>
-      <li><a href="https://www.youtube.com/@DT-ProfiTools" target="_blank" rel="noopener">YouTube-Kanal @DT-ProfiTools</a></li>
-      <li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> · <a href="https://app.vidiq.com/" target="_blank" rel="noopener">vidIQ</a> · <a href="https://typefully.com/" target="_blank" rel="noopener">Typefully</a></li>
-      <li><a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Konnektoren in Claude verwalten</a></li>
-    </ul>
-  </div>
+  <details class="card klapp"><summary><h2>ℹ️ Worum geht es?</h2><span class="kurz">Das Projekt in Zahlen und wie du das Dashboard liest</span></summary><div class="in">
+    <p>Du hast vier Berechnungsprogramme (Dreieck, Schraube, Passung, Schweißnaht) und eine Hauptseite zum Kaufen. Seit dem 18.11.2026 machen wir alles fit für Suchmaschinen: Google, Bing und KI-Dienste sollen die Seiten finden, verstehen und gut anzeigen.</p>
+    <div class="grid">
+      <div class="kpi"><small>Webseiten</small><b>5</b><small>1 Hauptseite + 4 Testversionen</small></div>
+      <div class="kpi"><small>Sprachen</small><b>3</b><small>Deutsch · Englisch · Portugiesisch (BR)</small></div>
+      <div class="kpi"><small>Videoseiten</small><b>5</b><small>nur Deutsch</small></div>
+      <div class="kpi"><small>Lighthouse SEO</small><b>100</b><small>auf allen Seiten</small></div>
+    </div>
+    <div class="erkl"><b>So liest du das Dashboard:</b> Unten wechselst du zwischen den Bereichen. Alles mit <span class="muted">▸</span> lässt sich aufklappen, dort steht die genaue Erklärung. <span class="w" data-w="Sitemap">Gepunktet unterstrichene Begriffe</span> antippen, dann erscheint eine kurze Erklärung. Oben kannst du alles durchsuchen.</div>
+  </div></details>
 </section>
 
 <!-- ============ SEITEN ============ -->
@@ -313,6 +337,14 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
     <h2>📜 Was erreicht wurde</h2>
     <p class="s muted">Die 3 neuesten Ereignisse. Antippen zeigt die Einzelheiten, ältere unten unter „Ältere Ereignisse“.</p>
 
+    <div class="tl"><span class="dot"></span><details><summary>1.1. – Dashboard: Startseite neu geordnet</summary><div class="in">
+      <ul class="s">
+        <li>„✅ Deine Aufgaben“ stehen jetzt ganz oben, gleich darunter der 🔗 Schnellzugriff mit großen Knöpfen, nach Themen sortiert. Alle Links sind noch da.</li>
+        <li>Termine zeigen nur noch eine Zeile, Antippen öffnet die Erklärung. Die erledigten sind weg, künftig bleiben höchstens die 3 letzten stehen.</li>
+        <li>Ablage: Die Ordner zum Ablegen sind sofort zu sehen, die Dateien unter „Langfristig“ sind jetzt Knöpfe.</li>
+        <li>„Sätze für Claude“ und „Worum geht es?“ liegen zum Aufklappen ganz unten.</li>
+      </ul>
+    </div></details></div>
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Dashboard: Bereich „Werkzeuge“ zum Aufklappen</summary><div class="in">
       <ul class="s">
         <li>Alle 7 Karten auf der letzten Seite sind jetzt zugeklappt, mit einer kurzen Zeile, was darin steht (dein Wunsch). Am Handy reicht dafür ein Bildschirm statt rund 13.</li>
@@ -327,6 +359,12 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Neu ist eine Anleitung mit Prüfliste (<b>Kontrollchat.md</b>), damit nichts verloren geht.</li>
       </ul>
     </div></details></div>
+
+
+
+
+
+    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">10</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Pinterest-Profil vervollständigt</summary><div class="in">
       <ul class="s">
         <li>Webseite dt-profidreieck.de ist bei Pinterest bestätigt (unsichtbare Zeile auf der Hauptseite, nie löschen)</li>
@@ -334,12 +372,6 @@ a.card.gv{position:relative;overflow:hidden;display:flex;align-items:center;gap:
         <li>Bei den nächsten Pinterest-Zahlen vor und nach dem 1.1. vergleichen</li>
       </ul>
     </div></details></div>
-
-
-
-
-
-    <details class="aelter"><summary>Ältere Ereignisse <span class="pill" id="nAelter">9</span></summary><div class="in">
     <div class="tl"><span class="dot"></span><details><summary>1.1. – Neuer Hauptchat: „Hauptchat2“</summary><div class="in">
       <ul class="s">
         <li>Der bisherige Hauptchat1 war zu lang geworden und heißt jetzt „Hauptchat1 (alt)“. Er bleibt vorsichtshalber im Projekt.</li>
@@ -1491,7 +1523,7 @@ Object.keys(WB).forEach(k=>{
 const sheet=document.getElementById("sheet"), sheetTx=document.getElementById("sheetTx");
 document.addEventListener("click",e=>{
   const w=e.target.closest(".w");
-  if(w){ const k=w.dataset.w; sheetTx.innerHTML="<b></b><br><span></span>";
+  if(w){ if(w.closest("summary")) e.preventDefault(); const k=w.dataset.w; sheetTx.innerHTML="<b></b><br><span></span>";
     sheetTx.children[0].textContent=k; sheetTx.children[2].textContent=WB[k]||"";
     sheet.classList.add("on"); return; }
   if(!e.target.closest("#sheet")) sheet.classList.remove("on");

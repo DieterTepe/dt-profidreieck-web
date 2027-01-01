@@ -25,7 +25,9 @@ DATEI = "werkzeuge/p-50420e5358/index.html"
 TL = '    <div class="tl">'
 TL_ENDE = "    </div></details></div>\n"
 AELTER = '    <details class="aelter">'
-TERMIN = '    <div class="todo"><div class="tx"><b>'
+TERMIN = '    <details class="tm"><summary><span><b>'
+T_MITTE, T_ENDE = '</span></summary><div class="in">', '</div></details>\n'
+T_OK = 3        # so viele erledigte Termine (✓) bleiben höchstens stehen, ältere fallen von selbst weg
 MAX_AELTER, BEHALTEN = 15, 3
 
 
@@ -106,7 +108,7 @@ def zeigen(s):
     print("\nTermine:")
     for z in s.splitlines():
         if z.startswith(TERMIN):
-            print("  -", kurz(z.split("<small>")[0]))
+            print("  -", kurz(z.split(T_MITTE)[0]))
     print("\nDeine Aufgaben:")
     a, e = aufgaben(s)
     for k, t in re.findall(r'^  \["(.*?)","(.*?)"', s[a:e], re.M):
@@ -166,13 +168,17 @@ def main(arg):
         s = s[:a] + oben + unten + s[e:]
     elif was == "termin-neu":
         z = eine_zeile(s, w[3])
-        s = s.replace(z, f"{TERMIN}{w[0]}</b>: {w[1]}<small>{w[2]}</small></div></div>\n{z}")
+        s = s.replace(z, f"{TERMIN}{w[0]}</b>: {w[1]}{T_MITTE}{w[2]}{T_ENDE}{z}")
     elif was == "termin-ok":
         z = eine_zeile(s, w[0])
-        kopf = z.split("<small>")[0]
+        kopf = z.split(T_MITTE)[0]
         if "</b>: ✓" not in kopf:
             kopf = kopf.replace("</b>: ", "</b>: ✓ ", 1)
-        s = s.replace(z, f"{kopf}<small>{w[1]}</small></div></div>\n")
+        s = s.replace(z, f"{kopf}{T_MITTE}{w[1]}{T_ENDE}")
+        fertig = [x for x in s.splitlines(True) if x.startswith(TERMIN) and "</b>: ✓" in x]
+        for x in fertig[:-T_OK]:
+            s = s.replace(x, "")
+            print("Älterer erledigter Termin entfernt:", re.sub(r"<[^>]+>", "", x.split(T_MITTE)[0]).strip())
     elif was == "termin-weg":
         s = s.replace(eine_zeile(s, w[0]), "")
     elif was in ("aufgabe-neu", "aufgabe-weg"):
