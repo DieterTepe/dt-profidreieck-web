@@ -64,6 +64,13 @@ an ihm hängen keine geplanten Aufgaben.
   - 12 Pins (DE, EN, Video) seit 7.12. vormittags, von Dieter in der App geprüft.
   - 4 PT-Pins seit 7.12. nachmittags, Texte von Dieters Frau gegengelesen.
   - Test-Pin Dreieck DE: https://www.pinterest.com/pin/696369161184413624/
+- **★ Pinterest zählt 21 Pins statt 16 – kein Fehler** (angesehen am 1.1.2027 auf Dieters Screenshots): 16 Originale,
+  4 weitere auf der Pinnwand (zählt deshalb 20) und 1 unter „Nicht sortierte Ideen“ („Quick Saves“, Dreieck DE).
+  Die zusätzlichen sind sehr wahrscheinlich eigene Pins, die Dieter sich selbst gemerkt hat: Passung PT ist in der
+  Vorschau doppelt zu sehen, die ganze Pinnwand wurde nicht geprüft. **So lassen, nichts löschen:** Original und Kopie sehen gleich aus,
+  sonst geht leicht ein Original samt Zahlen verloren. Windsor und die Auswertung zählen nur die 16 Originale.
+- **Kurzinfo bei Windsor** (`account_about`) war am 1.1.2027, 12:57 Uhr noch leer, im Profil steht sie (Screenshot 12:59 Uhr).
+  Windsor hinkt nur hinterher, nicht neu eintragen.
 - **Alle Pin-IDs, Titel, Beschreibungen, Alt-Texte und Ziel-Links:** `pins.json` (hier im Ordner).
 - **Alle Pins zum Antippen:** Projekt-Dashboard → Bereich „📌 Pins“.
 - **Auswertung mit Grafik** (seit 1.1.2027, Dieters Wunsch): ganz unten im selben Bereich, zum Aufklappen. Erzeugt `_dashboard/grafik.py` aus `dt-daten/daten/pinterest.json` (dt-daten neben diesem Repo klonen); die Beurteilung steht oben im Skript (`PIN_KURZ`, `PIN_URTEIL`, `PIN_AUFFAELLIG`, `PIN_VORSCHLAG`, Datum `PIN_URTEIL_AM`). Nie von Hand im Dashboard ändern.
