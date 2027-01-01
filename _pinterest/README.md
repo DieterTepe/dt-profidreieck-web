@@ -9,6 +9,22 @@ je Tag in `dt-daten/daten/pinterest.json`.
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
+## Für den Chat „Pinterest“ (Einstieg, Stand 1.1.2027)
+
+Seit 1.1.2027 läuft Pinterest in einem neuen Chat mit demselben Namen „Pinterest“; der alte ist abgeschlossen,
+an ihm hängen keine geplanten Aufgaben.
+
+- **Aufgabe:** alles zu Pinterest: Fragen beantworten, Zahlen erklären, neue Pins vorbereiten und nach Freigabe
+  anlegen, diese Datei pflegen. Die große Auswertung macht der Hauptchat.
+- **Lesen:** `Projekt.md` (immer), diese Datei, `Auswertung-Pinterest.md`. Mehr nur bei Bedarf.
+- **Stand:** 16 Pins online, alle geprüft, nichts offen. Die Montags-Aufgabe läuft in einem eigenen Chat und
+  schreibt Dieter dort; das Ergebnis steht immer in `Auswertung-Pinterest.md`.
+- **Als Nächstes:** Große Auswertung ~11.1. (Hauptchat), danach mit Dieter entscheiden, ob weitere Pins sinnvoll
+  sind. Bis dahin keine neuen Pins vorschlagen. ~März 2027: Videos in anderen Sprachen neu prüfen.
+- **Ablauf für neue Pins:** Plan mit Texten und Bild im Chat zeigen → Dieters Freigabe → Bild per Pull Request nach
+  `Landigpage_Daten/pins/` und warten, bis es online ist → Pin über Windsor anlegen (`create_pin`) → `pins.json`,
+  Liste `PINS` im Dashboard und `PINS` im Skript in `dt-daten` ergänzen → Dieter prüft den Pin in der App.
+
 ## Pinnwand
 
 - **Name:** „Berechnungen für Werkstatt & Konstruktion“ (öffentlich)
