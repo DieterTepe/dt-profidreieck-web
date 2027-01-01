@@ -39,6 +39,18 @@ an ihm hängen keine geplanten Aufgaben.
   unverändert). Nötig, weil Pinterest Statistiken nur für Unternehmenskonten herausgibt: Vorher
   lieferte Windsor für alle 16 Pins (7.–17.12.) überall 0 = „keine Daten“. Statistik zählt ab 17.12.
   **Nicht zurück in ein persönliches Konto umwandeln** (sonst wieder keine Zahlen, Verlauf kann verloren gehen).
+- **★ Profil vervollständigt am 1.1.2027** (Dieter mit dem Chat für allgemeine Fragen), damit das Konto vollständig und
+  vertrauenswürdig aussieht:
+  - **Webseite `dt-profidreieck.de` bestätigt** (Pinterest: „Verbunden“, 12:48 Uhr) über den unsichtbaren Meta-Tag
+    `p:domain_verify` in `index.html`, `en/` und `pt/` (PR #249). **Den Tag nie löschen**, sonst kann die Bestätigung
+    verloren gehen. Die Startseiten auf `dietertepe.github.io` sind nicht bestätigt; die Pins dorthin funktionieren trotzdem.
+  - **Kurzinfo** eingetragen (vorher leer): „Berechnungsprogramme für Werkstatt & Konstruktion: Dreieck, Schraube (VDI 2230),
+    Passung (ISO 286), Schweißnaht. Mit vollständigem Rechenweg. Kostenlos testen.“
+  - **Profilbild:** nur das Logo (`profilbild-logo.png` hier im Ordner; Reserve `profilbild-logo-mit-name.png`). Das alte
+    Bild war im Kreis abgeschnitten.
+  - Geprüft: „Privates Profil“ und „Datenschutz bei Suchvorgängen“ sind beide aus, so soll es bleiben.
+  - Einstellungen: https://de.pinterest.com/settings/edit-profile und https://de.pinterest.com/settings/claim
+  - **Für Auswertungen:** Zahlen vor und nach dem 1.1.2027 getrennt ansehen. Ein plötzlicher Sprung ist nicht zu erwarten.
 - **Zugriff für Claude:** Windsor.ai, Konnektor `pinterest_organic` (ab 19.12.2026 im Gratis-Tarif –
   die einzige Windsor-Verbindung; nach der Umwandlung am 17.12. neu verbunden, Windsor meldet `BUSINESS`).
   Aktionen `create_board`, `create_pin`; Zahlen über `get_data` (`pin_impression`, `pin_save`,
