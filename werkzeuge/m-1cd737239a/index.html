@@ -922,7 +922,7 @@ function renderYt(){
   if (lv && endeA) { const s = Object.fromEntries(lv.tage.map(e => [e[0], e[1]])), extra = [];
     for (let d = addDays(endeA, 1); d <= lv.tag && extra.length < 120; d = addDays(d, 1)) { const a = s[d], b = s[addDays(d, -1)], z = a != null && b != null ? Math.max(0, a - b) : null; if (z != null && !abLive) abLive = d; extra.push([d, z, null]); }
     if (abLive) td.push(...extra); }
-  $('ytChartNote').textContent = abLive ? `Ab ${dm(abLive)} aus dem täglichen Abruf (Zuwachs zum Vortag). Aktive Aufrufe kommen mit der nächsten Auswertung.` : lv ? 'Neue Tage kommen ab dem zweiten täglichen Abruf von selbst dazu.' : '';
+  $('ytChartNote').textContent = abLive ? `Ab ${dm(abLive)} aus dem täglichen Abruf (Zuwachs zum Vortag). Aktive Aufrufe meldet YouTube erst 2 bis 3 Tage später und nicht im täglichen Abruf, Claude trägt sie nach.` : lv ? 'Neue Tage kommen ab dem zweiten täglichen Abruf von selbst dazu.' : '';
   chart($('ytChart'), td.map(r => dm(r[0]).slice(0, 6)), [{name:'Aufrufe', color:'#ef4444', data: td.map(r => r[1]), bar:true}, {name:'aktive Aufrufe', color:'#38bdf8', data: td.map(r => r[2])}]);
   const pc = v => v == null ? '–' : fmt1(v) + ' %', sec = v => v == null ? '–' : v + ' s';
   $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th>' + (lv?.cmp ? '<th class="n">neu</th>' : '') + '<th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
