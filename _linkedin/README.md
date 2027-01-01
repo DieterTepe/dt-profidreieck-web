@@ -4,7 +4,7 @@ Stand: 1.1.2027 (L01–L03 erschienen; L04 geplant 7.1., L05 geplant 12.1., je 8
 
 **Dies ist die einzige Stelle für die ausführlichen LinkedIn-Regeln und die Beitragsliste.**
 `Projekt.md` im Claude-Projekt „Überarbeiten“ enthält nur eine Kurzfassung und verweist hierher.
-Zahlen (Impressionen, Reaktionen, Klicks) stehen später in `Auswertung-SEO.md`, der Verlauf in `Verlauf-2.md`.
+Zahlen (Impressionen, Reaktionen, Klicks) stehen später in `Auswertung-SEO-2.md`, der Verlauf in `Verlauf-2.md`.
 
 Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 
@@ -33,7 +33,7 @@ Der Ordner wird von GitHub Pages nicht veröffentlicht (Name beginnt mit `_`).
 - **Sprache:** Deutsch zuerst. Englisch / Portugiesisch (Brasilien) nur, wenn Dieter es sagt.
 - **Ton:** sachlich, Werkstatt/Konstruktion. Offen sagen, dass es Dieters eigenes Programm ist.
   Wenige Hashtags (3–4), keine Übertreibungen, keine Emojis-Flut.
-- Begriffe nach der Begriffs-Tabelle in `Auswertung-SEO.md` (A4).
+- Begriffe nach der Begriffs-Tabelle in `Auswertung-SEO-2.md` (A4).
 - Ändern sich Programmbeispiele, betroffene Beiträge (Entwürfe) prüfen.
 
 ## Ablauf je Beitrag
