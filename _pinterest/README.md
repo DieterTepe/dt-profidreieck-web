@@ -49,6 +49,7 @@ an ihm hängen keine geplanten Aufgaben.
   - Test-Pin Dreieck DE: https://www.pinterest.com/pin/696369161184413624/
 - **Alle Pin-IDs, Titel, Beschreibungen, Alt-Texte und Ziel-Links:** `pins.json` (hier im Ordner).
 - **Alle Pins zum Antippen:** Projekt-Dashboard → Bereich „📌 Pins“.
+- **Auswertung mit Grafik** (seit 1.1.2027, Dieters Wunsch): ganz unten im selben Bereich, zum Aufklappen. Erzeugt `_dashboard/grafik.py` aus `dt-daten/daten/pinterest.json` (dt-daten neben diesem Repo klonen); die Beurteilung steht oben im Skript (`PIN_KURZ`, `PIN_URTEIL`, `PIN_AUFFAELLIG`, `PIN_VORSCHLAG`, Datum `PIN_URTEIL_AM`). Nie von Hand im Dashboard ändern.
 
 ## Dateien
 
