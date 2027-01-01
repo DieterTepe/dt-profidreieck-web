@@ -45,12 +45,13 @@ PINTEREST_TEXT = "Gezählt wird erst ab 17.12. (Unternehmenskonto), die erste Wo
 
 # LinkedIn je Beitrag – Quelle: Dieters Screenshots („Statistik anzeigen“). None = noch nicht erschienen.
 LINKEDIN_STAND = "29.12."
+LINKEDIN_ONLINE = {"L03"}  # erschienen, aber noch ohne Zahlen aus Screenshots
 LINKEDIN = [  # Nr., Thema, Datum, Impressionen, erreichte Personen, Reaktionen, Kommentare
     ("L01", "Schweißnaht", "15.12.", 113, 38, 0, 1),
     ("L02", "Passung", "17.12.", 48, 20, 1, 1),
-    ("L03", "Schraube", "7.1.", None, None, None, None),
-    ("L04", "Knotenblech", "12.1.", None, None, None, None),
-    ("L05", "Dreieck", "14.1.", None, None, None, None),
+    ("L03", "Schraube", "1.1.", None, None, None, None),
+    ("L04", "Knotenblech", "7.1.", None, None, None, None),
+    ("L05", "Dreieck", "12.1.", None, None, None, None),
 ]
 # ----------------------------------------------------------------------
 
@@ -129,7 +130,7 @@ def linkedin():
         m = L + feld * (i + .5)
         if impr is None:
             o.append(f'<rect x="{m-20:.1f}" y="{boden-26}" width="40" height="26" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 2"/>'
-                     + unter(m, boden - 10, "geplant"))
+                     + unter(m, boden - 10, "online" if nr in LINKEDIN_ONLINE else "geplant"))
         else:
             for dx, w, f in ((-20, impr, FARBE_IMPR), (1, pers, FARBE_PERS)):
                 o.append(f'<rect x="{m+dx:.1f}" y="{y(w):.1f}" width="19" height="{boden-y(w):.1f}" fill="{f}"/>' + zahl(m + dx + 9.5, y(w) - 3, w))
@@ -240,7 +241,7 @@ def reihen_tabelle(titel, erste, xs, reihen):
 
 def karte():
     ueber = lambda t: f'<p class="s" style="margin-top:14px"><b>{t}</b></p>'
-    li_zeilen = [[f"{nr} {thema}", datum] + ["geplant" if v is None else v for v in w[:1]] + ["–" if v is None else v for v in w[1:]]
+    li_zeilen = [[f"{nr} {thema}", datum] + [("online" if nr in LINKEDIN_ONLINE else "geplant") if v is None else v for v in w[:1]] + ["–" if v is None else v for v in w[1:]]
                  for nr, thema, datum, *w in LINKEDIN]
     google_x, pinterest_x = wochennamen(GOOGLE_AB, GOOGLE_BIS), wochennamen(PINTEREST_AB, PINTEREST_BIS)
     return "\n    ".join([
