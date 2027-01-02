@@ -465,7 +465,8 @@
   }
  ],
  "geplant": [
-  {"nr": "G01", "titel": "Startvideo: Wie heiß muss die Nabe sein?", "am": "2026-12-30"}
+  {"nr": "G01", "titel": "Startvideo: Wie heiß muss die Nabe sein?", "am": "2026-12-30", "id": "xwJIlyPtDms"},
+  {"nr": "G02", "titel": "Passung komplett: Zahnrad ohne Passfeder", "am": "2027-01-06", "id": "U0W7bW3jp2U"}
  ],
  "taeglich": [
   [

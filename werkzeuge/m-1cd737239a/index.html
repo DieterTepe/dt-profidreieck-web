@@ -901,10 +901,11 @@ function renderYt(){
   const st = yt.staende || [], last = st[st.length - 1] || {}, prev = st[st.length - 2];
   const diff = (a, b) => b == null || a == null ? '' : ` (${a - b >= 0 ? '+' : ''}${fmt(a - b)} seit ${dm(prev.at)})`;
   const lv = ytLive(), lm = lv ? Object.fromEntries(lv.videos.map(v => [v.id, v])) : {};
-  const plan = (yt.geplant || []).filter(g => g.am >= today() && !lv?.videos.some(v => v.seit === g.am)); // schon Erschienenes nicht mehr als eingeplant zeigen (2.7.3, 2.8)
+  const passt = (g, v) => g.id ? g.id === v.id : g.am === v.seit; // mit Video-ID sicher, auch wenn sich der Tag verschiebt; ohne ID über das Datum
+  const plan = (yt.geplant || []).filter(g => g.am >= today() && !lv?.videos.some(v => passt(g, v))); // schon Erschienenes nicht mehr als eingeplant zeigen (2.7.3, 2.8)
   const plus = (a, b, seit) => a == null || b == null ? '' : a === b ? `unverändert seit ${dm(seit)}` : `${a - b >= 0 ? '+' : '−'}${fmt(Math.abs(a - b))} seit ${dm(seit)}`;
-  // Auswertung (vidIQ) + Tageszahlen: Aufrufe und Likes aus dem täglichen Abruf, neue Videos kommen von selbst dazu (Nr. über das geplante Datum)
-  const neuV = v => { const g = (yt.geplant || []).find(x => x.am === v.seit), kurz = /#shorts/i.test(v.titel) || (v.laenge != null && v.laenge <= 60);
+  // Auswertung (vidIQ) + Tageszahlen: Aufrufe und Likes aus dem täglichen Abruf, neue Videos kommen von selbst dazu (Nr. und Kurztitel aus geplant)
+  const neuV = v => { const g = (yt.geplant || []).find(x => passt(x, v)), kurz = /#shorts/i.test(v.titel) || (v.laenge != null && v.laenge <= 60);
     return {nr: g?.nr || 'neu', titel: g?.titel || v.titel.replace(/\s*#shorts/i, ''), id: v.id, seit: v.seit, art: kurz ? 'Short' : 'Video'}; };
   const vids = !lv ? (yt.videos || []) : [...(yt.videos || []), ...lv.videos.filter(v => !(yt.videos || []).some(x => x.id === v.id)).map(neuV)].map(v => { const l = lm[v.id]; if (!l) return v;
     const alt = lv.cmp ? (l.tage.find(e => e[0] === lv.cmp[0]) || [])[1] : null;
@@ -915,7 +916,7 @@ function renderYt(){
     : `Stand ${dm(yt.stand)} · Analytics-Daten bis ${dm(yt.datenBis)}`;
   $('kpiYt').innerHTML = (lv ? kpi('Aufrufe gesamt', fmt(lv.aufrufe), (lv.cmp && plus(lv.aufrufe, lv.cmp[1], lv.cmp[0])) || 'alle öffentlichen Videos') + kpi('Abonnenten', fmt(lv.abos), (lv.cmp && plus(lv.abos, lv.cmp[2], lv.cmp[0])) || 'Kanal')
     : kpi('Aufrufe gesamt', fmt(yt.kanal?.aufrufe), 'Kanal' + diff(last.aufrufe, prev?.aufrufe)) + kpi('Abonnenten', fmt(yt.kanal?.abos), diff(last.abos, prev?.abos).trim() || 'Kanal')) +
-    kpi('Öffentlich', fmt(lv ? lv.anzahl : yt.kanal?.videos), plan.length ? (plan.length + (plan.length === 1 ? ' Short' : ' Shorts') + ' eingeplant') : 'Videos und Shorts') +
+    kpi('Öffentlich', fmt(lv ? lv.anzahl : yt.kanal?.videos), plan.length ? (plan.length + (plan.every(g => /^S/.test(g.nr)) ? (plan.length === 1 ? ' Short' : ' Shorts') : (plan.length === 1 ? ' Video' : ' Videos')) + ' eingeplant') : 'Videos und Shorts') +
     kpi('Über YouTube-Suche', fmt(suche?.aufrufe), hs ? Math.round((suche?.aufrufe || 0) / hs * 100) + ' % der Aufrufe' + (vorg ? ' · Vorschläge ' + fmt(vorg.aufrufe) : '') : '');
   // Tage nach der Auswertung: Zuwachs zwischen zwei Abrufen an aufeinanderfolgenden Tagen (Lücken bleiben leer)
   const td = [...(yt.taeglich || [])], endeA = td.length ? td[td.length - 1][0] : null; let abLive = null;
@@ -927,7 +928,7 @@ function renderYt(){
   const pc = v => v == null ? '–' : fmt1(v) + ' %', sec = v => v == null ? '–' : v + ' s';
   $('ytVideos').innerHTML = '<table style="min-width:560px"><tr><th>Nr.</th><th>Titel</th><th class="n">Aufrufe</th>' + (lv?.cmp ? '<th class="n">neu</th>' : '') + '<th class="n">aktiv</th><th class="n">Ø Dauer</th><th class="n">Ø gesehen</th><th class="n">Abos</th><th class="n">👍</th></tr>' +
     [...vids].sort((a, b) => (b.aufrufe || 0) - (a.aufrufe || 0)).map(v => `<tr><td><span class="pill ${v.art === 'Short' ? 'warn' : ''}">${esc(v.nr)}</span></td><td><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.titel)}</a><br><small class="muted">seit ${dm(v.seit)}</small></td><td class="n">${fmt(v.aufrufe)}</td>${lv?.cmp ? `<td class="n">${v.neu == null ? '–' : (v.neu > 0 ? '+' : '') + fmt(v.neu)}</td>` : ''}<td class="n">${fmt(v.aktiv)}</td><td class="n">${sec(v.dauer)}</td><td class="n">${pc(v.prozent)}</td><td class="n">${fmt(v.abos)}</td><td class="n">${fmt(v.likes)}</td></tr>`).join('') + '</table>' +
-    (plan.length ? '<p class="s muted">Eingeplant: ' + plan.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}, 17 Uhr)`).join(' · ') + '</p>' : '') + (lv?.cmp ? `<p class="s muted"><b>neu</b> = zusätzliche Aufrufe seit ${dm(lv.cmp[0])} · Aufrufe und 👍 vom ${dm(lv.tag)}, die übrigen Spalten aus der Auswertung vom ${dm(yt.stand)}</p>` : '') + (yt.notiz && !lv ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
+    (plan.length ? '<p class="s muted">Eingeplant: ' + plan.map(g => `${esc(g.nr)} ${esc(g.titel)} (${dm(g.am)}${/^S/.test(g.nr) ? ', 17 Uhr' : ''})`).join(' · ') + '</p>' : '') + (lv?.cmp ? `<p class="s muted"><b>neu</b> = zusätzliche Aufrufe seit ${dm(lv.cmp[0])} · Aufrufe und 👍 vom ${dm(lv.tag)}, die übrigen Spalten aus der Auswertung vom ${dm(yt.stand)}</p>` : '') + (yt.notiz && !lv ? `<p class="s muted">${esc(yt.notiz)}</p>` : '');
   const mx = Math.max(1, ...her.map(h => h.aufrufe));
   $('ytHerkunft').innerHTML = her.length ? `<p class="s muted">Zeitraum ${esc(yt.herkunftZeitraum || '')} · ${fmt(hs)} Aufrufe</p>` + her.map(h => `<div class="s" style="margin:6px 0"><div class="hrow"><span>${esc(h.name)}</span><b>${fmt(h.aufrufe)} <small class="muted">${Math.round(h.aufrufe / hs * 100)} %</small></b></div><div class="bar"><i style="width:${h.aufrufe / mx * 100}%;background:${/Suche|Vorgeschlagen/.test(h.name) ? 'var(--ok)' : 'var(--accent)'}"></i></div></div>`).join('') + '<p class="s muted">Grün = fremde Reichweite über YouTube selbst.</p>' : '<div class="empty">Keine Herkunftsdaten.</div>';
   $('ytStaende').innerHTML = '<table><tr><th>Stand</th><th class="n">Aufrufe</th><th class="n">Abos</th><th class="n">öffentlich</th><th class="n">über Suche</th></tr>' + [...st].reverse().map(s => `<tr><td>${dm(s.at)}</td><td class="n">${fmt(s.aufrufe)}</td><td class="n">${fmt(s.abos)}</td><td class="n">${fmt(s.videos)}</td><td class="n">${fmt(s.suche)}</td></tr>`).join('') + '</table>';
