@@ -112,7 +112,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | Nr. | Video | YouTube | Stand |
 |---|---|---|---|
 | G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | **öffentlich seit 30.12., 10:27 Uhr**; Untertitel EN und PT-BR (seit 31.12., 10:23 Uhr die neuen `.ytt`), Playlist Gesamtübersicht |
-| G02 | Passungs-Video (Schrumpfpassung 60 H7/s6 komplett berechnet), 7:18 | – | **Video fertig (2.1.2027), noch nicht hochgeladen.** Untertitel, Titel, Beschreibung, Kachel und Hochladen: YouTube-Chat, Ablauf in `claude/Youtubechat.md`. Öffentlich am **6.1.2027** (Dieter) |
+| G02 | Passungs-Video „Warum braucht dieses Zahnrad keine Passfeder? Pressverband berechnen“ (Schrumpfpassung 60 H7/s6), 7:18 | U0W7bW3jp2U | **seit 2.1.2027 als „Privat“ hochgeladen**, Dieter prüft Untertitel und Bild. Öffentlich am **6.1.2027** mit seinem Ja. Ablauf: `claude/Youtubechat.md` |
 
 **Ablauf bei einem großen Video (so am 30.12. gemacht):**
 1. Claude lädt Video und Kachel selbst aus `dt-austausch` zu vidIQ (geht seit 30.12. abends, siehe „Upload über vidIQ“;
