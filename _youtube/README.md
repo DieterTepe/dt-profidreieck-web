@@ -112,6 +112,7 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
 | Nr. | Video | YouTube | Stand |
 |---|---|---|---|
 | G01 | Startvideo „Wie heiß muss die Nabe sein? Passung, Schraube & Schweißnaht berechnen“, 7:17 | xwJIlyPtDms | **öffentlich seit 30.12., 10:27 Uhr**; Untertitel EN und PT-BR (seit 31.12., 10:23 Uhr die neuen `.ytt`), Playlist Gesamtübersicht |
+| G02 | Passungs-Video (Schrumpfpassung 60 H7/s6 komplett berechnet), 7:18 | – | **Video fertig (2.1.2027), noch nicht hochgeladen.** Untertitel, Titel, Beschreibung, Kachel und Hochladen: YouTube-Chat, Ablauf in `claude/Youtubechat.md`. Öffentlich am **6.1.2027** (Dieter) |
 
 **Ablauf bei einem großen Video (so am 30.12. gemacht):**
 1. Claude lädt Video und Kachel selbst aus `dt-austausch` zu vidIQ (geht seit 30.12. abends, siehe „Upload über vidIQ“;
@@ -119,12 +120,15 @@ und Ziel-Seite je Video: [videoliste.md](videoliste.md).
    (Kachel, Kategorie 28 und „Veränderte Inhalte: Ja“ setzt vidIQ gleich mit) und lädt nach Freigabe als **Privat** hoch.
 2. Dieter in YouTube Studio **im Browser** (die App kann keine Untertitel; Adresse in Chrome einfügen, nicht antippen):
    `studio.youtube.com/video/<ID>/translations` → Videosprache Deutsch → Sprache hinzufügen → Englisch → nach unten zu
-   „Untertitel“ → manuell → Datei hochladen → **Mit Zeitangabe** → `.vtt` → Veröffentlichen; dann Portugiesisch (Brasilien).
+   „Untertitel“ → manuell → Datei hochladen → **Mit Zeitangabe** → `.ytt` (bis 31.12. `.vtt`) → Veröffentlichen; dann Portugiesisch (Brasilien).
    Den Text dort nicht ändern, sonst geht die Lage der Schrift verloren.
 3. `studio.youtube.com/video/<ID>/edit`: nicht speziell für Kinder · Playlist · bezahlte Werbung Nein ·
    **„Verwendung von KI“ steht auf Ja** (so heißt „Veränderte Inhalte“ seit Ende 2026 in Studio; unter „Mehr anzeigen“) ·
    Remixe nicht erlauben (Gesicht und Stimme) · Sprache von Titel und Beschreibung Deutsch · **Speichern**.
 4. Dieter sieht Untertitel am Tablet, am Handy und am Fernseher an, dann „öffentlich“ (Claude, `vidiq_update_video`), Kommentar anpinnen.
+
+**★ KI-Hinweis in der Beschreibung je Video prüfen:** Im Startvideo spricht Dieter selbst. Ab dem Passungs-Video (G02) kommt die Stimme aus der
+Stimm-Vorlage, mit KI aus seinen eigenen Aufnahmen erzeugt. „Ich spreche selbst“ darf dort nicht stehen (Vorschlag: `claude/Youtubechat.md` Abschnitt 4).
 
 **Untertitel mit Lage funktionieren** (geprüft 30.12. auf Tablet und Handy): `.vtt` mit `line:70%`/`77%` steht über dem festen deutschen Text.
 **★ Regel für alle großen Videos** (Dieter, 31.12.): Der Untertitel steht **frei direkt über** dem deutschen Text, an der Unterkante verankert, Format `.ytt`. Vorher (30.12.) sollte er den deutschen Text überdecken; die Probe auf YouTube zeigte, dass das nur im Browser klappt, nicht in der Handy-App und am Fernseher. **Geprüft am 31.12.** am privaten Testvideo (seitdem gelöscht): an Handy und Fernseher überall frei. Regel, Begründung und genaue Anleitung: `claude/GrosseVideo.md` Abschnitt 12. Seit 31.12. gilt das **auch im Startvideo**: Dieter hat dort nur die Untertitel getauscht (Sprache antippen → alten Untertitel löschen → `.ytt` hochladen), Video, Link und Aufrufe bleiben; von Dieter angesehen, bleibt so. **Ab dem nächsten Video zusätzlich andere Farben** (Dieters Wunsch, Einzelheiten ebenda). Beim Hochladen in Schritt 2 dann `.ytt` statt `.vtt`; Dieter sieht jedes neue Video an, solange es „Privat“ ist (Schritt 4), auch am Fernseher.
